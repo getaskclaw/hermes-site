@@ -1,0 +1,62 @@
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafbfc;
+  --bg-subtle: #f3f5f9;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f5f7fb;
+  --surface-glass: rgba(250, 251, 252, 0.82);
+  --surface-code: #0f1628;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --fg: #0b0f19;
+  --fg-secondary: #434d5e;
+  --fg-muted: #647084;
+  --accent: #2d4ef5;
+  --accent-hover: #1f3ee0;
+  --accent-soft: rgba(45, 78, 245, 0.08);
+  --accent-border: rgba(45, 78, 245, 0.24);
+  --accent-fg: #ffffff;
+  --success: #0d9468;
+  --success-soft: rgba(13, 148, 104, 0.10);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 14px 36px -10px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 28px 64px -16px rgba(15, 23, 42, 0.14), 0 8px 20px rgba(15, 23, 42, 0.05);
+  --mesh-1: rgba(45, 78, 245, 0.10);
+  --mesh-2: rgba(99, 102, 241, 0.08);
+  --mesh-3: rgba(14, 165, 233, 0.07);
+  --dot-color: rgba(15, 23, 42, 0.07);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070912;
+  --bg-subtle: #0d1120;
+  --surface: #111626;
+  --surface-elevated: #161c30;
+  --surface-muted: #171d32;
+  --surface-glass: rgba(11, 14, 26, 0.80);
+  --surface-code: #0a0e1a;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --fg: #f3f5fa;
+  --fg-secondary: #a7b2c7;
+  --fg-muted: #7b879e;
+  --accent: #5e7cff;
+  --accent-hover: #7691ff;
+  --accent-soft: rgba(94, 124, 255, 0.14);
+  --accent-border: rgba(94, 124, 255, 0.34);
+  --accent-fg: #ffffff;
+  --success: #2dd49d;
+  --success-soft: rgba(45, 212, 157, 0.12);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 6px 16px -4px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 18px 42px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-lg: 0 32px 80px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --mesh-1: rgba(94, 124, 255, 0.18);
+  --mesh-2: rgba(124, 58, 237, 0.12);
+  --mesh-3: rgba(14, 165, 233, 0.10);
+  --dot-color: rgba(255, 255, 255, 0.07);
+}

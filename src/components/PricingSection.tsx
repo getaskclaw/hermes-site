@@ -1,0 +1,126 @@
+import { useState } from "react";
+import { ArrowUpRight, Check, ChevronDown, ChevronUp, Terminal } from "lucide-react";
+import { COMPARISON_ROWS, LINKS, PRICING_TIERS } from "../data/content";
+
+export function PricingSection() {
+  const [showCompare, setShowCompare] = useState(false);
+
+  return (
+    <section className="section section-muted" id="pricing">
+      <div className="container">
+        <div className="section-header center">
+          <span className="eyebrow">Free · Plus · Super · Ultra</span>
+          <h2 className="section-title">Plan for every need</h2>
+          <p className="section-subtitle">
+            All paid tiers include Hermes Agent usage, access to 200+ cutting-edge models, hosted
+            tools, and one managed cloud machine.
+          </p>
+        </div>
+
+        <div className="pricing-grid">
+          {PRICING_TIERS.map((tier) => (
+            <article key={tier.id} className={`price-card ${tier.featured ? "featured" : ""}`}>
+              <div>
+                <div className="price-top">
+                  <h3 className="price-name">{tier.name}</h3>
+                  {tier.badge && <span className="popular-pill">{tier.badge}</span>}
+                </div>
+
+                <div className="price-figure" style={{ marginTop: 12 }}>
+                  <span className="price-amount">{tier.price}</span>
+                  <span className="price-cadence">{tier.cadence}</span>
+                </div>
+
+                <p className="price-for" style={{ marginTop: 8 }}>
+                  {tier.bestFor}
+                </p>
+              </div>
+
+              <a
+                href={tier.ctaHref}
+                target="_blank"
+                rel="noreferrer"
+                className={`btn ${tier.featured ? "btn-primary" : "btn-secondary"}`}
+                style={{ width: "100%" }}
+              >
+                <span>{tier.ctaLabel}</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+
+              <ul className="price-list">
+                {tier.highlights.map((item) => (
+                  <li key={item}>
+                    <Check size={15} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <div className="compare-toggle-wrap">
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            data-testid="pricing-compare-toggle"
+            aria-expanded={showCompare}
+            onClick={() => setShowCompare((v) => !v)}
+          >
+            <span>{showCompare ? "Hide full plan comparison" : "Compare all plan specs"}</span>
+            {showCompare ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+          </button>
+        </div>
+
+        {showCompare && (
+          <div className="compare-table-wrap" data-testid="pricing-compare-table">
+            <table className="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Free</th>
+                  <th>Plus</th>
+                  <th>Super</th>
+                  <th>Ultra</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.label}>
+                    <td>
+                      <strong>{row.label}</strong>
+                    </td>
+                    <td>{row.free}</td>
+                    <td>{row.plus}</td>
+                    <td>{row.super}</td>
+                    <td>{row.ultra}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <div className="oss-banner">
+          <div className="oss-banner-copy">
+            <h3>Prefer to run it yourself? Always free under the MIT License</h3>
+            <p>
+              Bring your own API keys, local weights, or $5 VPS — zero vendor lock-in and full source
+              code on GitHub.
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a href={LINKS.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
+              <Terminal size={16} aria-hidden="true" />
+              <span>Self-Host via GitHub</span>
+            </a>
+            <a href={LINKS.portalPlans} target="_blank" rel="noreferrer" className="btn btn-ghost">
+              <span>Nous Portal Billing</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

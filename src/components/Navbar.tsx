@@ -1,0 +1,114 @@
+import { useState } from "react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { LINKS } from "../data/content";
+
+export function HermesWingIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4.5 18.5C7 12.2 12.4 7.2 21 5.2c-2.3 3-4.9 4.9-7.9 5.9 2.9-.1 5.3-.6 7.3-1.6-2 2.8-4.7 4.6-8.4 5.4 2.3.1 4.3-.2 6-.9-2.2 2.5-5.7 4.1-10.7 4.5H4.5Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+interface NavbarProps {
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+}
+
+export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navItems = [
+    { label: "Features", href: "#features", external: false },
+    { label: "Surfaces", href: "#surfaces", external: false },
+    { label: "Pricing", href: "#pricing", external: false },
+    { label: "FAQ", href: "#faq", external: false },
+    { label: "Docs", href: LINKS.docs, external: true },
+    { label: "GitHub", href: LINKS.github, external: true },
+  ];
+
+  return (
+    <header className="navbar">
+      <div className="container navbar-inner">
+        <a href="#top" className="brand" aria-label="Hermes Agent home">
+          <span className="brand-mark">
+            <HermesWingIcon size={18} />
+          </span>
+          <span>Hermes Agent</span>
+        </a>
+
+        <nav className="nav-links" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="nav-link"
+              {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
+              <span>{item.label}</span>
+              {item.external && <ArrowUpRight size={13} aria-hidden="true" />}
+            </a>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            data-testid="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          <a href={LINKS.portal} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm nav-portal-link">
+            Portal
+          </a>
+
+          <a href={LINKS.launch} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
+            Launch Hermes
+          </a>
+
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
+        {navItems.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            className="nav-link"
+            onClick={() => setMenuOpen(false)}
+            {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
+            <span>{item.label}</span>
+            {item.external && <ArrowUpRight size={13} aria-hidden="true" />}
+          </a>
+        ))}
+        <a
+          href={LINKS.portal}
+          target="_blank"
+          rel="noreferrer"
+          className="nav-link"
+          onClick={() => setMenuOpen(false)}
+        >
+          Portal
+        </a>
+      </div>
+    </header>
+  );
+}
