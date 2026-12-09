@@ -84,7 +84,12 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 Nous Research, Inc. · Open Source (MIT License)</span>
+          <span>
+            Unofficial community UI/UX redesign concept · Not affiliated with Nous Research · Official site:{" "}
+            <a className="unofficial-link" href="https://hermesagent.com/" target="_blank" rel="noreferrer">
+              hermesagent.com
+            </a>
+          </span>
           <div className="footer-bottom-links">
             <a href={LINKS.terms} target="_blank" rel="noreferrer">Terms</a>
             <a href={LINKS.privacy} target="_blank" rel="noreferrer">Privacy</a>

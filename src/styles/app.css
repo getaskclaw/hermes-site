@@ -181,6 +181,56 @@ pre,
   color: var(--fg);
 }
 
+/* ---------- Unofficial Site Banner ---------- */
+.unofficial-banner {
+  background: #fffbeb;
+  color: #78350f;
+  border-bottom: 1px solid rgba(180, 83, 9, 0.22);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+html[data-theme="dark"] .unofficial-banner {
+  background: #231a08;
+  color: #fde68a;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.24);
+}
+
+.unofficial-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  text-align: center;
+}
+
+.unofficial-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.14);
+  color: #92400e;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dark"] .unofficial-badge {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fcd34d;
+}
+
+.unofficial-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ---------- Navbar ---------- */
 .navbar {
   position: sticky;
