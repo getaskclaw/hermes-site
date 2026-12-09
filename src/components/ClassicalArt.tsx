@@ -22,22 +22,30 @@ export function HeroStarburstSvg() {
             transform={`rotate(${deg})`}
           />
         ))}
-        <circle r="158" strokeWidth="0.9" strokeOpacity="0.22" strokeDasharray="3 5" />
         <circle r="245" strokeWidth="0.9" strokeOpacity="0.18" />
-        <circle r="355" strokeWidth="0.75" strokeOpacity="0.14" strokeDasharray="6 6" />
         <circle r="480" strokeWidth="0.7" strokeOpacity="0.10" />
-        {ticks.map((deg) => (
-          <line
-            key={`t-${deg}`}
-            x1="0"
-            y1="-239"
-            x2="0"
-            y2={deg % 15 === 0 ? "-251" : "-246"}
-            strokeWidth="0.9"
-            strokeOpacity={deg % 15 === 0 ? "0.30" : "0.15"}
-            transform={`rotate(${deg})`}
-          />
-        ))}
+        <g className="astrolabe-orbit">
+          <circle r="158" strokeWidth="0.9" strokeOpacity="0.24" strokeDasharray="3 5" />
+          <circle r="355" strokeWidth="0.75" strokeOpacity="0.16" strokeDasharray="6 6" />
+          {ticks.map((deg) => (
+            <line
+              key={`t-${deg}`}
+              x1="0"
+              y1="-239"
+              x2="0"
+              y2={deg % 15 === 0 ? "-251" : "-246"}
+              strokeWidth="0.9"
+              strokeOpacity={deg % 15 === 0 ? "0.32" : "0.15"}
+              transform={`rotate(${deg})`}
+            />
+          ))}
+        </g>
+        <g fill="var(--brass)" stroke="none" fontFamily="'JetBrains Mono', monospace" fontSize="10" opacity="0.58" textAnchor="middle">
+          <text x="0" y="-264">0°</text>
+          <text x="272" y="4">90°</text>
+          <text x="0" y="274">180°</text>
+          <text x="-274" y="4">270°</text>
+        </g>
         {/* Classical stylized wing / orbit seal flanking the zenith */}
         <path
           d="M-210 -6c42-48 112-86 210-102M210 -6c-42-48-112-86-210-102"

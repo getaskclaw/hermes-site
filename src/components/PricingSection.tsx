@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, ChevronDown, ChevronUp, Terminal } from "lucide-react";
 import { COMPARISON_ROWS, LINKS, PRICING_TIERS } from "../data/content";
+import { PlateMarks } from "./ClassicalArt";
 
 export function PricingSection() {
   const [showCompare, setShowCompare] = useState(false);
@@ -17,10 +18,23 @@ export function PricingSection() {
           </p>
         </div>
 
+        <div className="pricing-art-plate">
+          <PlateMarks />
+          <img
+            src="./assets/plate-celestial-pricing.webp"
+            alt="Classical copperplate engraving of a celestial armillary sphere"
+            className="atelier-engraving pricing-engraving"
+          />
+          <div className="pricing-art-caption">
+            <span>FIG. III // CELESTIAL COMPUTE ATLAS</span>
+            <span>ALL PAID TIERS · 200+ MODELS</span>
+          </div>
+        </div>
+
         <div className="pricing-grid">
           {PRICING_TIERS.map((tier) => (
             <article key={tier.id} className={`price-card ${tier.featured ? "featured" : ""}`}>
-              <div>
+              <div className="price-card-head">
                 <div className="price-top">
                   <h3 className="price-name">{tier.name}</h3>
                   {tier.badge && <span className="popular-pill">{tier.badge}</span>}

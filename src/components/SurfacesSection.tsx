@@ -25,7 +25,8 @@ export function SurfacesSection({ theme }: SurfacesSectionProps) {
   };
 
   return (
-    <section className="section" id="surfaces">
+    <section className="section section-klein-chamber" id="surfaces">
+      <div className="chamber-grid" aria-hidden="true" />
       <div className="container">
         <div className="section-header">
           <span className="plate-folio">Plate II // Deployment Surfaces</span>

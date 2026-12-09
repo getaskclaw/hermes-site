@@ -8,8 +8,15 @@ export function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="closing-cta">
+          <img
+            src="./assets/plate-closing-wings.webp"
+            alt=""
+            aria-hidden="true"
+            className="closing-engraving engraving-on-dark"
+          />
           <ClosingRaysSvg />
           <div>
+            <span className="closing-folio">COLOPHON // BEGIN NOW</span>
             <h2>
               Ready for an agent that <em>grows with you</em>?
             </h2>

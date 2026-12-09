@@ -1,4 +1,4 @@
-# DESIGN.md — Klein Blueprint × Classical Atelier
+# DESIGN.md — Klein Blueprint × Classical Atelier (Edition II: Museum Monograph)
 
 Design system monograph for the unofficial Hermes Agent UI/UX concept ([hermesagent.askclaw.dev](https://hermesagent.askclaw.dev/)).
 
@@ -6,11 +6,11 @@ Design system monograph for the unofficial Hermes Agent UI/UX concept ([hermesag
 
 ## 1. Visual Direction
 
-Instead of generic dark-gradient SaaS cards, the page treats software architecture documentation like a **classical print atelier paired with an architectural cyanotype blueprint**:
+Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scientific copperplate etchings** with an **architectural cyanotype blueprint & alternating chiaroscuro rhythm**:
 
-- Crisp `1px` exposed rules instead of heavy drop shadows or floating glassmorphism.
-- Roman-numeral and folio indexing (`PLATE 00`, `PLATE I` – `PLATE IV`, `Q.01` – `Q.05`).
-- High-saturation Klein cobalt reserved strictly for structural focal points (featured pricing plate, closing ray band, primary CTA accents).
+- Crisp `1px` exposed ledger rules, hairline corner `PlateMarks`, and cold-press cotton paper grain (`feTurbulence`) instead of heavy drop shadows or floating glassmorphism.
+- Roman-numeral and folio indexing (`FOLIO 00`, `PLATE 00`, `PLATE I` – `PLATE IV`, `FIG. I.1` – `FIG. I.6`, `FIG. III`, `Q.01` – `Q.05`, `COLOPHON`).
+- High-saturation International Klein Blue used purposefully as dramatic architectural chambers (`PLATE II` Blueprint Chamber, Marquee band, featured `Plus` plate, Closing Colophon) alternating against quiet Ivory/Cyanotype reading plates.
 
 ---
 
@@ -22,11 +22,12 @@ Instead of generic dark-gradient SaaS cards, the page treats software architectu
 | --- | --- | --- | --- |
 | Primary Paper | `--bg` | `#f5f2ea` | Warm cotton paper ground |
 | Secondary Paper | `--bg-subtle` | `#ede8dc` | Recessed bands & code wells |
-| Elevated Sheet | `--surface` | `#faf8f2` | crisp plate surface |
+| Elevated Sheet | `--surface` | `#faf8f2` | Crisp plate surface |
 | Ink Foreground | `--fg` | `#101628` | Deep Prussian-charcoal ink |
 | Klein Accent | `--accent` | `#1432e8` | Interactive highlight & links |
-| Klein Plate Field | `--klein-plate-bg` | `#1026b8` → `#0a1a8a` | Gradient field on featured & closing plates |
-| Archival Brass | `--brass` | `#8a6624` | Subdued folio rules & secondary metadata |
+| Klein Plate Field | `--klein-plate-bg` | `#1026b8` → `#0a1a8a` | Gradient field on featured plate |
+| Klein Chamber Field | `--klein-band-bg` | `#1029cc` → `#08157a` | Full-bleed `PLATE II` & colophon canvas |
+| Archival Brass | `--brass` | `#9a7228` | Folio rules, corner marks & provenance accents |
 
 ### Dark Mode — *Cyanotype Blueprint Midnight*
 
@@ -38,30 +39,31 @@ Instead of generic dark-gradient SaaS cards, the page treats software architectu
 | Warm Chalk Ink | `--fg` | `#f2efe7` | Low-glare warm parchment text |
 | Blueprint Highlight | `--accent` | `#7896ff` | High-legibility indigo link accent |
 | Primary CTA Fill | `--accent-btn` | `#2545ea` (`rgb(37, 69, 234)`) | Tuned for WCAG AA contrast on dark grounds |
+| Archival Brass | `--brass` | `#e0bc73` | Warm luminous foil highlights on dark blueprint |
 
 ---
 
 ## 3. Typography
 
-- **Display (`Instrument Serif`, weight `400`, regular & italic):** Used for plate titles, hero statements, and editorial pullouts to anchor the classical atelier voice.
+- **Display (`Instrument Serif`, weight `400`, regular & italic):** Used for two-line sculptural hero display, plate titles, and `✦` marquee dividers.
 - **UI & Body (`Inter` with OpenType features `cv02`, `cv03`, `cv04`, `cv11`):** Clean humanist sans-serif for dense capability tables, pricing allowances, and accordion copy.
-- **Folio & CLI (`JetBrains Mono`, tabular figures):** Used for plate labels (`PLATE 00`–`PLATE IV`), sandbox tags, command snippets, and aligned pricing numbers.
+- **Folio & CLI (`JetBrains Mono`, tabular figures):** Used for folio labels (`PLATE 00`–`PLATE IV`, `FIG. I.1`–`I.6`), margin notes, sandbox tags, command snippets, and aligned pricing metrics.
 
 ---
 
-## 4. Architectural Motifs & Component System
+## 4. Copperplate Engravings & Blend System
 
-- **Vector Artwork (`src/components/ClassicalArt.tsx`):**
-  - `HeroStarburstSvg`: Geometric compass-ray ornament framing the `PLATE 00` hero composition.
-  - `ClosingRaysSvg`: Radial Klein-blueprint horizon motif anchoring the closing callout above `Footer.tsx`.
-  - `PlateMarks`: Registration hairlines and corner ticks separating `1px` architectural plates.
-- **Joined Ledger Pattern:** Sections (`FeaturesBento`, `PricingSection`) share continuous outer borders and internal `1px` dividers rather than detached card gaps, keeping the eye moving across a single composed sheet.
+Three original International Klein Blue copperplate engravings in `public/assets/` (`plate-hero-atelier.webp`, `plate-celestial-pricing.webp`, `plate-closing-wings.webp`) integrate cleanly across both themes without visible rectangular frames:
+
+- **Light Ground (`.atelier-engraving`):** `mix-blend-mode: multiply` with `contrast(1.12)` and radial edge-feathering `mask-image` makes white engraving margins disappear seamlessly into `#f5f2ea` Ivory paper.
+- **Dark Ground & Klein Chambers (`html[data-theme="dark"] .atelier-engraving`, `.engraving-on-dark`):** `filter: invert(1) sepia(0.18) hue-rotate(188deg) saturate(1.5) brightness(1.08)` + `mix-blend-mode: screen` transforms dark-line blue ink into luminous chalk/cyanotype etching lines over `#070d26` and `#08157a`.
 
 ---
 
-## 5. UX & Contrast Audit Refinements
+## 5. Interactive Architecture & Audit Refinements
 
-- **Clear Provenance:** Unofficial banner at the top of `App.tsx` and explicit footer attribution in `Footer.tsx` prevent confusion with `https://hermesagent.com/`.
-- **Theme-Matched Media:** `SurfacesSection.tsx` switches the Web workspace preview automatically (e.g., `./assets/hero-app-dark.webp` in dark mode) so dark-mode visitors never hit a jarring light screenshot.
-- **WCAG AA Dark-Mode Buttons:** `--accent-btn` (`#2545ea`) preserves vibrant Klein-cobalt identity while maintaining accessible text contrast against `#f2efe7` labels.
-- **Mobile Navigation & Overflow Guardrails:** Tested across desktop (`1440×900`) and mobile (`390×844`) viewports with zero horizontal overflow (`0px`); mobile hero swaps the wide inline terminal widget for a compact `Desktop & CLI setup ↓` jump link into `PLATE II`.
+- **Reading Progress & Paper Materiality:** Passive scroll progress drives `--scroll-p` on a `2px` Klein-to-Brass hairline beneath `.navbar`; a lightweight inline `<feTurbulence>` filter provides organic paper tooth without scrolling jank.
+- **Clear Provenance:** Archival brass notice banner at top of `App.tsx` and explicit footer attribution in `Footer.tsx` prevent confusion with `https://hermesagent.com/`.
+- **Interactive Capabilities (`FeaturesBento.tsx`):** Every bento panel (`I`–`VI`) carries interactive or schematic engineering artifacts (clickable Gateway channel trace diagram, inspectable `MEMORY.md` / `skills/deploy.md` / `USER.md` file excerpts, 24h cron orbital timeline, subagent fan-out connectors, 2×3 toolbelt matrix, and copyable sandbox runner).
+- **Theme-Matched Media:** `SurfacesSection.tsx` switches Web previews automatically (`./assets/hero-app-dark.webp` in dark mode).
+- **Baseline-Aligned Pricing & Unclipped Mobile Tabs:** Structured `.price-card-head` heights align all 4 CTA buttons across desktop rows; responsive `.tab-short` labels ensure all 3 hero stage tabs (`Demo`, `Light UI`, `Dark UI`) fit inside `390px` viewports with zero clipping or horizontal overflow.

@@ -6,7 +6,10 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   return (
-    <section className="section" id="faq">
+    <section className="section faq-section" id="faq">
+      <div className="faq-watermark" aria-hidden="true">
+        HERMES
+      </div>
       <div className="container">
         <div className="faq-layout">
           <div className="faq-sticky">
@@ -46,7 +49,11 @@ export function FaqSection() {
                     </span>
                     <ChevronDown size={18} className="faq-chevron" aria-hidden="true" />
                   </button>
-                  {isOpen && <div className="faq-answer">{item.a}</div>}
+                  <div className="faq-answer-wrap">
+                    <div className="faq-answer-inner">
+                      <div className="faq-answer">{item.a}</div>
+                    </div>
+                  </div>
                 </div>
               );
             })}

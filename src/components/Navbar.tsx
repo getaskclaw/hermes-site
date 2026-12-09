@@ -110,6 +110,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           Nous Portal
         </a>
       </div>
+
+      <div className="scroll-progress" aria-hidden="true">
+        <div className="scroll-progress-bar" />
+      </div>
     </header>
   );
 }

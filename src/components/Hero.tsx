@@ -21,7 +21,7 @@ import {
   Sun,
 } from "lucide-react";
 import { CLI_INSTALL_CMD, DEMO_SCENARIOS, INTEGRATIONS, LINKS } from "../data/content";
-import { HeroStarburstSvg } from "./ClassicalArt";
+import { HeroStarburstSvg, PlateMarks } from "./ClassicalArt";
 
 type StageMode = "demo" | "light" | "dark";
 
@@ -50,6 +50,20 @@ export function Hero() {
       <section className="hero" id="top">
         <div className="hero-grid" aria-hidden="true" />
         <HeroStarburstSvg />
+        <div className="hero-engraving-wrap" aria-hidden="true">
+          <img
+            src="./assets/plate-hero-atelier.webp"
+            alt=""
+            aria-hidden="true"
+            className="atelier-engraving hero-engraving"
+          />
+        </div>
+        <span className="hero-margin-note left" aria-hidden="true">
+          FOLIO 00 // NOUS ARCHIVE
+        </span>
+        <span className="hero-margin-note right" aria-hidden="true">
+          EDITION II · KLEIN BLUEPRINT
+        </span>
 
         <div className="container hero-inner">
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="hero-pill">
@@ -59,7 +73,7 @@ export function Hero() {
           </a>
 
           <h1 className="hero-title">
-            The Agent That{" "}
+            <span className="hero-title-line">The Agent That</span>
             <em className="hero-title-accent">Grows With You</em>
           </h1>
 
@@ -104,7 +118,7 @@ export function Hero() {
           <div className="hero-stage-wrap">
             <div className="stage-folio-bar">
               <span>Plate 00 // Live Workspace Specimen</span>
-              <span>Klein Blueprint · Edition I</span>
+              <span>Klein Blueprint · Edition II</span>
             </div>
             <div className="stage-toolbar">
               <div className="segmented" role="tablist" aria-label="Workspace preview mode">
@@ -117,7 +131,8 @@ export function Hero() {
                   onClick={() => setStageMode("demo")}
                 >
                   <Sparkles size={14} aria-hidden="true" />
-                  <span>Interactive Demo</span>
+                  <span className="tab-long">Interactive Demo</span>
+                  <span className="tab-short">Demo</span>
                 </button>
                 <button
                   type="button"
@@ -128,7 +143,8 @@ export function Hero() {
                   onClick={() => setStageMode("light")}
                 >
                   <Sun size={14} aria-hidden="true" />
-                  <span>Screenshots · Light</span>
+                  <span className="tab-long">Screenshots · Light</span>
+                  <span className="tab-short">Light UI</span>
                 </button>
                 <button
                   type="button"
@@ -139,7 +155,8 @@ export function Hero() {
                   onClick={() => setStageMode("dark")}
                 >
                   <Moon size={14} aria-hidden="true" />
-                  <span>Screenshots · Dark</span>
+                  <span className="tab-long">Screenshots · Dark</span>
+                  <span className="tab-short">Dark UI</span>
                 </button>
               </div>
               <span className="stage-caption" data-testid="stage-caption">
@@ -149,19 +166,24 @@ export function Hero() {
               </span>
             </div>
 
-            <div className="stage-window">
-              <div className="stage-chrome">
-                <div className="traffic-lights" aria-hidden="true">
-                  <span className="tl-red" />
-                  <span className="tl-amber" />
-                  <span className="tl-green" />
+            <div className="stage-mat">
+              <PlateMarks />
+              <div className="stage-window">
+                <div className="stage-chrome">
+                  <div className="traffic-lights" aria-hidden="true">
+                    <span className="tl-red" />
+                    <span className="tl-amber" />
+                    <span className="tl-green" />
+                  </div>
+                  <div className="chrome-url mono">
+                    <Lock size={11} aria-hidden="true" />
+                    <span>hermesagent.com/app</span>
+                  </div>
+                  <span className="stage-chrome-status">
+                    <span className="stage-chrome-dot" aria-hidden="true" />
+                    <span>Cloud Active</span>
+                  </span>
                 </div>
-                <div className="chrome-url mono">
-                  <Lock size={11} aria-hidden="true" />
-                  <span>hermesagent.com/app</span>
-                </div>
-                <span style={{ width: 42 }} aria-hidden="true" />
-              </div>
 
               {stageMode === "demo" && (
                 <div className="demo-workspace">
@@ -326,20 +348,34 @@ export function Hero() {
                   className="stage-screenshot"
                 />
               )}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="ecosystem-strip" aria-label="Supported platforms and backends">
+      <section className="ecosystem-marquee" aria-label="Supported platforms and backends">
         <div className="container">
           <p className="ecosystem-label">One agent, one memory — connected across your stack</p>
-          <div className="ecosystem-pills">
-            {INTEGRATIONS.map((name) => (
-              <span key={name} className="ecosystem-pill">
-                {name}
-              </span>
-            ))}
+        </div>
+        <div className="marquee-viewport">
+          <div className="marquee-track">
+            <div className="marquee-group">
+              {INTEGRATIONS.map((name) => (
+                <span key={`a-${name}`} className="marquee-item">
+                  <span>{name}</span>
+                  <span className="marquee-sep" aria-hidden="true">✦</span>
+                </span>
+              ))}
+            </div>
+            <div className="marquee-group marquee-group-dup" aria-hidden="true">
+              {INTEGRATIONS.map((name) => (
+                <span key={`b-${name}`} className="marquee-item">
+                  <span>{name}</span>
+                  <span className="marquee-sep">✦</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
