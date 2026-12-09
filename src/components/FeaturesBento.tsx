@@ -80,12 +80,12 @@ export function FeaturesBento() {
               </svg>
               <div className="gateway-channels" role="tablist" aria-label="Messaging gateway channels">
                 {GATEWAY_CHANNELS.map((c, idx) => (
-                  <button key={c.id} type="button" role="tab" aria-selected={idx === 0} data-testid={`gateway-channel-${c.id}`} data-channel-name={c.name} data-channel-route={c.route} className={`gateway-node ${idx === 0 ? "active" : ""}`}>
+                  <button key={c.id} id={`gateway-tab-${c.id}`} type="button" role="tab" aria-selected={idx === 0} aria-controls="gateway-readout-panel" tabIndex={idx === 0 ? 0 : -1} data-testid={`gateway-channel-${c.id}`} data-channel-name={c.name} data-channel-route={c.route} className={`gateway-node ${idx === 0 ? "active" : ""}`}>
                     <span className="platform-chip-dot" aria-hidden="true" /><span>{c.name}</span>
                   </button>
                 ))}
               </div>
-              <div className="gateway-readout" aria-live="polite">
+              <div id="gateway-readout-panel" role="tabpanel" className="gateway-readout" aria-live="polite">
                 <span><strong>{GATEWAY_CHANNELS[0].name}:</strong> {GATEWAY_CHANNELS[0].route}</span>
                 <span>MEM-SYNC · 100%</span>
               </div>
@@ -95,12 +95,12 @@ export function FeaturesBento() {
           <BentoCard icon={Brain} tag="II · #2 Remember" folio="FIG. I.2" title="Persistent Memory" desc="Learns your codebase and preferences, writes reusable procedural skills, and persists what worked across sessions.">
             <div className="memory-files" role="tablist" aria-label="Persistent memory files">
               {MEMORY_ENTRIES.map((m, idx) => (
-                <button key={m.file} type="button" role="tab" aria-selected={idx === 0} data-testid={`memory-file-${m.file}`} data-memory-excerpt={m.excerpt} className={`memory-item ${idx === 0 ? "active" : ""}`}>
+                <button key={m.file} id={`memory-tab-${idx}`} type="button" role="tab" aria-selected={idx === 0} aria-controls="memory-excerpt-panel" tabIndex={idx === 0 ? 0 : -1} data-testid={`memory-file-${m.file}`} data-memory-excerpt={m.excerpt} className={`memory-item ${idx === 0 ? "active" : ""}`}>
                   <code>{m.file}</code><span>{m.tag}</span>
                 </button>
               ))}
             </div>
-            <div className="memory-excerpt" aria-live="polite">{MEMORY_ENTRIES[0].excerpt}</div>
+            <div id="memory-excerpt-panel" role="tabpanel" className="memory-excerpt" aria-live="polite">{MEMORY_ENTRIES[0].excerpt}</div>
           </BentoCard>
 
           <BentoCard span="tall-pair" icon={CalendarClock} tag="III · #3 Schedule" folio="FIG. I.3" title="Focused Automation" desc="Natural-language scheduling for morning briefings, inbox triage, backups, and monitors — running unattended through the gateway even when your laptop is asleep.">
@@ -154,20 +154,20 @@ export function FeaturesBento() {
             <div className="sandbox-tabs-row">
               <div className="sandbox-tabs" role="tablist" aria-label="Sandbox execution backends">
                 {SANDBOX_BACKENDS.map((item) => (
-                  <button key={item.id} type="button" role="tab" aria-selected={item.id === "docker"} className={`sandbox-tab ${item.id === "docker" ? "active" : ""}`} data-testid={`sandbox-tab-${item.id}`}>{item.name}</button>
+                  <button key={item.id} id={`sandbox-tab-${item.id}`} type="button" role="tab" aria-selected={item.id === "docker"} aria-controls={`sandbox-panel-${item.id}`} tabIndex={item.id === "docker" ? 0 : -1} className={`sandbox-tab ${item.id === "docker" ? "active" : ""}`} data-testid={`sandbox-tab-${item.id}`}>{item.name}</button>
                 ))}
               </div>
               <span className="sandbox-isolation-pill">NAMESPACED · ZERO HOST MUTATION</span>
             </div>
             {SANDBOX_BACKENDS.map((item) => (
-              <div key={item.id} className="sandbox-detail-box" data-sandbox-panel={item.id} hidden={item.id !== "docker"}>
+              <div key={item.id} id={`sandbox-panel-${item.id}`} role="tabpanel" aria-labelledby={`sandbox-tab-${item.id}`} className="sandbox-detail-box" data-sandbox-panel={item.id} hidden={item.id !== "docker"}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
                   <strong style={{ fontSize: 13.5 }}>{item.tagline}</strong>
                   <span className="surface-badge">{item.badge}</span>
                 </div>
                 <div className="sandbox-cmd-wrap">
                   <pre className="sandbox-cmd-line mono" style={{ margin: 0 }}><code>$ {item.command}</code></pre>
-                  <button type="button" className="sandbox-copy-btn" data-testid={item.id === "docker" ? "sandbox-copy-cmd" : undefined} data-copy-text={item.command} aria-label="Copy sandbox command">
+                  <button type="button" className="sandbox-copy-btn" data-testid={`sandbox-copy-${item.id}`} data-copy-text={item.command} aria-label="Copy sandbox command">
                     <Copy size={12} aria-hidden="true" /><span>Copy</span>
                   </button>
                 </div>

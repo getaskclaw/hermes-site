@@ -16,7 +16,7 @@ export function PricingSection() {
 
         <div className="pricing-art-plate">
           <PlateMarks />
-          <img src="./assets/plate-celestial-pricing.webp" alt="Classical copperplate engraving of a celestial armillary sphere" width={960} height={421} loading="lazy" decoding="async" className="atelier-engraving pricing-engraving" />
+          <img src="/assets/plate-celestial-pricing.webp" alt="Classical copperplate engraving of a celestial armillary sphere" width={960} height={421} loading="lazy" decoding="async" className="atelier-engraving pricing-engraving" />
           <div className="pricing-art-caption"><span>FIG. III // CELESTIAL COMPUTE ATLAS</span><span>ALL PAID TIERS · 200+ MODELS</span></div>
         </div>
 

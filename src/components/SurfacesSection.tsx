@@ -34,7 +34,7 @@ export function SurfacesSection() {
         <div className="surfaces-split">
           <div className="surface-list" role="tablist" aria-label="Hermes surfaces">
             {SURFACES.map(({ id, num, icon: Icon, title, badge, desc }) => (
-              <button key={id} type="button" role="tab" aria-selected={id === "web"} className={`surface-tab-card ${id === "web" ? "active" : ""}`} data-testid={`surface-tab-${id}`}>
+              <button key={id} id={`surface-tab-${id}`} type="button" role="tab" aria-selected={id === "web"} aria-controls={`surface-panel-${id}`} tabIndex={id === "web" ? 0 : -1} className={`surface-tab-card ${id === "web" ? "active" : ""}`} data-testid={`surface-tab-${id}`}>
                 <div className="surface-tab-head">
                   <span className="surface-tab-title"><span className="surface-num">{num}</span><Icon size={18} color="var(--accent)" aria-hidden="true" /><span>{title}</span></span>
                   <span className="surface-badge">{badge}</span>
@@ -46,7 +46,7 @@ export function SurfacesSection() {
 
           <div className="surface-preview-stage">
             <PlateMarks />
-            <div className="surface-panel" data-surface-panel="web">
+            <div id="surface-panel-web" role="tabpanel" aria-labelledby="surface-tab-web" className="surface-panel" data-surface-panel="web">
               <div className="surface-stage-meta">
                 <span className="surface-stage-label">// Cloud · No installation required</span>
                 <a href={LINKS.launch} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm"><span>Launch Hermes Agent</span><ArrowUpRight size={14} aria-hidden="true" /></a>
@@ -56,10 +56,10 @@ export function SurfacesSection() {
                 <p style={{ margin: 0, fontSize: 14, color: "var(--fg-secondary)" }}>Dedicated cloud container with persistent disk, hosted web search, vision, speech, and browser automation ready out of the box.</p>
                 <MetricGrid items={[["Runs Cloud-Side", "Jobs run with laptop closed"], ["6+ Gateways", "Telegram, Slack, Discord"], ["Fast Resume", "Preserved when paused"]]} />
               </div>
-              <img src="./assets/hero-app-light.webp" data-light-src="./assets/hero-app-light.webp" data-dark-src="./assets/hero-app-dark.webp" alt="Hermes Web light theme preview" width={1200} height={866} loading="lazy" decoding="async" data-testid="surfaces-web-img" className="surface-preview-img" />
+              <img src="/assets/hero-app-light.webp" data-light-src="/assets/hero-app-light.webp" data-dark-src="/assets/hero-app-dark.webp" alt="Hermes Web light theme preview" width={1200} height={866} loading="lazy" decoding="async" data-testid="surfaces-web-img" className="surface-preview-img" />
             </div>
 
-            <div className="surface-panel" data-surface-panel="desktop" hidden>
+            <div id="surface-panel-desktop" role="tabpanel" aria-labelledby="surface-tab-desktop" className="surface-panel" data-surface-panel="desktop" hidden>
               <div className="surface-stage-meta">
                 <span className="surface-stage-label">// Native App · Local First</span>
                 <a href={LINKS.desktopDownload} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm"><Download size={14} aria-hidden="true" /><span>Download Desktop App</span></a>
@@ -68,10 +68,10 @@ export function SurfacesSection() {
                 <strong style={{ fontSize: 16 }}>Pick your platform installer</strong>
                 <MetricGrid items={[["macOS", "Apple Silicon & Intel (.dmg)"], ["Windows", "x64 & ARM64 installer"], ["Linux", "hermes desktop", true]]} />
               </div>
-              <img src="./assets/hero-app-dark.webp" alt="Hermes Desktop dark theme preview" width={1200} height={866} loading="lazy" decoding="async" className="surface-preview-img" />
+              <img src="/assets/hero-app-dark.webp" alt="Hermes Desktop dark theme preview" width={1200} height={866} loading="lazy" decoding="async" className="surface-preview-img" />
             </div>
 
-            <div className="surface-panel" data-surface-panel="cli" hidden>
+            <div id="surface-panel-cli" role="tabpanel" aria-labelledby="surface-tab-cli" className="surface-panel" data-surface-panel="cli" hidden>
               <div className="surface-stage-meta">
                 <span className="surface-stage-label">// macOS &amp; Linux · MIT License</span>
                 <button type="button" className="btn btn-secondary btn-sm" data-copy-text={CLI_INSTALL_CMD}><Copy size={14} aria-hidden="true" /><span>Copy install script</span></button>

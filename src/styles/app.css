@@ -279,7 +279,9 @@ html[data-theme="dark"] .atelier-engraving, .engraving-on-dark {
   font-size: 11.5px; font-weight: 600; flex: none; transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   &:hover { border-color: var(--accent); color: var(--accent); }
   &.copied { background: var(--success-soft); border-color: rgba(13, 122, 87, 0.35); color: var(--success); }
+  &.copy-failed { color: #b91c1c; border-color: rgba(185, 28, 28, 0.45); html[data-theme="dark"] & { color: #fca5a5; border-color: rgba(252, 165, 165, 0.45); } }
 }
+.btn.copy-failed { color: #b91c1c; border-color: rgba(185, 28, 28, 0.45); html[data-theme="dark"] & { color: #fca5a5; border-color: rgba(252, 165, 165, 0.45); } }
 
 /* ---------- Hero Specimen Stage ---------- */
 .hero-stage-wrap { width: 100%; max-width: 1080px; text-align: left; }
@@ -470,6 +472,7 @@ html[data-theme="dark"] .atelier-engraving, .engraving-on-dark {
   background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.20); color: #f2efe7; font-size: 11px; font-weight: 600; flex: none; transition: background-color 0.14s ease, border-color 0.14s ease;
   &:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.42); }
   &.copied { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.45); }
+  &.copy-failed { color: #fca5a5; border-color: rgba(252, 165, 165, 0.50); }
 }
 .sandbox-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--fg-secondary); & span { display: inline-flex; align-items: center; gap: 5px; } }
 
@@ -572,13 +575,14 @@ html[data-theme="dark"] .atelier-engraving, .engraving-on-dark {
 .faq-list { display: flex; flex-direction: column; border-top: 1px solid var(--border-strong); }
 .faq-item {
   border-bottom: 1px solid var(--border-strong); border-left: 3px solid transparent; transition: background-color 0.18s ease, border-left-color 0.18s ease;
-  &.open { background: var(--surface); border-left-color: var(--accent); & .faq-chevron { transform: rotate(180deg); color: var(--accent); } & .faq-answer-wrap { grid-template-rows: 1fr; } }
+  &.open { background: var(--surface); border-left-color: var(--accent); & .faq-chevron { transform: rotate(180deg); color: var(--accent); } & .faq-answer-wrap { grid-template-rows: 1fr; visibility: visible; } }
 }
 .faq-trigger { width: 100%; border: 0; background: transparent; padding: 20px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; font-size: 24px; color: var(--fg); }
 .faq-trigger-left { display: inline-flex; align-items: baseline; gap: 14px; min-width: 0; }
 .faq-index { font-size: 11.5px; font-weight: 600; color: var(--accent); flex: none; }
 .faq-chevron { color: var(--fg-muted); transition: transform 0.22s ease, color 0.15s ease; flex: none; }
-.faq-answer-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq-answer-wrap { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.24s; }
+.faq-item.open .faq-answer-wrap { transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
 .faq-answer-inner { overflow: hidden; }
 .faq-answer { padding: 0 18px 22px 54px; font-size: 14.5px; line-height: 1.66; color: var(--fg-secondary); }
 
@@ -613,6 +617,8 @@ html[data-theme="dark"] .atelier-engraving, .engraving-on-dark {
   .faq-layout { gap: 28px; }
   .faq-sticky { position: static; }
 }
+
+@media (min-width: 861px) { .mobile-drawer { display: none !important; } }
 
 @media (max-width: 860px) {
   .nav-links, .demo-rail { display: none; }

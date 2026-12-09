@@ -27,7 +27,7 @@ export function Hero() {
         <div className="hero-grid" aria-hidden="true" />
         <HeroStarburstSvg />
         <div className="hero-engraving-wrap" aria-hidden="true">
-          <img src="./assets/plate-hero-atelier.webp" alt="" width={1160} height={509} fetchPriority="high" decoding="async" aria-hidden="true" className="atelier-engraving hero-engraving" />
+          <img src="/assets/plate-hero-atelier.webp" alt="" width={1160} height={509} fetchPriority="high" decoding="async" aria-hidden="true" className="atelier-engraving hero-engraving" />
         </div>
         <span className="hero-margin-note left" aria-hidden="true">FOLIO 00 // NOUS ARCHIVE</span>
         <span className="hero-margin-note right" aria-hidden="true">EDITION II · KLEIN BLUEPRINT</span>
@@ -83,7 +83,7 @@ export function Hero() {
             <div className="stage-toolbar">
               <div className="segmented" role="tablist" aria-label="Workspace preview mode">
                 {STAGE_TABS.map(({ id, icon: Icon, long, short }) => (
-                  <button key={id} type="button" role="tab" aria-selected={id === "demo"} className={`segmented-btn ${id === "demo" ? "active" : ""}`} data-testid={`stage-tab-${id}`} data-stage-tab={id}>
+                  <button key={id} id={`stage-tab-${id}`} type="button" role="tab" aria-selected={id === "demo"} aria-controls={`stage-panel-${id}`} tabIndex={id === "demo" ? 0 : -1} className={`segmented-btn ${id === "demo" ? "active" : ""}`} data-testid={`stage-tab-${id}`} data-stage-tab={id}>
                     <Icon size={14} aria-hidden="true" />
                     <span className="tab-long">{long}</span>
                     <span className="tab-short">{short}</span>
@@ -102,7 +102,7 @@ export function Hero() {
                   <span className="stage-chrome-status"><span className="stage-chrome-dot" aria-hidden="true" /><span>Cloud Active</span></span>
                 </div>
 
-                <div className="demo-workspace" data-stage-panel="demo">
+                <div id="stage-panel-demo" role="tabpanel" aria-labelledby="stage-tab-demo" className="demo-workspace" data-stage-panel="demo">
                   <aside className="demo-rail" aria-label="Agent navigation rail">
                     {RAIL_ICONS.map(({ icon: Icon, title, active }) => (
                       <span key={title} className={`demo-rail-btn ${active ? "active" : ""}`} title={title}><Icon size={16} /></span>
@@ -119,7 +119,7 @@ export function Hero() {
                         <div key={group} style={{ display: "contents" }}>
                           <span className="demo-group-label">{group}</span>
                           {DEMO_SCENARIOS.filter((s) => s.group === group).map((item) => (
-                            <button key={item.id} type="button" data-scenario-id={item.id} className={`demo-session-item ${item.id === "inbox" ? "active" : ""}`}>
+                            <button key={item.id} type="button" aria-pressed={item.id === "inbox"} data-scenario-id={item.id} className={`demo-session-item ${item.id === "inbox" ? "active" : ""}`}>
                               <span className="demo-session-name"><span className="demo-dot" /><span>{item.label}</span></span>
                               <span className="demo-session-time">{item.statusTag}</span>
                             </button>
@@ -156,7 +156,7 @@ export function Hero() {
                         <p className="demo-lead" style={{ fontSize: 13.5, color: "var(--fg-secondary)" }}>{sc.followUpQuestion}</p>
                         <div className="demo-actions-list">
                           {sc.quickActions.map((act) => (
-                            <button key={act.id} type="button" data-action-id={act.id} className="demo-action-chip">
+                            <button key={act.id} type="button" aria-pressed={false} data-action-id={act.id} className="demo-action-chip">
                               <span className="demo-action-num">{act.id}</span><span>{act.label}</span>
                             </button>
                           ))}
@@ -176,7 +176,7 @@ export function Hero() {
                 </div>
 
                 {(["light", "dark"] as const).map((mode) => (
-                  <img key={mode} src={`./assets/hero-app-${mode}.webp`} alt={`Hermes Agent ${mode} mode workspace`} width={1200} height={866} loading="lazy" decoding="async" className="stage-screenshot" data-stage-panel={mode} hidden />
+                  <img key={mode} id={`stage-panel-${mode}`} role="tabpanel" aria-labelledby={`stage-tab-${mode}`} src={`/assets/hero-app-${mode}.webp`} alt={`Hermes Agent ${mode} mode workspace`} width={1200} height={866} loading="lazy" decoding="async" className="stage-screenshot" data-stage-panel={mode} hidden />
                 ))}
               </div>
             </div>

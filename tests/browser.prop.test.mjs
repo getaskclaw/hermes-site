@@ -28,11 +28,16 @@ let browser = null;
 async function startDistServer() {
   const srv = http.createServer((req, res) => {
     const cleanPath = decodeURIComponent((req.url || "/").split("?")[0]);
+    const isStaticAsset = cleanPath.startsWith("/assets/") || cleanPath.startsWith("/fonts/") || cleanPath === "/favicon.svg";
     const rel = cleanPath === "/" ? "index.html" : cleanPath.replace(/^\/+/, "");
-    const abs = path.resolve(distDir, rel);
+    let abs = path.resolve(distDir, rel);
+
     if (!abs.startsWith(distDir) || !fs.existsSync(abs) || fs.statSync(abs).isDirectory()) {
-      res.writeHead(404).end("Not found");
-      return;
+      if (isStaticAsset) {
+        res.writeHead(404).end("Not found");
+        return;
+      }
+      abs = path.join(distDir, "index.html");
     }
     const ext = path.extname(abs);
     res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
@@ -82,26 +87,25 @@ test(`P05 & P06: Zero horizontal overflow, CLI visibility switch & unclipped her
       const seg = document.querySelector(".segmented").getBoundingClientRect();
       const tabs = ["stage-tab-demo", "stage-tab-light", "stage-tab-dark"].map((id) => {
         const r = document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect();
-        return { id, left: r.left, right: r.right, width: r.width };
+        return { id, left: r.left, right: r.right };
       });
-      return { overflowX, vw, cliDisplay, mobileCliDisplay, bannerVisible: bannerRect.height > 10 && bannerRect.top >= 0, hasOfficialLink: Boolean(bannerLink), seg, tabs };
+      return { overflowX, cliDisplay, mobileCliDisplay, bannerVisible: bannerRect.height > 10 && bannerRect.top >= 0, hasOfficialLink: Boolean(bannerLink), seg, tabs };
     });
 
     assert.equal(res.overflowX, 0, `Horizontal overflow at width=${w}: ${res.overflowX}px`);
     assert.ok(res.bannerVisible && res.hasOfficialLink, `Unofficial banner broken at width=${w}`);
     if (w <= 640) {
-      assert.equal(res.cliDisplay, "none", `Desktop CLI bar must be hidden at width=${w}`);
-      assert.notEqual(res.mobileCliDisplay, "none", `Mobile CLI jump link must be visible at width=${w}`);
+      assert.equal(res.cliDisplay, "none");
+      assert.notEqual(res.mobileCliDisplay, "none");
     } else {
-      assert.notEqual(res.cliDisplay, "none", `Desktop CLI bar must be visible at width=${w}`);
-      assert.equal(res.mobileCliDisplay, "none", `Mobile CLI jump link must be hidden at width=${w}`);
+      assert.notEqual(res.cliDisplay, "none");
+      assert.equal(res.mobileCliDisplay, "none");
     }
-
     for (let i = 0; i < res.tabs.length; i++) {
       const t = res.tabs[i];
-      assert.ok(t.left >= res.seg.left - 1 && t.right <= res.seg.right + 1, `${t.id} clipped container at width=${w}`);
+      assert.ok(t.left >= res.seg.left - 1 && t.right <= res.seg.right + 1, `${t.id} clipped at width=${w}`);
       assert.ok(t.left >= 0 && t.right <= w, `${t.id} outside viewport at width=${w}`);
-      if (i > 0) assert.ok(res.tabs[i - 1].right <= t.left + 1, `${t.tabs?.[i - 1]?.id || res.tabs[i - 1].id} overlaps ${t.id} at width=${w}`);
+      if (i > 0) assert.ok(res.tabs[i - 1].right <= t.left + 1, `Tab overlap at width=${w}`);
     }
   });
   await ctx.close();
@@ -121,90 +125,73 @@ test(`P07: Hero two-line title balance & pricing CTA baseline alignment + allowa
     const res = await page.evaluate(() => {
       const line1 = document.querySelector(".hero-title-line").getBoundingClientRect();
       const line2 = document.querySelector(".hero-title-accent");
-      const accentLines = line2.getClientRects().length;
-      const line2Rect = line2.getBoundingClientRect();
       const cards = [...document.querySelectorAll(".price-card")].map((c) => ({
         btnTop: Math.round(c.querySelector(".btn").getBoundingClientRect().top),
         allowanceBottom: Math.round(c.querySelector(".price-allowance").getBoundingClientRect().bottom),
       }));
-      return { line1Bottom: line1.bottom, line2Top: line2Rect.top, accentLines, cards };
+      return { line1Bottom: line1.bottom, line2Top: line2.getBoundingClientRect().top, accentLines: line2.getClientRects().length, cards };
     });
-    assert.equal(res.accentLines, 1, `Accent headline should stay on 1 line at width=${w}`);
-    assert.ok(res.line2Top >= res.line1Bottom - 2, `Second hero line overlaps first at width=${w}`);
+    assert.equal(res.accentLines, 1, `Accent headline wrapped at width=${w}`);
+    assert.ok(res.line2Top >= res.line1Bottom - 2);
     const tops = res.cards.map((c) => c.btnTop);
-    assert.ok(Math.max(...tops) - Math.min(...tops) <= 2, `Pricing CTAs misaligned at width=${w}: ${tops.join(",")}`);
-    for (const c of res.cards) {
-      assert.ok(c.allowanceBottom <= c.btnTop, `Allowance must sit above CTA at width=${w}`);
-    }
+    assert.ok(Math.max(...tops) - Math.min(...tops) <= 2, `Pricing CTAs misaligned: ${tops.join(",")}`);
+    for (const c of res.cards) assert.ok(c.allowanceBottom <= c.btnTop);
   });
   await ctx.close();
 });
 
-test("P08 & P10: WCAG AA contrast (>= 4.5:1) & dark-mode cyanotype engraving blend/filter invariant", async () => {
+test("P08 & P10: WCAG AA contrast (>= 4.5:1 including brass folios CE-4) & dark cyanotype filter invariant", async () => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const page = await ctx.newPage();
   await page.goto(targetUrl, { waitUntil: "networkidle" });
 
   for (const theme of ["light", "dark"]) {
-    const currentTheme = await page.getAttribute("html", "data-theme");
-    if (currentTheme !== theme) await page.click('[data-testid="theme-toggle"]');
-    await page.waitForTimeout(100);
+    if ((await page.getAttribute("html", "data-theme")) !== theme) await page.click('[data-testid="theme-toggle"]');
+    await page.waitForTimeout(80);
 
     const samples = await page.evaluate(() => {
-      function parseBgFromGradient(bgImg) {
-        const matches = [...bgImg.matchAll(/rgba?\([^)]+\)|#[0-9a-fA-F]{3,8}/g)];
-        return matches[0]?.[0] || null;
-      }
-      function effectiveBg(el) {
+      const parseBgFromGradient = (bgImg) => [...bgImg.matchAll(/rgba?\([^)]+\)|#[0-9a-fA-F]{3,8}/g)][0]?.[0] || null;
+      const effectiveBg = (el) => {
         let cur = el;
         while (cur) {
           const st = getComputedStyle(cur);
           const bg = st.backgroundColor;
           const m = bg.match(/rgba?\(\s*\d+,\s*\d+,\s*\d+(?:,\s*([0-9.]+))?\)/);
           if (m && (m[1] === undefined || Number(m[1]) > 0.85)) return bg;
-          if (st.backgroundImage && st.backgroundImage.includes("linear-gradient")) {
+          if (st.backgroundImage?.includes("linear-gradient")) {
             const gColor = parseBgFromGradient(st.backgroundImage);
             if (gColor) return gColor;
           }
           cur = cur.parentElement;
         }
         return getComputedStyle(document.body).backgroundColor;
-      }
+      };
       const targets = [
-        ".hero .btn-primary",
-        ".price-card.featured .btn-ivory",
-        ".segmented-btn.active",
-        ".unofficial-banner",
-        ".hero-sub",
-        "#features .section-subtitle",
-        "#surfaces .section-subtitle",
+        ".hero .btn-primary", ".price-card.featured .btn-ivory", ".segmented-btn.active",
+        ".unofficial-banner", ".hero-sub", "#features .section-subtitle", "#surfaces .section-subtitle",
+        "#features .plate-folio", ".bento-folio", ".pricing-art-caption",
       ].map((sel) => {
         const el = document.querySelector(sel);
         return { sel, fg: getComputedStyle(el).color, bg: effectiveBg(el) };
       });
-
       const engravings = [...document.querySelectorAll(".atelier-engraving, .engraving-on-dark")].map((el) => ({
-        cls: el.className,
-        blend: getComputedStyle(el).mixBlendMode,
-        filter: getComputedStyle(el).filter,
+        cls: el.className, blend: getComputedStyle(el).mixBlendMode, filter: getComputedStyle(el).filter,
       }));
       return { targets, engravings };
     });
 
     for (const s of samples.targets) {
-      const fg = parseRgb(s.fg);
-      const bg = parseRgb(s.bg);
-      assert.ok(fg && bg, `Failed parsing colors for ${s.sel} in ${theme}: fg=${s.fg} bg=${s.bg}`);
+      const fg = parseRgb(s.fg), bg = parseRgb(s.bg);
+      assert.ok(fg && bg, `Color parse error for ${s.sel} (${theme})`);
       const ratio = contrastRatio(fg, bg);
       assert.ok(ratio >= 4.5, `WCAG AA contrast failure in ${theme} for ${s.sel}: ${ratio.toFixed(2)} < 4.5 (${s.fg} on ${s.bg})`);
     }
-
     for (const eng of samples.engravings) {
       if (eng.cls.includes("engraving-on-dark") || theme === "dark") {
-        assert.equal(eng.blend, "screen", `Expected screen blend on dark/Klein for ${eng.cls}`);
-        assert.match(eng.filter, /grayscale\(1\).*invert\(1\)|invert\(1\).*grayscale\(1\)/, `Dark cyanotype filter missing luminance normalization: ${eng.filter}`);
+        assert.equal(eng.blend, "screen");
+        assert.match(eng.filter, /grayscale\(1\).*invert\(1\)|invert\(1\).*grayscale\(1\)/);
       } else {
-        assert.equal(eng.blend, "multiply", `Expected multiply blend on light ground for ${eng.cls}`);
+        assert.equal(eng.blend, "multiply");
       }
     }
   }
@@ -232,7 +219,8 @@ test(`P09: Theme toggle state machine, localStorage persistence & dark Surfaces 
       const src = await page.getAttribute('[data-testid="surfaces-web-img"]', "src");
       const stored = await page.evaluate(() => localStorage.getItem("hermes-site-theme"));
       assert.equal(actualTheme, expectedTheme, `Step ${step}: html[data-theme] mismatch`);
-      assert.ok(src?.includes(expectedTheme === "dark" ? "hero-app-dark.webp" : "hero-app-light.webp"), `Step ${step}: surfaces-web-img mismatch (${src})`);
+      const pattern = expectedTheme === "dark" ? /hero-app-dark(?:-[a-f0-9]+)?\.webp$/ : /hero-app-light(?:-[a-f0-9]+)?\.webp$/;
+      assert.match(src || "", pattern, `Step ${step}: surfaces-web-img mismatch (${src})`);
       if (step > 0) assert.equal(stored, expectedTheme, `Step ${step}: localStorage mismatch`);
     };
 
@@ -265,51 +253,39 @@ test("P11: Visible image aspect-ratio preservation & explicit width/height attri
         .filter((img) => !img.closest("[hidden]") && !img.hasAttribute("hidden"))
         .map((img) => {
           const r = img.getBoundingClientRect();
-          const st = getComputedStyle(img);
           return {
-            src: img.getAttribute("src"),
-            hasDims: img.hasAttribute("width") && img.hasAttribute("height"),
-            complete: img.complete,
-            nw: img.naturalWidth,
-            nh: img.naturalHeight,
-            rw: r.width,
-            rh: r.height,
-            objectFit: st.objectFit,
+            src: img.getAttribute("src"), hasDims: img.hasAttribute("width") && img.hasAttribute("height"),
+            complete: img.complete, nw: img.naturalWidth, nh: img.naturalHeight, rw: r.width, rh: r.height,
+            objectFit: getComputedStyle(img).objectFit,
           };
         }),
     );
     for (const img of imgs) {
-      assert.ok(img.hasDims, `Missing explicit width/height attrs on ${img.src}`);
-      assert.ok(img.complete && img.nw > 0 && img.nh > 0, `Image failed to load at width=${w}: ${img.src}`);
+      assert.ok(img.hasDims, `Missing width/height attrs on ${img.src}`);
+      assert.ok(img.complete && img.nw > 0 && img.nh > 0, `Image broken at width=${w}: ${img.src}`);
       if (img.objectFit !== "contain") {
         const ratioErr = Math.abs((img.rw / img.rh) / (img.nw / img.nh) - 1);
-        assert.ok(ratioErr <= 0.03, `Aspect ratio distortion (${ratioErr.toFixed(3)}) on ${img.src} at width=${w}`);
+        assert.ok(ratioErr <= 0.03, `Aspect distortion (${ratioErr.toFixed(3)}) on ${img.src} at width=${w}`);
       }
     }
   }
   await ctx.close();
 });
 
-test(`P12 & P13: 40-step stateful fuzzing, single-origin network, paint hygiene & initSite idempotency (seed=${SEED})`, async () => {
+test(`P12, P13 & P19: 40-step stateful fuzzing, single-origin, paint hygiene & clean re-init (seed=${SEED})`, async () => {
   const rng = createRng(SEED ^ 0x1213);
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const origin = new URL(targetUrl).origin;
-  const externalReqs = [];
-  const runtimeErrors = [];
+  const externalReqs = [], runtimeErrors = [];
 
-  page.on("request", (req) => {
-    if (!req.url().startsWith(origin) && !req.url().startsWith("data:")) externalReqs.push(req.url());
-  });
+  page.on("request", (req) => { if (!req.url().startsWith(origin) && !req.url().startsWith("data:")) externalReqs.push(req.url()); });
   page.on("pageerror", (err) => runtimeErrors.push(String(err)));
-  page.on("console", (msg) => {
-    if (msg.type() === "error") runtimeErrors.push(msg.text());
-  });
+  page.on("console", (msg) => { if (msg.type() === "error") runtimeErrors.push(msg.text()); });
 
   await page.goto(targetUrl, { waitUntil: "networkidle" });
+  assert.deepEqual(externalReqs, []);
 
-  // P13 hygiene checks
-  assert.deepEqual(externalReqs, [], `Third-party origin requests detected: ${externalReqs.join(", ")}`);
   const hygiene = await page.evaluate(() => ({
     navBackdrop: getComputedStyle(document.querySelector(".navbar")).backdropFilter,
     surfBackdrop: getComputedStyle(document.querySelector(".surface-list")).backdropFilter,
@@ -318,10 +294,9 @@ test(`P12 & P13: 40-step stateful fuzzing, single-origin network, paint hygiene 
   }));
   assert.equal(hygiene.navBackdrop, "none");
   assert.equal(hygiene.surfBackdrop, "none");
-  assert.ok(!hygiene.grainBg.includes("feTurbulence"), "body::before must not use SVG feTurbulence");
+  assert.ok(!hygiene.grainBg.includes("feTurbulence"));
   assert.equal(hygiene.siteInit, "1");
 
-  // P12 randomized stateful action fuzzing
   const actions = [
     ...["demo", "light", "dark"].map((id) => ({ sel: `[data-testid="stage-tab-${id}"]` })),
     ...["inbox", "research", "sandbox"].map((id) => ({ sel: `[data-scenario-id="${id}"]`, needsDemo: true })),
@@ -335,52 +310,157 @@ test(`P12 & P13: 40-step stateful fuzzing, single-origin network, paint hygiene 
   ];
 
   await forAll(40, () => pick(rng, actions), async (act) => {
-    if (act.needsDemo && (await page.locator('[data-stage-panel="demo"]').isHidden())) {
-      await page.click('[data-testid="stage-tab-demo"]');
-    }
+    if (act.needsDemo && (await page.locator('[data-stage-panel="demo"]').isHidden())) await page.click('[data-testid="stage-tab-demo"]');
     await page.click(act.sel);
     const inv = await page.evaluate(() => {
       const checkGroup = (tabSel, panelSel, getTabId, panelKey) => {
         const activeTabs = [...document.querySelectorAll(`${tabSel}.active`)];
         const visiblePanels = [...document.querySelectorAll(panelSel)].filter((p) => !p.hidden && getComputedStyle(p).display !== "none");
-        return {
-          activeCount: activeTabs.length,
-          visibleCount: visiblePanels.length,
-          tabId: activeTabs[0] ? getTabId(activeTabs[0]) : null,
-          panelId: visiblePanels[0]?.dataset[panelKey] || null,
-        };
+        return { activeCount: activeTabs.length, visibleCount: visiblePanels.length, tabId: activeTabs[0] ? getTabId(activeTabs[0]) : null, panelId: visiblePanels[0]?.dataset[panelKey] || null };
       };
-      const stage = checkGroup("[data-stage-tab]", "[data-stage-panel]", (el) => el.dataset.stageTab, "stagePanel");
-      const sandbox = checkGroup('[data-testid^="sandbox-tab-"]', "[data-sandbox-panel]", (el) => el.getAttribute("data-testid").replace("sandbox-tab-", ""), "sandboxPanel");
-      const surface = checkGroup('[data-testid^="surface-tab-"]', "[data-surface-panel]", (el) => el.getAttribute("data-testid").replace("surface-tab-", ""), "surfacePanel");
-      const scenarios = checkGroup("[data-scenario-id]", "[data-scenario-panel]", (el) => el.dataset.scenarioId, "scenarioPanel");
-
       const faqStates = [...document.querySelectorAll(".faq-item")].map((item) => ({
         open: item.classList.contains("open"),
         expanded: item.querySelector('[data-testid^="faq-trigger-"]').getAttribute("aria-expanded") === "true",
       }));
-      const cmpExpanded = document.querySelector('[data-testid="pricing-compare-toggle"]').getAttribute("aria-expanded") === "true";
-      const cmpVisible = !document.querySelector('[data-testid="pricing-compare-table"]').hidden;
-      return { stage, sandbox, surface, scenarios, faqStates, cmpExpanded, cmpVisible };
+      return {
+        stage: checkGroup("[data-stage-tab]", "[data-stage-panel]", (el) => el.dataset.stageTab, "stagePanel"),
+        sandbox: checkGroup('[data-testid^="sandbox-tab-"]', "[data-sandbox-panel]", (el) => el.getAttribute("data-testid").replace("sandbox-tab-", ""), "sandboxPanel"),
+        surface: checkGroup('[data-testid^="surface-tab-"]', "[data-surface-panel]", (el) => el.getAttribute("data-testid").replace("surface-tab-", ""), "surfacePanel"),
+        scenarios: checkGroup("[data-scenario-id]", "[data-scenario-panel]", (el) => el.dataset.scenarioId, "scenarioPanel"),
+        faqStates,
+        cmpExpanded: document.querySelector('[data-testid="pricing-compare-toggle"]').getAttribute("aria-expanded") === "true",
+        cmpVisible: !document.querySelector('[data-testid="pricing-compare-table"]').hidden,
+      };
     });
-
     for (const [name, g] of Object.entries({ stage: inv.stage, sandbox: inv.sandbox, surface: inv.surface, scenarios: inv.scenarios })) {
-      assert.equal(g.activeCount, 1, `${name}: expected 1 active tab, got ${g.activeCount}`);
-      assert.equal(g.visibleCount, 1, `${name}: expected 1 visible panel, got ${g.visibleCount}`);
-      assert.equal(g.tabId, g.panelId, `${name}: active tab (${g.tabId}) != visible panel (${g.panelId})`);
+      assert.equal(g.activeCount, 1, `${name} activeCount`);
+      assert.equal(g.visibleCount, 1, `${name} visibleCount`);
+      assert.equal(g.tabId, g.panelId, `${name} tab/panel mismatch`);
     }
-    assert.ok(inv.faqStates.filter((f) => f.open).length <= 1, "Multiple FAQ items open simultaneously");
-    for (const f of inv.faqStates) assert.equal(f.open, f.expanded, "FAQ aria-expanded out of sync");
-    assert.equal(inv.cmpExpanded, inv.cmpVisible, "Pricing compare aria-expanded out of sync");
+    assert.ok(inv.faqStates.filter((f) => f.open).length <= 1);
+    for (const f of inv.faqStates) assert.equal(f.open, f.expanded);
+    assert.equal(inv.cmpExpanded, inv.cmpVisible);
   });
 
-  // Mobile drawer open -> nav link click auto-close
+  // P19: cleanup + re-init simulates React HMR cleanly without double binding
+  await page.evaluate(() => {
+    window.__hermesCleanup();
+    window.__hermesInit();
+    window.__hermesCleanup();
+    window.__hermesInit();
+  });
+  const beforeTheme = await page.getAttribute("html", "data-theme");
+  await page.click('[data-testid="theme-toggle"]');
+  const afterTheme = await page.getAttribute("html", "data-theme");
+  assert.notEqual(afterTheme, beforeTheme, "Theme toggle must flip cleanly after cleanup/re-init cycles");
+
+  assert.deepEqual(runtimeErrors, [], `Runtime errors: ${runtimeErrors.join("; ")}`);
+  await ctx.close();
+});
+
+test("P15: Deep subpath routes resolve root-anchored scripts, fonts & images without MIME errors (CE-2)", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 844 } });
+  const page = await ctx.newPage();
+  const origin = new URL(targetUrl).origin;
+  const consoleErrs = [];
+  page.on("console", (m) => { if (m.type() === "error") consoleErrs.push(m.text()); });
+
+  await page.goto(`${origin}/subpath/nested`, { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+
+  const heroNatW = await page.evaluate(() => document.querySelector(".hero-engraving").naturalWidth);
+  assert.ok(heroNatW > 0, "Hero engraving failed to load on subpath");
+  await page.click('[data-testid="theme-toggle"]');
+  assert.equal(await page.getAttribute("html", "data-theme"), "dark", "JS module failed to hydrate on subpath");
+  assert.deepEqual(consoleErrs, [], `Subpath console errors: ${consoleErrs.join("; ")}`);
+  await ctx.close();
+});
+
+test("P16: Mobile drawer dismisses on Escape and desktop viewport resize (CE-3)", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto(targetUrl, { waitUntil: "networkidle" });
+
+  await page.click("[data-mobile-menu-btn]");
+  assert.equal(await page.locator("[data-mobile-drawer].open").isVisible(), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("[data-mobile-drawer].open").count(), 0, "Drawer must close on Escape");
+
+  await page.click("[data-mobile-menu-btn]");
+  assert.equal(await page.locator("[data-mobile-drawer].open").isVisible(), true);
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.waitForTimeout(80);
+  assert.equal(await page.locator("[data-mobile-drawer]").isVisible(), false, "Drawer stayed visible on desktop");
+  assert.equal(await page.getAttribute("[data-mobile-menu-btn]", "aria-expanded"), "false");
+
+  // Also check link click auto-close
   await page.setViewportSize({ width: 390, height: 844 });
   await page.click("[data-mobile-menu-btn]");
-  assert.equal(await page.locator("[data-mobile-drawer].open").count(), 1);
   await page.click('[data-mobile-drawer] a[href="#pricing"]');
   assert.equal(await page.locator("[data-mobile-drawer].open").count(), 0);
+  await ctx.close();
+});
 
-  assert.deepEqual(runtimeErrors, [], `Runtime console/page errors: ${runtimeErrors.join("; ")}`);
+test("P17: WAI-ARIA tabs keyboard navigation, aria-controls, tabpanels & collapsed FAQ inertness (CE-5)", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(targetUrl, { waitUntil: "networkidle" });
+
+  const structural = await page.evaluate(() => {
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const missingControls = tabs.filter((t) => !t.hasAttribute("aria-controls")).length;
+    const tabpanelCount = document.querySelectorAll('[role="tabpanel"]').length;
+    const faqCollapsedInert = document.querySelectorAll(".faq-item")[1].querySelector(".faq-answer-wrap").inert;
+    return { tabCount: tabs.length, missingControls, tabpanelCount, faqCollapsedInert };
+  });
+  assert.equal(structural.missingControls, 0, "Every role=tab must declare aria-controls");
+  assert.ok(structural.tabpanelCount >= 13, `Expected tabpanels for tab groups, got ${structural.tabpanelCount}`);
+  assert.equal(structural.faqCollapsedInert, true, "Collapsed FAQ panel must be inert");
+
+  await page.click('[data-testid="faq-trigger-1"]');
+  assert.equal(await page.evaluate(() => document.querySelectorAll(".faq-item")[1].querySelector(".faq-answer-wrap").inert), false);
+  assert.equal(await page.evaluate(() => document.querySelectorAll(".faq-item")[0].querySelector(".faq-answer-wrap").inert), true);
+
+  // Verify ArrowRight, ArrowLeft, End, Home on stage & sandbox tablists
+  await page.focus('[data-testid="stage-tab-demo"]');
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-testid")), "stage-tab-light");
+  assert.equal(await page.getAttribute('[data-testid="stage-tab-light"]', "aria-selected"), "true");
+  await page.keyboard.press("End");
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-testid")), "stage-tab-dark");
+  await page.keyboard.press("Home");
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-testid")), "stage-tab-demo");
+
+  await page.focus('[data-testid="sandbox-tab-docker"]');
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-testid")), "sandbox-tab-modal");
+  assert.equal(await page.getAttribute('[data-testid="sandbox-tab-modal"]', "aria-selected"), "true");
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-testid")), "sandbox-tab-docker");
+  await ctx.close();
+});
+
+test("P18: Honest clipboard failure feedback & uniform sandbox copy testids (CE-6)", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(targetUrl, { waitUntil: "networkidle" });
+
+  for (const id of ["docker", "modal", "ssh", "singularity", "local"]) {
+    assert.equal(await page.locator(`[data-testid="sandbox-copy-${id}"]`).count(), 1, `Missing copy button testid for ${id}`);
+  }
+
+  await page.click('[data-testid="sandbox-tab-modal"]');
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new Error("Clipboard denied")) },
+    });
+  });
+  await page.click('[data-testid="sandbox-copy-modal"]');
+  await page.waitForTimeout(50);
+  const label = (await page.textContent('[data-testid="sandbox-copy-modal"]'))?.trim();
+  const hasFailedCls = await page.locator('[data-testid="sandbox-copy-modal"]').evaluate((el) => el.classList.contains("copy-failed"));
+  assert.equal(label, "Copy failed");
+  assert.equal(hasFailedCls, true);
   await ctx.close();
 });

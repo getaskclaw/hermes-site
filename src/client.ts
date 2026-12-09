@@ -19,7 +19,31 @@ function syncThemeSurface(theme: "light" | "dark") {
   }
 }
 
-function bindTabs(tabSel: string, panelSel: string, getId: (el: HTMLElement) => string, onSwitch?: (id: string) => void) {
+function wireTabArrows(tabs: NodeListOf<HTMLElement>, signal: AbortSignal) {
+  const list = [...tabs];
+  list.forEach((tab, idx) => {
+    tab.addEventListener("keydown", (e) => {
+      let nextIdx = -1;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (idx + 1) % list.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") nextIdx = (idx - 1 + list.length) % list.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = list.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        list[nextIdx].focus();
+        list[nextIdx].click();
+      }
+    }, { signal });
+  });
+}
+
+function bindTabs(
+  tabSel: string,
+  panelSel: string,
+  getId: (el: HTMLElement) => string,
+  signal: AbortSignal,
+  opts: { pressed?: boolean; roving?: boolean; onSwitch?: (id: string) => void } = {},
+) {
   const tabs = qa<HTMLElement>(tabSel);
   const panels = qa<HTMLElement>(panelSel);
   tabs.forEach((tab) => {
@@ -29,17 +53,24 @@ function bindTabs(tabSel: string, panelSel: string, getId: (el: HTMLElement) => 
         const active = getId(t) === id;
         t.classList.toggle("active", active);
         if (t.hasAttribute("aria-selected")) t.setAttribute("aria-selected", String(active));
+        if (opts.pressed) t.setAttribute("aria-pressed", String(active));
+        if (opts.roving) t.tabIndex = active ? 0 : -1;
       });
       panels.forEach((p) => { p.hidden = getId(p) !== id; });
-      onSwitch?.(id);
-    });
+      opts.onSwitch?.(id);
+    }, { signal });
   });
+  if (opts.roving) wireTabArrows(tabs, signal);
 }
 
-export function initSite() {
+export function initSite(): () => void {
   const docEl = document.documentElement;
-  if (docEl.dataset.siteInit || !q('[data-testid="theme-toggle"]')) return;
+  if (docEl.dataset.siteInit || !q('[data-testid="theme-toggle"]')) return () => {};
   docEl.dataset.siteInit = "1";
+
+  const ac = new AbortController();
+  const { signal } = ac;
+  let ro: ResizeObserver | null = null;
 
   const getTheme = (): "light" | "dark" => (docEl.getAttribute("data-theme") === "dark" ? "dark" : "light");
   syncThemeSurface(getTheme());
@@ -49,7 +80,7 @@ export function initSite() {
     docEl.setAttribute("data-theme", next);
     try { localStorage.setItem("hermes-site-theme", next); } catch { /* ignore */ }
     syncThemeSurface(next);
-  });
+  }, { signal });
 
   const menuBtn = q<HTMLButtonElement>("[data-mobile-menu-btn]");
   const drawer = q("[data-mobile-drawer]");
@@ -59,18 +90,34 @@ export function initSite() {
       menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.setAttribute("aria-label", `${open ? "Close" : "Open"} navigation menu`);
     };
-    menuBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
-    qa("a", drawer).forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+    menuBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")), { signal });
+    qa("a", drawer).forEach((a) => a.addEventListener("click", () => setDrawer(false), { signal }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("open")) {
+        setDrawer(false);
+        menuBtn.focus();
+      }
+    }, { signal });
+    const mq = window.matchMedia("(min-width: 861px)");
+    mq.addEventListener("change", (e) => {
+      if (e.matches && drawer.classList.contains("open")) setDrawer(false);
+    }, { signal });
   }
 
   const stageCaption = q('[data-testid="stage-caption"]');
-  bindTabs("[data-stage-tab]", "[data-stage-panel]", (el) => el.dataset.stageTab || el.dataset.stagePanel || "", (id) => {
-    if (stageCaption) stageCaption.textContent = id === "demo" ? "Pick a session or quick action to preview Hermes in action" : "Actual Hermes Agent web workspace screenshot";
+  bindTabs("[data-stage-tab]", "[data-stage-panel]", (el) => el.dataset.stageTab || el.dataset.stagePanel || "", signal, {
+    roving: true,
+    onSwitch: (id) => {
+      if (stageCaption) stageCaption.textContent = id === "demo" ? "Pick a session or quick action to preview Hermes in action" : "Actual Hermes Agent web workspace screenshot";
+    },
   });
 
-  bindTabs("[data-scenario-id]", "[data-scenario-panel]", (el) => el.dataset.scenarioId || el.dataset.scenarioPanel || "", () => {
-    qa("[data-action-id]").forEach((c) => c.classList.remove("active"));
-    qa("[data-action-response]").forEach((n) => { (n as HTMLElement).hidden = true; });
+  bindTabs("[data-scenario-id]", "[data-scenario-panel]", (el) => el.dataset.scenarioId || el.dataset.scenarioPanel || "", signal, {
+    pressed: true,
+    onSwitch: () => {
+      qa("[data-action-id]").forEach((c) => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
+      qa("[data-action-response]").forEach((n) => { (n as HTMLElement).hidden = true; });
+    },
   });
 
   qa("[data-scenario-panel]").forEach((panel) => {
@@ -78,32 +125,48 @@ export function initSite() {
     const notes = qa("[data-action-response]", panel);
     chips.forEach((chip) => chip.addEventListener("click", () => {
       const id = (chip as HTMLElement).dataset.actionId;
-      chips.forEach((c) => c.classList.toggle("active", (c as HTMLElement).dataset.actionId === id));
+      chips.forEach((c) => {
+        const active = (c as HTMLElement).dataset.actionId === id;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-pressed", String(active));
+      });
       notes.forEach((n) => { (n as HTMLElement).hidden = (n as HTMLElement).dataset.actionResponse !== id; });
-    }));
+    }, { signal }));
   });
 
   const gatewayNodes = qa<HTMLButtonElement>("[data-channel-name]");
   const readoutLeft = q(".gateway-readout span:first-child");
   gatewayNodes.forEach((node) => node.addEventListener("click", () => {
-    gatewayNodes.forEach((n) => { n.classList.toggle("active", n === node); n.setAttribute("aria-selected", String(n === node)); });
+    gatewayNodes.forEach((n) => {
+      const active = n === node;
+      n.classList.toggle("active", active);
+      n.setAttribute("aria-selected", String(active));
+      n.tabIndex = active ? 0 : -1;
+    });
     if (readoutLeft) {
       readoutLeft.textContent = "";
       const strong = document.createElement("strong");
       strong.textContent = `${node.dataset.channelName || ""}:`;
       readoutLeft.append(strong, ` ${node.dataset.channelRoute || ""}`);
     }
-  }));
+  }, { signal }));
+  wireTabArrows(gatewayNodes, signal);
 
   const memoryItems = qa<HTMLButtonElement>("[data-memory-excerpt]");
   const memoryExcerpt = q(".memory-excerpt");
   memoryItems.forEach((item) => item.addEventListener("click", () => {
-    memoryItems.forEach((m) => { m.classList.toggle("active", m === item); m.setAttribute("aria-selected", String(m === item)); });
+    memoryItems.forEach((m) => {
+      const active = m === item;
+      m.classList.toggle("active", active);
+      m.setAttribute("aria-selected", String(active));
+      m.tabIndex = active ? 0 : -1;
+    });
     if (memoryExcerpt && item.dataset.memoryExcerpt) memoryExcerpt.textContent = item.dataset.memoryExcerpt;
-  }));
+  }, { signal }));
+  wireTabArrows(memoryItems, signal);
 
-  bindTabs('[data-testid^="sandbox-tab-"]', "[data-sandbox-panel]", (el) => el.dataset.sandboxPanel || (el.getAttribute("data-testid") || "").replace("sandbox-tab-", ""));
-  bindTabs('[data-testid^="surface-tab-"]', "[data-surface-panel]", (el) => el.dataset.surfacePanel || (el.getAttribute("data-testid") || "").replace("surface-tab-", ""));
+  bindTabs('[data-testid^="sandbox-tab-"]', "[data-sandbox-panel]", (el) => el.dataset.sandboxPanel || (el.getAttribute("data-testid") || "").replace("sandbox-tab-", ""), signal, { roving: true });
+  bindTabs('[data-testid^="surface-tab-"]', "[data-surface-panel]", (el) => el.dataset.surfacePanel || (el.getAttribute("data-testid") || "").replace("surface-tab-", ""), signal, { roving: true });
 
   const compareBtn = q<HTMLButtonElement>('[data-testid="pricing-compare-toggle"]');
   const compareTable = q('[data-testid="pricing-compare-table"]');
@@ -118,7 +181,7 @@ export function initSite() {
     const down = q(".compare-chevron-down", compareBtn);
     if (up) up.hidden = !next;
     if (down) down.hidden = next;
-  });
+  }, { signal });
 
   const faqItems = qa(".faq-item");
   faqItems.forEach((item) => q('[data-testid^="faq-trigger-"]', item)?.addEventListener("click", () => {
@@ -127,33 +190,58 @@ export function initSite() {
       const on = o === item && open;
       o.classList.toggle("open", on);
       q('[data-testid^="faq-trigger-"]', o)?.setAttribute("aria-expanded", String(on));
+      const wrap = q<HTMLElement>(".faq-answer-wrap", o);
+      if (wrap) wrap.inert = !on;
     });
-  }));
+  }, { signal }));
 
   qa<HTMLButtonElement>("[data-copy-text]").forEach((btn) => {
     let timer = 0;
     const label = q("span:last-of-type", btn);
     const orig = label?.textContent || "Copy";
     btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.copyText || ""); } catch { /* ignore */ }
-      btn.classList.add("copied");
-      if (label) label.textContent = orig.includes("script") ? "Copied!" : "Copied";
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(btn.dataset.copyText || "");
+        btn.classList.remove("copy-failed");
+        btn.classList.add("copied");
+        if (label) label.textContent = orig.includes("script") ? "Copied!" : "Copied";
+      } catch {
+        btn.classList.remove("copied");
+        btn.classList.add("copy-failed");
+        if (label) label.textContent = "Copy failed";
+      }
       clearTimeout(timer);
-      timer = window.setTimeout(() => { btn.classList.remove("copied"); if (label) label.textContent = orig; }, 1800);
-    });
+      timer = window.setTimeout(() => {
+        btn.classList.remove("copied", "copy-failed");
+        if (label) label.textContent = orig;
+      }, 1800);
+    }, { signal });
   });
 
   if (typeof CSS === "undefined" || !CSS.supports("animation-timeline", "scroll()")) {
     const bar = q(".scroll-progress-bar");
     if (bar) {
       let max = Math.max(1, docEl.scrollHeight - window.innerHeight), raf = 0;
-      new ResizeObserver(() => { max = Math.max(1, docEl.scrollHeight - window.innerHeight); }).observe(docEl);
+      const updateMax = () => { max = Math.max(1, docEl.scrollHeight - window.innerHeight); };
+      ro = new ResizeObserver(updateMax);
+      ro.observe(docEl);
+      window.addEventListener("resize", updateMax, { passive: true, signal });
       const draw = () => { raf = 0; bar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`; };
-      window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+      window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true, signal });
       draw();
     }
   }
+
+  const cleanup = () => {
+    ac.abort();
+    ro?.disconnect();
+    delete docEl.dataset.siteInit;
+  };
+  (window as unknown as { __hermesCleanup?: () => void; __hermesInit?: typeof initSite }).__hermesCleanup = cleanup;
+  (window as unknown as { __hermesInit?: typeof initSite }).__hermesInit = initSite;
+  return cleanup;
 }
 
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSite, { once: true });
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { initSite(); }, { once: true });
 else initSite();

@@ -26,7 +26,7 @@ export function FaqSection() {
                   <span className="faq-trigger-left"><span className="faq-index">Q.0{idx + 1}</span><span>{item.q}</span></span>
                   <ChevronDown size={18} className="faq-chevron" aria-hidden="true" />
                 </button>
-                <div className="faq-answer-wrap"><div className="faq-answer-inner"><div className="faq-answer">{item.a}</div></div></div>
+                <div className="faq-answer-wrap" inert={idx !== 0 || undefined}><div className="faq-answer-inner"><div className="faq-answer">{item.a}</div></div></div>
               </div>
             ))}
           </div>

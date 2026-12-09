@@ -3,7 +3,9 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
+import { injectTemplate } from "../scripts/template-utils.mjs";
 import { COMPARISON_ROWS, DEMO_SCENARIOS, FAQS, PRICING_TIERS, SANDBOX_BACKENDS } from "../src/data/content.ts";
+import { createRng, forAll, pick, SEED } from "./prop-helpers.mjs";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 
@@ -24,7 +26,6 @@ test("P01: CSS custom property totality & light/dark theme symmetry", () => {
   const darkVars = extractVars(darkSection);
   const allDefined = new Set([...lightVars, ...darkVars]);
 
-  // Every var(--x) in app.css and components must be defined
   const componentDir = path.join(rootDir, "src/components");
   const filesToScan = [appCss, ...fs.readdirSync(componentDir).map((f) => fs.readFileSync(path.join(componentDir, f), "utf8"))];
   for (const content of filesToScan) {
@@ -33,7 +34,6 @@ test("P01: CSS custom property totality & light/dark theme symmetry", () => {
     }
   }
 
-  // Every non-font token defined in light palette block must have a matching override in dark mode
   const lightThemeBlock = rootSection.slice(rootSection.indexOf('html[data-theme="light"]'));
   for (const token of extractVars(lightThemeBlock)) {
     if (token === "color-scheme") continue;
@@ -49,7 +49,6 @@ test("P02: Public repo hygiene scanner (with positive-control self-test)", () =>
     { name: "private-key-header", re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
   ];
 
-  // Positive control (dynamically joined so no literal trigger resides in source)
   const samples = [
     ["/", "home", "/alice/proj"].join(""),
     ["/", "var", "/www/app"].join(""),
@@ -75,7 +74,7 @@ test("P02: Public repo hygiene scanner (with positive-control self-test)", () =>
   }
 });
 
-test("P03: Build artifacts pre-rendered, inlined CSS, zero third-party fonts/SVG noise, and <15KB JS budget", () => {
+test("P03: Build artifacts pre-rendered, inlined CSS, content-hashed WebPs & <15KB JS budget (CE-8)", () => {
   const distDir = path.join(rootDir, "dist");
   const htmlPath = path.join(distDir, "index.html");
   assert.ok(fs.existsSync(htmlPath), "dist/index.html missing — run npm run build first");
@@ -94,13 +93,17 @@ test("P03: Build artifacts pre-rendered, inlined CSS, zero third-party fonts/SVG
   assert.ok(Buffer.byteLength(jsBuf) < 15 * 1024, `Client JS bundle exceeds 15KB budget: ${Buffer.byteLength(jsBuf)} bytes`);
   assert.doesNotMatch(jsBuf, /react\.production|createRoot/, "Client JS bundle must remain React-free");
 
-  // Every ./assets/... and ./fonts/... URL referenced in dist/index.html must exist on disk
-  const assetRefs = new Set([...html.matchAll(/["'(](\.\/(?:assets|fonts)\/[^"')]+)["')]/g)].map((m) => m[1]));
-  assert.ok(assetRefs.size >= 6, `Expected local asset & font references in dist/index.html, got ${assetRefs.size}`);
-  for (const rel of assetRefs) {
-    const target = path.join(distDir, rel.replace(/^\.\//, ""));
-    assert.ok(fs.existsSync(target), `Referenced asset missing from dist/: ${rel}`);
-    assert.ok(fs.statSync(target).size > 0, `Referenced asset is empty: ${rel}`);
+  // All asset/font paths in built HTML must be root-anchored (CE-2) and WebPs must be content-hashed (CE-8)
+  assert.doesNotMatch(html, /["']\.\/(?:assets|fonts)\//, "Built HTML must not contain relative ./assets/ or ./fonts/ paths");
+  const assetRefs = new Set([...html.matchAll(/["'(](\/(?:assets|fonts)\/[^"')]+)["')]/g)].map((m) => m[1]));
+  assert.ok(assetRefs.size >= 8, `Expected root-anchored asset & font references in dist/index.html, got ${assetRefs.size}`);
+  for (const ref of assetRefs) {
+    if (ref.endsWith(".webp")) {
+      assert.match(ref, /\/assets\/[a-z0-9-]+-[a-f0-9]{8}\.webp$/, `Un-hashed WebP reference found: ${ref}`);
+    }
+    const target = path.join(distDir, ref.slice(1));
+    assert.ok(fs.existsSync(target), `Referenced asset missing from dist/: ${ref}`);
+    assert.ok(fs.statSync(target).size > 0, `Referenced asset is empty: ${ref}`);
   }
 });
 
@@ -113,12 +116,10 @@ test("P04: Unofficial provenance, billing clarity, ambiguity exclusions & pre-re
   assert.match(html, /No card required/i);
   assert.match(html, /Optional PAYG/i);
 
-  // Self-host banner must NOT link to Nous Portal subscription management
   const ossBannerMatch = html.match(/<div class="oss-banner">[\s\S]*?<\/footer>/);
   assert.ok(ossBannerMatch, "Expected oss-banner section in dist/index.html");
   assert.doesNotMatch(ossBannerMatch[0].split("<footer")[0], /manage-subscription/, "Self-host banner must not mix subscription billing link");
 
-  // Unbounded/ambiguous claims banned after gpt-6.2-astra audit
   for (const banned of [/never forgets/i, /cron jobs run offline/i, /state never deleted/i]) {
     assert.doesNotMatch(html, banned, `Ambiguous phrasing ${banned} found in built HTML`);
     assert.doesNotMatch(contentTs, banned, `Ambiguous phrasing ${banned} found in content.ts`);
@@ -138,5 +139,23 @@ test("P04: Unofficial provenance, billing clarity, ambiguity exclusions & pre-re
   }
   FAQS.forEach((f, idx) => {
     assert.ok(html.includes(`data-testid="faq-trigger-${idx}"`), `Missing FAQ trigger ${idx}: ${f.q}`);
+  });
+});
+
+test(`P14: injectTemplate preserves special $ patterns & escapes </style> verbatim (CE-1, seed=${SEED})`, async () => {
+  const rng = createRng(SEED ^ 0x1414);
+  const tokens = ["$$", "$&", "$'", "$`", "$1", "$99", "</style>", "</Style>", "<div>ok</div>"];
+  const tpl = '<html><head>\n</head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>';
+
+  await forAll(25, () => {
+    const htmlParts = Array.from({ length: 4 }, () => pick(rng, tokens)).join(" ");
+    const cssParts = `body::after{content:"${pick(rng, tokens)} ${pick(rng, tokens)}"}`;
+    return { appHtml: `<section>${htmlParts}</section>`, css: cssParts, jsPath: "/assets/client-deadbeef.js" };
+  }, (input) => {
+    const out = injectTemplate(tpl, { ...input, assetMap: {} });
+    assert.ok(out.includes(`<div id="root">${input.appHtml}</div>`), "appHtml corrupted by replacement metacharacters");
+    const head = out.slice(0, out.indexOf("</head>"));
+    assert.equal((head.match(/<\/style>/gi) || []).length, 1, "Unescaped </style> breakout inside inlined <head> CSS");
+    assert.ok(out.includes(`src="${input.jsPath}"`), "Missing rewritten module script path");
   });
 });
