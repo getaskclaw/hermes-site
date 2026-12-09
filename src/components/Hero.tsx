@@ -1,70 +1,36 @@
-import { useState } from "react";
 import {
-  ArrowDown,
-  ArrowRight,
-  Bot,
-  Check,
-  CheckCircle2,
-  Clock,
-  Copy,
-  FileText,
-  Laptop,
-  Layers,
-  Lock,
-  Mail,
-  MessageSquare,
-  Monitor,
-  Moon,
-  Plug,
-  Search,
-  Sparkles,
-  Sun,
+  ArrowDown, ArrowRight, Bot, Check, CheckCircle2, Clock, Copy, FileText,
+  Laptop, Layers, Lock, Mail, MessageSquare, Monitor, Moon, Plug, Search, Sparkles, Sun,
 } from "lucide-react";
 import { CLI_INSTALL_CMD, DEMO_SCENARIOS, INTEGRATIONS, LINKS } from "../data/content";
 import { HeroStarburstSvg, PlateMarks } from "./ClassicalArt";
 
-type StageMode = "demo" | "light" | "dark";
+const STAGE_TABS = [
+  { id: "demo", icon: Sparkles, long: "Interactive Demo", short: "Demo" },
+  { id: "light", icon: Sun, long: "Screenshots · Light", short: "Light UI" },
+  { id: "dark", icon: Moon, long: "Screenshots · Dark", short: "Dark UI" },
+] as const;
+
+const RAIL_ICONS = [
+  { icon: MessageSquare, title: "Chat", active: true },
+  { icon: Bot, title: "Agents" },
+  { icon: Layers, title: "Workspaces" },
+  { icon: Plug, title: "Tools" },
+  { icon: FileText, title: "Memory & Skills" },
+  { icon: Clock, title: "Schedules" },
+];
 
 export function Hero() {
-  const [stageMode, setStageMode] = useState<StageMode>("demo");
-  const [scenarioId, setScenarioId] = useState<string>(DEMO_SCENARIOS[0].id);
-  const [selectedActionId, setSelectedActionId] = useState<string | null>(null);
-  const [cliCopied, setCliCopied] = useState(false);
-
-  const copyCli = async () => {
-    try {
-      await navigator.clipboard.writeText(CLI_INSTALL_CMD);
-      setCliCopied(true);
-      window.setTimeout(() => setCliCopied(false), 1800);
-    } catch {
-      setCliCopied(true);
-      window.setTimeout(() => setCliCopied(false), 1800);
-    }
-  };
-
   return (
     <>
       <section className="hero" id="top">
         <div className="hero-grid" aria-hidden="true" />
         <HeroStarburstSvg />
         <div className="hero-engraving-wrap" aria-hidden="true">
-          <img
-            src="./assets/plate-hero-atelier.webp"
-            alt=""
-            width={1160}
-            height={509}
-            fetchPriority="high"
-            decoding="async"
-            aria-hidden="true"
-            className="atelier-engraving hero-engraving"
-          />
+          <img src="./assets/plate-hero-atelier.webp" alt="" width={1160} height={509} fetchPriority="high" decoding="async" aria-hidden="true" className="atelier-engraving hero-engraving" />
         </div>
-        <span className="hero-margin-note left" aria-hidden="true">
-          FOLIO 00 // NOUS ARCHIVE
-        </span>
-        <span className="hero-margin-note right" aria-hidden="true">
-          EDITION II · KLEIN BLUEPRINT
-        </span>
+        <span className="hero-margin-note left" aria-hidden="true">FOLIO 00 // NOUS ARCHIVE</span>
+        <span className="hero-margin-note right" aria-hidden="true">EDITION II · KLEIN BLUEPRINT</span>
 
         <div className="container hero-inner">
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="hero-pill">
@@ -97,18 +63,10 @@ export function Hero() {
           <div className="hero-cli-bar">
             <span className="hero-cli-tag">CLI · macOS / Linux</span>
             <code title={CLI_INSTALL_CMD}>{CLI_INSTALL_CMD}</code>
-            <a href={LINKS.docs} target="_blank" rel="noreferrer" className="hero-cli-link">
-              Docs ↗
-            </a>
-            <button
-              type="button"
-              className={`copy-chip ${cliCopied ? "copied" : ""}`}
-              data-copy-text={CLI_INSTALL_CMD}
-              onClick={() => void copyCli()}
-              aria-label="Copy CLI install command"
-            >
-              {cliCopied ? <Check size={13} /> : <Copy size={13} />}
-              <span>{cliCopied ? "Copied" : "Copy"}</span>
+            <a href={LINKS.docs} target="_blank" rel="noreferrer" className="hero-cli-link">Docs ↗</a>
+            <button type="button" className="copy-chip" data-copy-text={CLI_INSTALL_CMD} aria-label="Copy CLI install command">
+              <Copy size={13} aria-hidden="true" />
+              <span>Copy</span>
             </button>
           </div>
 
@@ -124,260 +82,102 @@ export function Hero() {
             </div>
             <div className="stage-toolbar">
               <div className="segmented" role="tablist" aria-label="Workspace preview mode">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={stageMode === "demo"}
-                  className={`segmented-btn ${stageMode === "demo" ? "active" : ""}`}
-                  data-testid="stage-tab-demo"
-                  data-stage-tab="demo"
-                  onClick={() => setStageMode("demo")}
-                >
-                  <Sparkles size={14} aria-hidden="true" />
-                  <span className="tab-long">Interactive Demo</span>
-                  <span className="tab-short">Demo</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={stageMode === "light"}
-                  className={`segmented-btn ${stageMode === "light" ? "active" : ""}`}
-                  data-testid="stage-tab-light"
-                  data-stage-tab="light"
-                  onClick={() => setStageMode("light")}
-                >
-                  <Sun size={14} aria-hidden="true" />
-                  <span className="tab-long">Screenshots · Light</span>
-                  <span className="tab-short">Light UI</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={stageMode === "dark"}
-                  className={`segmented-btn ${stageMode === "dark" ? "active" : ""}`}
-                  data-testid="stage-tab-dark"
-                  data-stage-tab="dark"
-                  onClick={() => setStageMode("dark")}
-                >
-                  <Moon size={14} aria-hidden="true" />
-                  <span className="tab-long">Screenshots · Dark</span>
-                  <span className="tab-short">Dark UI</span>
-                </button>
+                {STAGE_TABS.map(({ id, icon: Icon, long, short }) => (
+                  <button key={id} type="button" role="tab" aria-selected={id === "demo"} className={`segmented-btn ${id === "demo" ? "active" : ""}`} data-testid={`stage-tab-${id}`} data-stage-tab={id}>
+                    <Icon size={14} aria-hidden="true" />
+                    <span className="tab-long">{long}</span>
+                    <span className="tab-short">{short}</span>
+                  </button>
+                ))}
               </div>
-              <span className="stage-caption" data-testid="stage-caption">
-                {stageMode === "demo"
-                  ? "Pick a session or quick action to preview Hermes in action"
-                  : "Actual Hermes Agent web workspace screenshot"}
-              </span>
+              <span className="stage-caption" data-testid="stage-caption">Pick a session or quick action to preview Hermes in action</span>
             </div>
 
             <div className="stage-mat">
               <PlateMarks />
               <div className="stage-window">
                 <div className="stage-chrome">
-                  <div className="traffic-lights" aria-hidden="true">
-                    <span className="tl-red" />
-                    <span className="tl-amber" />
-                    <span className="tl-green" />
-                  </div>
-                  <div className="chrome-url mono">
-                    <Lock size={11} aria-hidden="true" />
-                    <span>hermesagent.com/app</span>
-                  </div>
-                  <span className="stage-chrome-status">
-                    <span className="stage-chrome-dot" aria-hidden="true" />
-                    <span>Cloud Active</span>
-                  </span>
+                  <div className="traffic-lights" aria-hidden="true"><span className="tl-red" /><span className="tl-amber" /><span className="tl-green" /></div>
+                  <div className="chrome-url mono"><Lock size={11} aria-hidden="true" /><span>hermesagent.com/app</span></div>
+                  <span className="stage-chrome-status"><span className="stage-chrome-dot" aria-hidden="true" /><span>Cloud Active</span></span>
                 </div>
 
-                <div className="demo-workspace" data-stage-panel="demo" hidden={stageMode !== "demo"}>
+                <div className="demo-workspace" data-stage-panel="demo">
                   <aside className="demo-rail" aria-label="Agent navigation rail">
-                    <span className="demo-rail-btn active" title="Chat">
-                      <MessageSquare size={16} />
-                    </span>
-                    <span className="demo-rail-btn" title="Agents">
-                      <Bot size={16} />
-                    </span>
-                    <span className="demo-rail-btn" title="Workspaces">
-                      <Layers size={16} />
-                    </span>
-                    <span className="demo-rail-btn" title="Tools">
-                      <Plug size={16} />
-                    </span>
-                    <span className="demo-rail-btn" title="Memory & Skills">
-                      <FileText size={16} />
-                    </span>
-                    <span className="demo-rail-btn" title="Schedules">
-                      <Clock size={16} />
-                    </span>
+                    {RAIL_ICONS.map(({ icon: Icon, title, active }) => (
+                      <span key={title} className={`demo-rail-btn ${active ? "active" : ""}`} title={title}><Icon size={16} /></span>
+                    ))}
                   </aside>
 
                   <aside className="demo-sidebar" aria-label="Sessions column">
                     <div className="demo-sidebar-head">
-                      <div>
-                        <strong>Hermes Agent</strong>
-                        <span className="demo-sidebar-sub">// NOUS RESEARCH</span>
-                      </div>
+                      <div><strong>Hermes Agent</strong><span className="demo-sidebar-sub">// NOUS RESEARCH</span></div>
                       <Search size={15} color="var(--fg-muted)" aria-hidden="true" />
                     </div>
-
                     <div className="demo-session-list">
-                      <span className="demo-group-label">Pinned</span>
-                      {DEMO_SCENARIOS.filter((s) => s.group === "Pinned").map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          data-scenario-id={item.id}
-                          className={`demo-session-item ${item.id === scenarioId ? "active" : ""}`}
-                          onClick={() => {
-                            setScenarioId(item.id);
-                            setSelectedActionId(null);
-                          }}
-                        >
-                          <span className="demo-session-name">
-                            <span className="demo-dot" />
-                            <span>{item.label}</span>
-                          </span>
-                          <span className="demo-session-time">{item.statusTag}</span>
-                        </button>
-                      ))}
-
-                      <span className="demo-group-label">Agents</span>
-                      {DEMO_SCENARIOS.filter((s) => s.group === "Agents").map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          data-scenario-id={item.id}
-                          className={`demo-session-item ${item.id === scenarioId ? "active" : ""}`}
-                          onClick={() => {
-                            setScenarioId(item.id);
-                            setSelectedActionId(null);
-                          }}
-                        >
-                          <span className="demo-session-name">
-                            <span className="demo-dot" />
-                            <span>{item.label}</span>
-                          </span>
-                          <span className="demo-session-time">{item.statusTag}</span>
-                        </button>
+                      {(["Pinned", "Agents"] as const).map((group) => (
+                        <div key={group} style={{ display: "contents" }}>
+                          <span className="demo-group-label">{group}</span>
+                          {DEMO_SCENARIOS.filter((s) => s.group === group).map((item) => (
+                            <button key={item.id} type="button" data-scenario-id={item.id} className={`demo-session-item ${item.id === "inbox" ? "active" : ""}`}>
+                              <span className="demo-session-name"><span className="demo-dot" /><span>{item.label}</span></span>
+                              <span className="demo-session-time">{item.statusTag}</span>
+                            </button>
+                          ))}
+                        </div>
                       ))}
                     </div>
                   </aside>
 
-                  {DEMO_SCENARIOS.map((sc) => {
-                    const isScenarioActive = sc.id === scenarioId;
-                    return (
-                      <div
-                        key={sc.id}
-                        className="demo-main"
-                        data-scenario-panel={sc.id}
-                        hidden={!isScenarioActive}
-                      >
-                        <div className="demo-thread">
-                          <div className="demo-user-row">
-                            <div className="demo-user-bubble">{sc.userPrompt}</div>
-                            <span className="demo-meta-time">{sc.timestamp}</span>
+                  {DEMO_SCENARIOS.map((sc) => (
+                    <div key={sc.id} className="demo-main" data-scenario-panel={sc.id} hidden={sc.id !== "inbox"}>
+                      <div className="demo-thread">
+                        <div className="demo-user-row">
+                          <div className="demo-user-bubble">{sc.userPrompt}</div>
+                          <span className="demo-meta-time">{sc.timestamp}</span>
+                        </div>
+                        <div className="demo-tool-pill"><CheckCircle2 size={14} color="var(--success)" aria-hidden="true" /><span>{sc.toolSummary}</span></div>
+                        <p className="demo-lead">{sc.assistantLead}</p>
+                        <div className="demo-data-card">
+                          <div className="demo-data-head">
+                            <div className="demo-data-title"><Mail size={16} color="var(--accent)" aria-hidden="true" /><div><b>{sc.cardTitle}</b><span>{sc.cardMeta}</span></div></div>
+                            <Monitor size={15} color="var(--fg-muted)" aria-hidden="true" />
                           </div>
-
-                          <div className="demo-tool-pill">
-                            <CheckCircle2 size={14} color="var(--success)" aria-hidden="true" />
-                            <span>{sc.toolSummary}</span>
-                          </div>
-
-                          <p className="demo-lead">{sc.assistantLead}</p>
-
-                          <div className="demo-data-card">
-                            <div className="demo-data-head">
-                              <div className="demo-data-title">
-                                <Mail size={16} color="var(--accent)" aria-hidden="true" />
-                                <div>
-                                  <b>{sc.cardTitle}</b>
-                                  <span>{sc.cardMeta}</span>
-                                </div>
+                          <div className="demo-data-rows">
+                            {sc.rows.map((r) => (
+                              <div key={r.who} className={`demo-data-row ${r.highlight ? "highlight" : ""}`}>
+                                <strong>{r.who}</strong>
+                                <span className="demo-data-time">{r.time}</span>
+                                <span className="demo-data-summary">{r.summary}</span>
                               </div>
-                              <Monitor size={15} color="var(--fg-muted)" aria-hidden="true" />
-                            </div>
-                            <div className="demo-data-rows">
-                              {sc.rows.map((r) => (
-                                <div key={r.who} className={`demo-data-row ${r.highlight ? "highlight" : ""}`}>
-                                  <strong>{r.who}</strong>
-                                  <span className="demo-data-time">{r.time}</span>
-                                  <span className="demo-data-summary">{r.summary}</span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-
-                          <p className="demo-lead" style={{ fontSize: 13.5, color: "var(--fg-secondary)" }}>
-                            {sc.followUpQuestion}
-                          </p>
-
-                          <div className="demo-actions-list">
-                            {sc.quickActions.map((act) => (
-                              <button
-                                key={act.id}
-                                type="button"
-                                data-action-id={act.id}
-                                className={`demo-action-chip ${isScenarioActive && selectedActionId === act.id ? "active" : ""}`}
-                                onClick={() => setSelectedActionId(act.id)}
-                              >
-                                <span className="demo-action-num">{act.id}</span>
-                                <span>{act.label}</span>
-                              </button>
                             ))}
                           </div>
-
+                        </div>
+                        <p className="demo-lead" style={{ fontSize: 13.5, color: "var(--fg-secondary)" }}>{sc.followUpQuestion}</p>
+                        <div className="demo-actions-list">
                           {sc.quickActions.map((act) => (
-                            <div
-                              key={act.id}
-                              className="demo-response-note"
-                              role="status"
-                              data-action-response={act.id}
-                              hidden={!(isScenarioActive && selectedActionId === act.id)}
-                            >
-                              <Check size={15} color="var(--success)" aria-hidden="true" />
-                              <span>{act.response}</span>
-                            </div>
+                            <button key={act.id} type="button" data-action-id={act.id} className="demo-action-chip">
+                              <span className="demo-action-num">{act.id}</span><span>{act.label}</span>
+                            </button>
                           ))}
                         </div>
-
-                        <div className="demo-composer">
-                          <div className="demo-composer-left">
-                            <span>{sc.composerPlaceholder}…</span>
+                        {sc.quickActions.map((act) => (
+                          <div key={act.id} className="demo-response-note" role="status" data-action-response={act.id} hidden>
+                            <Check size={15} color="var(--success)" aria-hidden="true" /><span>{act.response}</span>
                           </div>
-                          <div className="demo-composer-right">
-                            <span className="demo-model-tag">{sc.modelName}</span>
-                            <span className="demo-send-pill">Send</span>
-                          </div>
-                        </div>
+                        ))}
                       </div>
-                    );
-                  })}
+                      <div className="demo-composer">
+                        <div className="demo-composer-left"><span>{sc.composerPlaceholder}…</span></div>
+                        <div className="demo-composer-right"><span className="demo-model-tag">{sc.modelName}</span><span className="demo-send-pill">Send</span></div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
-                <img
-                  src="./assets/hero-app-light.webp"
-                  alt="Hermes Agent light mode workspace"
-                  width={1200}
-                  height={866}
-                  loading="lazy"
-                  decoding="async"
-                  className="stage-screenshot"
-                  data-stage-panel="light"
-                  hidden={stageMode !== "light"}
-                />
-
-                <img
-                  src="./assets/hero-app-dark.webp"
-                  alt="Hermes Agent dark mode workspace"
-                  width={1200}
-                  height={866}
-                  loading="lazy"
-                  decoding="async"
-                  className="stage-screenshot"
-                  data-stage-panel="dark"
-                  hidden={stageMode !== "dark"}
-                />
+                {(["light", "dark"] as const).map((mode) => (
+                  <img key={mode} src={`./assets/hero-app-${mode}.webp`} alt={`Hermes Agent ${mode} mode workspace`} width={1200} height={866} loading="lazy" decoding="async" className="stage-screenshot" data-stage-panel={mode} hidden />
+                ))}
               </div>
             </div>
           </div>
@@ -385,27 +185,16 @@ export function Hero() {
       </section>
 
       <section className="ecosystem-marquee" aria-label="Supported platforms and backends">
-        <div className="container">
-          <p className="ecosystem-label">One agent, one memory — connected across your stack</p>
-        </div>
+        <div className="container"><p className="ecosystem-label">One agent, one memory — connected across your stack</p></div>
         <div className="marquee-viewport">
           <div className="marquee-track">
-            <div className="marquee-group">
-              {INTEGRATIONS.map((name) => (
-                <span key={`a-${name}`} className="marquee-item">
-                  <span>{name}</span>
-                  <span className="marquee-sep" aria-hidden="true">✦</span>
-                </span>
-              ))}
-            </div>
-            <div className="marquee-group marquee-group-dup" aria-hidden="true">
-              {INTEGRATIONS.map((name) => (
-                <span key={`b-${name}`} className="marquee-item">
-                  <span>{name}</span>
-                  <span className="marquee-sep">✦</span>
-                </span>
-              ))}
-            </div>
+            {[false, true].map((dup) => (
+              <div key={String(dup)} className={`marquee-group ${dup ? "marquee-group-dup" : ""}`} aria-hidden={dup || undefined}>
+                {INTEGRATIONS.map((name) => (
+                  <span key={name} className="marquee-item"><span>{name}</span><span className="marquee-sep" aria-hidden="true">✦</span></span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>

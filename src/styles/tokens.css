@@ -1,37 +1,27 @@
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
+  font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("/fonts/instrument-serif-400.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
+  font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap;
   src: url("/fonts/instrument-serif-400-italic.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
+  font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap;
   src: url("/fonts/inter-latin-var.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap;
   src: url("/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
 }
 
-:root,
-html[data-theme="light"] {
+:root {
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root, html[data-theme="light"] {
   color-scheme: light;
   --bg: #f5f2ea;
   --bg-subtle: #ede8dc;
@@ -39,7 +29,6 @@ html[data-theme="light"] {
   --surface-elevated: #ffffff;
   --surface-muted: #efeae0;
   --surface-nav: rgba(245, 242, 234, 0.97);
-  --surface-glass: rgba(245, 242, 234, 0.94);
   --surface-code: #0b1433;
   --border: rgba(16, 22, 40, 0.14);
   --border-strong: rgba(16, 22, 40, 0.28);
@@ -48,7 +37,6 @@ html[data-theme="light"] {
   --fg-secondary: #394359;
   --fg-muted: #59647d;
   --accent: #1432e8;
-  --accent-hover: #0d23ba;
   --accent-btn: #1432e8;
   --accent-btn-hover: #0c21b3;
   --accent-soft: rgba(20, 50, 232, 0.065);
@@ -80,7 +68,6 @@ html[data-theme="dark"] {
   --surface-elevated: #121f54;
   --surface-muted: #0b1438;
   --surface-nav: rgba(7, 13, 38, 0.97);
-  --surface-glass: rgba(7, 13, 38, 0.94);
   --surface-code: #05091a;
   --border: rgba(175, 198, 255, 0.16);
   --border-strong: rgba(175, 198, 255, 0.30);
@@ -89,7 +76,6 @@ html[data-theme="dark"] {
   --fg-secondary: #b7c3e3;
   --fg-muted: #8495c2;
   --accent: #7896ff;
-  --accent-hover: #96aeff;
   --accent-btn: #2545ea;
   --accent-btn-hover: #1b38d4;
   --accent-soft: rgba(120, 150, 255, 0.13);

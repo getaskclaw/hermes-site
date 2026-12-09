@@ -1,277 +1,159 @@
 import "./styles/tokens.css";
 import "./styles/app.css";
 
-function syncThemeSurface(theme: "light" | "dark") {
-  const webImg = document.querySelector<HTMLImageElement>('[data-testid="surfaces-web-img"]');
-  if (webImg) {
-    const nextSrc = theme === "dark" ? webImg.dataset.darkSrc : webImg.dataset.lightSrc;
-    if (nextSrc && webImg.getAttribute("src") !== nextSrc) {
-      webImg.setAttribute("src", nextSrc);
-    }
-    webImg.setAttribute("alt", `Hermes Web ${theme} theme preview`);
-  }
+const q = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
+const qa = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelectorAll<T>(s);
 
-  const toggle = document.querySelector<HTMLButtonElement>('[data-testid="theme-toggle"]');
+function syncThemeSurface(theme: "light" | "dark") {
+  const img = q<HTMLImageElement>('[data-testid="surfaces-web-img"]');
+  const nextSrc = theme === "dark" ? img?.dataset.darkSrc : img?.dataset.lightSrc;
+  if (img && nextSrc) {
+    if (img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
+    img.alt = `Hermes Web ${theme} theme preview`;
+  }
+  const toggle = q<HTMLButtonElement>('[data-testid="theme-toggle"]');
   if (toggle) {
-    const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    const label = `Switch to ${theme === "dark" ? "light" : "dark"} mode`;
     toggle.setAttribute("aria-label", label);
-    toggle.setAttribute("title", label);
+    toggle.title = label;
   }
 }
 
-function initSite() {
-  const docEl = document.documentElement;
-  const initialTheme: "light" | "dark" = docEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  syncThemeSurface(initialTheme);
+function bindTabs(tabSel: string, panelSel: string, getId: (el: HTMLElement) => string, onSwitch?: (id: string) => void) {
+  const tabs = qa<HTMLElement>(tabSel);
+  const panels = qa<HTMLElement>(panelSel);
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const id = getId(tab);
+      tabs.forEach((t) => {
+        const active = getId(t) === id;
+        t.classList.toggle("active", active);
+        if (t.hasAttribute("aria-selected")) t.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((p) => { p.hidden = getId(p) !== id; });
+      onSwitch?.(id);
+    });
+  });
+}
 
-  const themeToggle = document.querySelector<HTMLButtonElement>('[data-testid="theme-toggle"]');
-  themeToggle?.addEventListener("click", () => {
-    const current = docEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    const next: "light" | "dark" = current === "dark" ? "light" : "dark";
+export function initSite() {
+  const docEl = document.documentElement;
+  if (docEl.dataset.siteInit || !q('[data-testid="theme-toggle"]')) return;
+  docEl.dataset.siteInit = "1";
+
+  const getTheme = (): "light" | "dark" => (docEl.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  syncThemeSurface(getTheme());
+
+  q('[data-testid="theme-toggle"]')?.addEventListener("click", () => {
+    const next = getTheme() === "dark" ? "light" : "dark";
     docEl.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("hermes-site-theme", next);
-    } catch {
-      /* ignore storage errors */
-    }
+    try { localStorage.setItem("hermes-site-theme", next); } catch { /* ignore */ }
     syncThemeSurface(next);
   });
 
-  // Mobile navigation drawer
-  const menuBtn = document.querySelector<HTMLButtonElement>("[data-mobile-menu-btn]");
-  const drawer = document.querySelector<HTMLElement>("[data-mobile-drawer]");
+  const menuBtn = q<HTMLButtonElement>("[data-mobile-menu-btn]");
+  const drawer = q("[data-mobile-drawer]");
   if (menuBtn && drawer) {
     const setDrawer = (open: boolean) => {
       drawer.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      menuBtn.setAttribute("aria-label", `${open ? "Close" : "Open"} navigation menu`);
     };
-    menuBtn.addEventListener("click", () => {
-      setDrawer(!drawer.classList.contains("open"));
-    });
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setDrawer(false));
-    });
+    menuBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
+    qa("a", drawer).forEach((a) => a.addEventListener("click", () => setDrawer(false)));
   }
 
-  // Hero preview mode tabs
-  const stageTabs = document.querySelectorAll<HTMLButtonElement>("[data-stage-tab]");
-  const stagePanels = document.querySelectorAll<HTMLElement>("[data-stage-panel]");
-  const stageCaption = document.querySelector<HTMLElement>('[data-testid="stage-caption"]');
-  stageTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const mode = tab.dataset.stageTab;
-      if (!mode) return;
-      stageTabs.forEach((t) => {
-        const active = t.dataset.stageTab === mode;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      stagePanels.forEach((panel) => {
-        panel.hidden = panel.dataset.stagePanel !== mode;
-      });
-      if (stageCaption) {
-        stageCaption.textContent =
-          mode === "demo"
-            ? "Pick a session or quick action to preview Hermes in action"
-            : "Actual Hermes Agent web workspace screenshot";
-      }
-    });
+  const stageCaption = q('[data-testid="stage-caption"]');
+  bindTabs("[data-stage-tab]", "[data-stage-panel]", (el) => el.dataset.stageTab || el.dataset.stagePanel || "", (id) => {
+    if (stageCaption) stageCaption.textContent = id === "demo" ? "Pick a session or quick action to preview Hermes in action" : "Actual Hermes Agent web workspace screenshot";
   });
 
-  // Hero demo scenario selector & quick actions
-  const scenarioBtns = document.querySelectorAll<HTMLButtonElement>("[data-scenario-id]");
-  const scenarioPanels = document.querySelectorAll<HTMLElement>("[data-scenario-panel]");
-  scenarioBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.scenarioId;
-      if (!id) return;
-      scenarioBtns.forEach((b) => b.classList.toggle("active", b.dataset.scenarioId === id));
-      scenarioPanels.forEach((panel) => {
-        const active = panel.dataset.scenarioPanel === id;
-        panel.hidden = !active;
-        panel.querySelectorAll<HTMLButtonElement>("[data-action-id]").forEach((chip) => chip.classList.remove("active"));
-        panel.querySelectorAll<HTMLElement>("[data-action-response]").forEach((note) => {
-          note.hidden = true;
-        });
-      });
-    });
+  bindTabs("[data-scenario-id]", "[data-scenario-panel]", (el) => el.dataset.scenarioId || el.dataset.scenarioPanel || "", () => {
+    qa("[data-action-id]").forEach((c) => c.classList.remove("active"));
+    qa("[data-action-response]").forEach((n) => { (n as HTMLElement).hidden = true; });
   });
 
-  scenarioPanels.forEach((panel) => {
-    const chips = panel.querySelectorAll<HTMLButtonElement>("[data-action-id]");
-    const notes = panel.querySelectorAll<HTMLElement>("[data-action-response]");
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const actionId = chip.dataset.actionId;
-        chips.forEach((c) => c.classList.toggle("active", c.dataset.actionId === actionId));
-        notes.forEach((n) => {
-          n.hidden = n.dataset.actionResponse !== actionId;
-        });
-      });
-    });
+  qa("[data-scenario-panel]").forEach((panel) => {
+    const chips = qa("[data-action-id]", panel);
+    const notes = qa("[data-action-response]", panel);
+    chips.forEach((chip) => chip.addEventListener("click", () => {
+      const id = (chip as HTMLElement).dataset.actionId;
+      chips.forEach((c) => c.classList.toggle("active", (c as HTMLElement).dataset.actionId === id));
+      notes.forEach((n) => { (n as HTMLElement).hidden = (n as HTMLElement).dataset.actionResponse !== id; });
+    }));
   });
 
-  // Features Bento — Gateway channels
-  const gatewayNodes = document.querySelectorAll<HTMLButtonElement>("[data-channel-name]");
-  const gatewayReadout = document.querySelector<HTMLElement>(".gateway-readout");
-  gatewayNodes.forEach((node) => {
-    node.addEventListener("click", () => {
-      const name = node.dataset.channelName || "";
-      const route = node.dataset.channelRoute || "";
-      gatewayNodes.forEach((n) => {
-        const active = n === node;
-        n.classList.toggle("active", active);
-        n.setAttribute("aria-selected", String(active));
-      });
-      if (gatewayReadout) {
-        const left = gatewayReadout.querySelector("span:first-child");
-        if (left) {
-          left.textContent = "";
-          const strong = document.createElement("strong");
-          strong.textContent = `${name}:`;
-          left.append(strong, ` ${route}`);
-        }
-      }
-    });
+  const gatewayNodes = qa<HTMLButtonElement>("[data-channel-name]");
+  const readoutLeft = q(".gateway-readout span:first-child");
+  gatewayNodes.forEach((node) => node.addEventListener("click", () => {
+    gatewayNodes.forEach((n) => { n.classList.toggle("active", n === node); n.setAttribute("aria-selected", String(n === node)); });
+    if (readoutLeft) {
+      readoutLeft.textContent = "";
+      const strong = document.createElement("strong");
+      strong.textContent = `${node.dataset.channelName || ""}:`;
+      readoutLeft.append(strong, ` ${node.dataset.channelRoute || ""}`);
+    }
+  }));
+
+  const memoryItems = qa<HTMLButtonElement>("[data-memory-excerpt]");
+  const memoryExcerpt = q(".memory-excerpt");
+  memoryItems.forEach((item) => item.addEventListener("click", () => {
+    memoryItems.forEach((m) => { m.classList.toggle("active", m === item); m.setAttribute("aria-selected", String(m === item)); });
+    if (memoryExcerpt && item.dataset.memoryExcerpt) memoryExcerpt.textContent = item.dataset.memoryExcerpt;
+  }));
+
+  bindTabs('[data-testid^="sandbox-tab-"]', "[data-sandbox-panel]", (el) => el.dataset.sandboxPanel || (el.getAttribute("data-testid") || "").replace("sandbox-tab-", ""));
+  bindTabs('[data-testid^="surface-tab-"]', "[data-surface-panel]", (el) => el.dataset.surfacePanel || (el.getAttribute("data-testid") || "").replace("surface-tab-", ""));
+
+  const compareBtn = q<HTMLButtonElement>('[data-testid="pricing-compare-toggle"]');
+  const compareTable = q('[data-testid="pricing-compare-table"]');
+  compareBtn?.addEventListener("click", () => {
+    if (!compareTable) return;
+    const next = compareTable.hidden;
+    compareTable.hidden = !next;
+    compareBtn.setAttribute("aria-expanded", String(next));
+    const label = q("[data-compare-label]", compareBtn);
+    if (label) label.textContent = next ? "Hide full plan comparison" : "Compare all plan specs";
+    const up = q(".compare-chevron-up", compareBtn);
+    const down = q(".compare-chevron-down", compareBtn);
+    if (up) up.hidden = !next;
+    if (down) down.hidden = next;
   });
 
-  // Features Bento — Persistent memory files
-  const memoryItems = document.querySelectorAll<HTMLButtonElement>("[data-memory-excerpt]");
-  const memoryExcerpt = document.querySelector<HTMLElement>(".memory-excerpt");
-  memoryItems.forEach((item) => {
-    item.addEventListener("click", () => {
-      memoryItems.forEach((m) => {
-        const active = m === item;
-        m.classList.toggle("active", active);
-        m.setAttribute("aria-selected", String(active));
-      });
-      if (memoryExcerpt && item.dataset.memoryExcerpt) {
-        memoryExcerpt.textContent = item.dataset.memoryExcerpt;
-      }
+  const faqItems = qa(".faq-item");
+  faqItems.forEach((item) => q('[data-testid^="faq-trigger-"]', item)?.addEventListener("click", () => {
+    const open = !item.classList.contains("open");
+    faqItems.forEach((o) => {
+      const on = o === item && open;
+      o.classList.toggle("open", on);
+      q('[data-testid^="faq-trigger-"]', o)?.setAttribute("aria-expanded", String(on));
     });
-  });
+  }));
 
-  // Features Bento — Sandbox backend tabs
-  const sandboxTabs = document.querySelectorAll<HTMLButtonElement>('[data-testid^="sandbox-tab-"]');
-  const sandboxPanels = document.querySelectorAll<HTMLElement>("[data-sandbox-panel]");
-  sandboxTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const id = (tab.getAttribute("data-testid") || "").replace("sandbox-tab-", "");
-      sandboxTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      sandboxPanels.forEach((panel) => {
-        panel.hidden = panel.dataset.sandboxPanel !== id;
-      });
-    });
-  });
-
-  // Plate II — Deployment surfaces tabs
-  const surfaceTabs = document.querySelectorAll<HTMLButtonElement>('[data-testid^="surface-tab-"]');
-  const surfacePanels = document.querySelectorAll<HTMLElement>("[data-surface-panel]");
-  surfaceTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const id = (tab.getAttribute("data-testid") || "").replace("surface-tab-", "");
-      surfaceTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      surfacePanels.forEach((panel) => {
-        panel.hidden = panel.dataset.surfacePanel !== id;
-      });
-    });
-  });
-
-  // Plate III — Pricing comparison table toggle
-  const compareBtn = document.querySelector<HTMLButtonElement>('[data-testid="pricing-compare-toggle"]');
-  const compareTable = document.querySelector<HTMLElement>('[data-testid="pricing-compare-table"]');
-  if (compareBtn && compareTable) {
-    const labelSpan = compareBtn.querySelector<HTMLElement>("[data-compare-label]");
-    const chevUp = compareBtn.querySelector<HTMLElement>(".compare-chevron-up");
-    const chevDown = compareBtn.querySelector<HTMLElement>(".compare-chevron-down");
-    compareBtn.addEventListener("click", () => {
-      const nextOpen = compareTable.hidden;
-      compareTable.hidden = !nextOpen;
-      compareBtn.setAttribute("aria-expanded", String(nextOpen));
-      if (labelSpan) {
-        labelSpan.textContent = nextOpen ? "Hide full plan comparison" : "Compare all plan specs";
-      }
-      if (chevUp) chevUp.hidden = !nextOpen;
-      if (chevDown) chevDown.hidden = nextOpen;
-    });
-  }
-
-  // Plate IV — FAQ accordion
-  const faqItems = document.querySelectorAll<HTMLElement>(".faq-item");
-  faqItems.forEach((item) => {
-    const trigger = item.querySelector<HTMLButtonElement>('[data-testid^="faq-trigger-"]');
-    trigger?.addEventListener("click", () => {
-      const willOpen = !item.classList.contains("open");
-      faqItems.forEach((other) => {
-        const active = other === item && willOpen;
-        other.classList.toggle("open", active);
-        const btn = other.querySelector<HTMLButtonElement>('[data-testid^="faq-trigger-"]');
-        btn?.setAttribute("aria-expanded", String(active));
-      });
-    });
-  });
-
-  // Clipboard copy buttons
-  document.querySelectorAll<HTMLButtonElement>("[data-copy-text]").forEach((btn) => {
+  qa<HTMLButtonElement>("[data-copy-text]").forEach((btn) => {
     let timer = 0;
-    const labelEl = btn.querySelector("span:last-of-type");
-    const originalText = labelEl?.textContent || "Copy";
+    const label = q("span:last-of-type", btn);
+    const orig = label?.textContent || "Copy";
     btn.addEventListener("click", async () => {
-      const text = btn.dataset.copyText;
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        /* ignore clipboard restrictions */
-      }
+      try { await navigator.clipboard.writeText(btn.dataset.copyText || ""); } catch { /* ignore */ }
       btn.classList.add("copied");
-      if (labelEl) labelEl.textContent = originalText.includes("script") ? "Copied!" : "Copied";
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        btn.classList.remove("copied");
-        if (labelEl) labelEl.textContent = originalText;
-      }, 1800);
+      if (label) label.textContent = orig.includes("script") ? "Copied!" : "Copied";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { btn.classList.remove("copied"); if (label) label.textContent = orig; }, 1800);
     });
   });
 
-  // Scroll progress fallback ONLY if CSS animation-timeline: scroll() is unsupported
   if (typeof CSS === "undefined" || !CSS.supports("animation-timeline", "scroll()")) {
-    const bar = document.querySelector<HTMLElement>(".scroll-progress-bar");
+    const bar = q(".scroll-progress-bar");
     if (bar) {
-      let maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-      let rafId = 0;
-      const ro = new ResizeObserver(() => {
-        maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-      });
-      ro.observe(docEl);
-      const update = () => {
-        rafId = 0;
-        const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-        bar.style.transform = `scaleX(${p.toFixed(4)})`;
-      };
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (!rafId) rafId = requestAnimationFrame(update);
-        },
-        { passive: true },
-      );
-      update();
+      let max = Math.max(1, docEl.scrollHeight - window.innerHeight), raf = 0;
+      new ResizeObserver(() => { max = Math.max(1, docEl.scrollHeight - window.innerHeight); }).observe(docEl);
+      const draw = () => { raf = 0; bar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`; };
+      window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+      draw();
     }
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initSite, { once: true });
-} else {
-  initSite();
-}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSite, { once: true });
+else initSite();
