@@ -10,7 +10,7 @@ export function FaqSection() {
       <div className="container">
         <div className="faq-layout">
           <div className="faq-sticky">
-            <span className="eyebrow">FAQs</span>
+            <span className="plate-folio">Plate IV // Compendium</span>
             <h2 className="section-title">Clear answers before you launch</h2>
             <p className="section-subtitle">
               Everything you need to know about subscriptions, pay-as-you-go credits, persistent
@@ -40,7 +40,10 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                   >
-                    <span>{item.q}</span>
+                    <span className="faq-trigger-left">
+                      <span className="faq-index">Q.0{idx + 1}</span>
+                      <span>{item.q}</span>
+                    </span>
                     <ChevronDown size={18} className="faq-chevron" aria-hidden="true" />
                   </button>
                   {isOpen && <div className="faq-answer">{item.a}</div>}

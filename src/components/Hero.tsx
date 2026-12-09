@@ -21,6 +21,7 @@ import {
   Sun,
 } from "lucide-react";
 import { CLI_INSTALL_CMD, DEMO_SCENARIOS, INTEGRATIONS, LINKS } from "../data/content";
+import { HeroStarburstSvg } from "./ClassicalArt";
 
 type StageMode = "demo" | "light" | "dark";
 
@@ -47,8 +48,8 @@ export function Hero() {
   return (
     <>
       <section className="hero" id="top">
-        <div className="hero-backdrop" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
+        <HeroStarburstSvg />
 
         <div className="container hero-inner">
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="hero-pill">
@@ -59,7 +60,7 @@ export function Hero() {
 
           <h1 className="hero-title">
             The Agent That{" "}
-            <span className="hero-title-accent">Grows With You</span>
+            <em className="hero-title-accent">Grows With You</em>
           </h1>
 
           <p className="hero-sub">
@@ -101,6 +102,10 @@ export function Hero() {
           </a>
 
           <div className="hero-stage-wrap">
+            <div className="stage-folio-bar">
+              <span>Plate 00 // Live Workspace Specimen</span>
+              <span>Klein Blueprint · Edition I</span>
+            </div>
             <div className="stage-toolbar">
               <div className="segmented" role="tablist" aria-label="Workspace preview mode">
                 <button

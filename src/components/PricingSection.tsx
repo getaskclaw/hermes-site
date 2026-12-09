@@ -9,7 +9,7 @@ export function PricingSection() {
     <section className="section section-muted" id="pricing">
       <div className="container">
         <div className="section-header center">
-          <span className="eyebrow">Free · Plus · Super · Ultra</span>
+          <span className="plate-folio">Plate III // Access &amp; Plans</span>
           <h2 className="section-title">Plan for every need</h2>
           <p className="section-subtitle">
             All paid tiers include Hermes Agent usage, access to 200+ cutting-edge models, hosted
@@ -42,7 +42,7 @@ export function PricingSection() {
                 href={tier.ctaHref}
                 target="_blank"
                 rel="noreferrer"
-                className={`btn ${tier.featured ? "btn-primary" : "btn-secondary"}`}
+                className={`btn ${tier.featured ? "btn-ivory" : "btn-secondary"}`}
                 style={{ width: "100%" }}
               >
                 <span>{tier.ctaLabel}</span>

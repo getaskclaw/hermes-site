@@ -18,7 +18,7 @@ export function FeaturesBento() {
     <section className="section section-muted" id="features">
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow">Features</span>
+          <span className="plate-folio">Plate I // Capabilities</span>
           <h2 className="section-title">Everything an autonomous agent actually needs</h2>
           <p className="section-subtitle">
             Built to persist context, learn repeatable procedures, delegate parallel work cleanly, and
@@ -31,7 +31,7 @@ export function FeaturesBento() {
             <div>
               <span className="bento-tag">
                 <MessageCircle size={13} aria-hidden="true" />
-                #1 Connect
+                I · #1 Connect
               </span>
               <h3 className="bento-title">Lives Everywhere</h3>
               <p className="bento-desc">
@@ -57,7 +57,7 @@ export function FeaturesBento() {
             <div>
               <span className="bento-tag">
                 <Brain size={13} aria-hidden="true" />
-                #2 Remember
+                II · #2 Remember
               </span>
               <h3 className="bento-title">Persistent Memory</h3>
               <p className="bento-desc">
@@ -87,7 +87,7 @@ export function FeaturesBento() {
             <div>
               <span className="bento-tag">
                 <CalendarClock size={13} aria-hidden="true" />
-                #3 Schedule
+                III · #3 Schedule
               </span>
               <h3 className="bento-title">Focused Automation</h3>
               <p className="bento-desc">
@@ -126,7 +126,7 @@ export function FeaturesBento() {
             <div>
               <span className="bento-tag">
                 <Cpu size={13} aria-hidden="true" />
-                #4 Delegate
+                IV · #4 Delegate
               </span>
               <h3 className="bento-title">Tasks Multiplied</h3>
               <p className="bento-desc">
@@ -163,7 +163,7 @@ export function FeaturesBento() {
             <div>
               <span className="bento-tag">
                 <Globe size={13} aria-hidden="true" />
-                #5 Search
+                V · #5 Search
               </span>
               <h3 className="bento-title">Browse the Web</h3>
               <p className="bento-desc">
@@ -188,7 +188,7 @@ export function FeaturesBento() {
             <div>
               <span className="bento-tag">
                 <Shield size={13} aria-hidden="true" />
-                #6 Experiment
+                VI · #6 Experiment
               </span>
               <h3 className="bento-title">Isolated Sandboxing</h3>
               <p className="bento-desc">

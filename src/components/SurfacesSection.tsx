@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Cloud, Copy, Download, Laptop, Terminal } from "lucide-react";
 import { CLI_INSTALL_CMD, LINKS } from "../data/content";
+import { PlateMarks } from "./ClassicalArt";
 
 type SurfaceId = "web" | "desktop" | "cli";
 
@@ -27,7 +28,7 @@ export function SurfacesSection({ theme }: SurfacesSectionProps) {
     <section className="section" id="surfaces">
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow">Any Surface</span>
+          <span className="plate-folio">Plate II // Deployment Surfaces</span>
           <h2 className="section-title">Hermes Agent In Any Surface</h2>
           <p className="section-subtitle">
             Access the exact same agent, memories, and scheduled tasks from the browser, native desktop,
@@ -47,7 +48,8 @@ export function SurfacesSection({ theme }: SurfacesSectionProps) {
             >
               <div className="surface-tab-head">
                 <span className="surface-tab-title">
-                  <Cloud size={19} color="var(--accent)" aria-hidden="true" />
+                  <span className="surface-num">01</span>
+                  <Cloud size={18} color="var(--accent)" aria-hidden="true" />
                   <span>Hermes Web</span>
                 </span>
                 <span className="surface-badge">Recommended · Nous Cloud</span>
@@ -68,7 +70,8 @@ export function SurfacesSection({ theme }: SurfacesSectionProps) {
             >
               <div className="surface-tab-head">
                 <span className="surface-tab-title">
-                  <Laptop size={19} color="var(--accent)" aria-hidden="true" />
+                  <span className="surface-num">02</span>
+                  <Laptop size={18} color="var(--accent)" aria-hidden="true" />
                   <span>Hermes Desktop</span>
                 </span>
                 <span className="surface-badge">Your Machine · macOS / Win / Linux</span>
@@ -89,7 +92,8 @@ export function SurfacesSection({ theme }: SurfacesSectionProps) {
             >
               <div className="surface-tab-head">
                 <span className="surface-tab-title">
-                  <Terminal size={19} color="var(--accent)" aria-hidden="true" />
+                  <span className="surface-num">03</span>
+                  <Terminal size={18} color="var(--accent)" aria-hidden="true" />
                   <span>Hermes CLI</span>
                 </span>
                 <span className="surface-badge">Terminal or $5 VPS · SSH</span>
@@ -102,6 +106,7 @@ export function SurfacesSection({ theme }: SurfacesSectionProps) {
           </div>
 
           <div className="surface-preview-stage">
+            <PlateMarks />
             {active === "web" && (
               <>
                 <div className="surface-stage-meta">

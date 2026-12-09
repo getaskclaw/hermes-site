@@ -1,5 +1,6 @@
 import { ArrowRight, Github } from "lucide-react";
 import { LINKS } from "../data/content";
+import { ClosingRaysSvg } from "./ClassicalArt";
 import { HermesWingIcon } from "./Navbar";
 
 export function Footer() {
@@ -7,16 +8,19 @@ export function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="closing-cta">
+          <ClosingRaysSvg />
           <div>
-            <h2>Ready for an agent that grows with you?</h2>
+            <h2>
+              Ready for an agent that <em>grows with you</em>?
+            </h2>
             <p>Start in the browser in 60 seconds, install Hermes Desktop, or self-host for free.</p>
           </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <a href={LINKS.launch} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg">
-              <span>Launch Hermes Agent</span>
+            <a href={LINKS.launch} target="_blank" rel="noreferrer" className="btn btn-ivory btn-lg">
+              <span>Launch Hermes Web</span>
               <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a href={LINKS.github} target="_blank" rel="noreferrer" className="btn btn-secondary btn-lg">
+            <a href={LINKS.github} target="_blank" rel="noreferrer" className="btn btn-klein-ghost btn-lg">
               <Github size={17} aria-hidden="true" />
               <span>Star on GitHub</span>
             </a>
