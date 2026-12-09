@@ -4,6 +4,20 @@ import "./styles/app.css";
 const q = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const qa = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelectorAll<T>(s);
 
+type Edition = "klein" | "vermilion" | "verdigris" | "mezzotint";
+const EDITIONS = new Set<string>(["klein", "vermilion", "verdigris", "mezzotint"]);
+const isEdition = (v: string | null | undefined): v is Edition => typeof v === "string" && EDITIONS.has(v);
+
+function syncEditionUI(edition: Edition) {
+  document.documentElement.setAttribute("data-edition", edition);
+  qa<HTMLButtonElement>("[data-edition-btn]").forEach((btn) => {
+    const active = btn.dataset.editionBtn === edition;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-checked", String(active));
+    btn.tabIndex = active ? 0 : -1;
+  });
+}
+
 function syncThemeSurface(theme: "light" | "dark") {
   const img = q<HTMLImageElement>('[data-testid="surfaces-web-img"]');
   const nextSrc = theme === "dark" ? img?.dataset.darkSrc : img?.dataset.lightSrc;
@@ -73,13 +87,42 @@ export function initSite(): () => void {
   let ro: ResizeObserver | null = null;
 
   const getTheme = (): "light" | "dark" => (docEl.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  const getEdition = (): Edition => {
+    const cur = docEl.getAttribute("data-edition");
+    return isEdition(cur) ? cur : "klein";
+  };
   syncThemeSurface(getTheme());
+  syncEditionUI(getEdition());
 
   q('[data-testid="theme-toggle"]')?.addEventListener("click", () => {
     const next = getTheme() === "dark" ? "light" : "dark";
     docEl.setAttribute("data-theme", next);
     try { localStorage.setItem("hermes-site-theme", next); } catch { /* ignore */ }
     syncThemeSurface(next);
+  }, { signal });
+
+  qa<HTMLButtonElement>("[data-edition-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.editionBtn;
+      if (!isEdition(next)) return;
+      try { localStorage.setItem("hermes-site-edition", next); } catch { /* ignore */ }
+      syncEditionUI(next);
+    }, { signal });
+  });
+  qa("[data-edition-group]").forEach((group) => wireTabArrows(qa<HTMLElement>("[data-edition-btn]", group), signal));
+
+  window.addEventListener("storage", (e) => {
+    if (e.storageArea && e.storageArea !== localStorage) return;
+    if (e.key === null || e.key === "hermes-site-theme") {
+      const val = e.key === null ? null : e.newValue;
+      const nextTheme = val === "dark" ? "dark" : "light";
+      docEl.setAttribute("data-theme", nextTheme);
+      syncThemeSurface(nextTheme);
+    }
+    if (e.key === null || e.key === "hermes-site-edition") {
+      const val = e.key === null ? null : e.newValue;
+      syncEditionUI(isEdition(val) ? val : "klein");
+    }
   }, { signal });
 
   const menuBtn = q<HTMLButtonElement>("[data-mobile-menu-btn]");

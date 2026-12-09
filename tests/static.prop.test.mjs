@@ -39,6 +39,18 @@ test("P01: CSS custom property totality & light/dark theme symmetry", () => {
     if (token === "color-scheme") continue;
     assert.ok(darkVars.has(token), `Theme token ${token} defined in light theme is missing in dark theme`);
   }
+
+  for (const ed of ["vermilion", "verdigris", "mezzotint"]) {
+    const lightRe = new RegExp(`html\\[data-edition="${ed}"\\]\\s*\\{([\\s\\S]*?)\\}`);
+    const darkRe = new RegExp(`html\\[data-edition="${ed}"\\]\\[data-theme="dark"\\]\\s*\\{([\\s\\S]*?)\\}`);
+    const lightM = tokensCss.match(lightRe);
+    const darkM = tokensCss.match(darkRe);
+    assert.ok(lightM, `Missing light edition block for ${ed}`);
+    assert.ok(darkM, `Missing dark edition block for ${ed}`);
+    for (const token of [...extractVars(lightM[1]), ...extractVars(darkM[1])]) {
+      assert.ok(allDefined.has(token), `Edition ${ed} overrides unknown token ${token}`);
+    }
+  }
 });
 
 test("P02: Public repo hygiene scanner (with positive-control self-test)", () => {

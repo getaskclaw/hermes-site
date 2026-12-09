@@ -29,6 +29,14 @@ export const INTEGRATIONS = [
   "macOS", "Windows", "Linux", "Docker", "SSH", "Singularity", "Modal",
 ] as const;
 
+export const PRINT_EDITIONS = [
+  { id: "klein", short: "Klein", label: "Klein Atelier", swatch: "#1432e8", darkSwatch: "#6b8bff" },
+  { id: "vermilion", short: "Vermilion", label: "Vermilion Woodblock", swatch: "#b52414", darkSwatch: "#f06c59" },
+  { id: "verdigris", short: "Verdigris", label: "Verdigris Folio", swatch: "#0b6e52", darkSwatch: "#4fd9ab" },
+  { id: "mezzotint", short: "Mezzotint", label: "Sepia Mezzotint", swatch: "#5e3d18", darkSwatch: "#d9b162" },
+] as const;
+export type PrintEditionId = (typeof PRINT_EDITIONS)[number]["id"];
+
 export interface DemoScenario {
   id: string;
   label: string;

@@ -15,15 +15,15 @@
     <link rel="preload" href="/assets/plate-hero-atelier.webp" as="image" fetchpriority="high" />
     <script>
       (() => {
+        const root = document.documentElement;
         try {
           const saved = localStorage.getItem("hermes-site-theme");
-          if (saved === "dark" || saved === "light") {
-            document.documentElement.setAttribute("data-theme", saved);
-          } else {
-            document.documentElement.setAttribute("data-theme", "light");
-          }
+          root.setAttribute("data-theme", saved === "dark" || saved === "light" ? saved : "light");
+          const ed = localStorage.getItem("hermes-site-edition");
+          root.setAttribute("data-edition", ed === "vermilion" || ed === "verdigris" || ed === "mezzotint" ? ed : "klein");
         } catch {
-          document.documentElement.setAttribute("data-theme", "light");
+          root.setAttribute("data-theme", "light");
+          root.setAttribute("data-edition", "klein");
         }
       })();
     </script>

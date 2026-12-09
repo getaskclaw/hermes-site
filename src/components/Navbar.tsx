@@ -1,5 +1,5 @@
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
-import { LINKS } from "../data/content";
+import { LINKS, PRINT_EDITIONS } from "../data/content";
 
 export function HermesWingIcon({ size = 18 }: { size?: number }) {
   return (
@@ -46,6 +46,22 @@ export function Navbar() {
           <NavLinkList />
         </nav>
         <div className="nav-actions">
+          <div className="edition-picker" role="radiogroup" aria-label="Print edition" data-edition-group="desktop" data-testid="edition-picker">
+            {PRINT_EDITIONS.map((ed, idx) => (
+              <button
+                key={ed.id}
+                type="button"
+                role="radio"
+                aria-checked={idx === 0}
+                tabIndex={idx === 0 ? 0 : -1}
+                className={`edition-dot swatch-${ed.id}${idx === 0 ? " active" : ""}`}
+                data-edition-btn={ed.id}
+                data-testid={`edition-${ed.id}`}
+                aria-label={`${ed.label} print edition`}
+                title={ed.label}
+              />
+            ))}
+          </div>
           <button type="button" className="theme-toggle" data-testid="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
             <span className="theme-icon-sun" aria-hidden="true"><Sun size={16} /></span>
             <span className="theme-icon-moon" aria-hidden="true"><Moon size={16} /></span>
@@ -62,6 +78,27 @@ export function Navbar() {
         </div>
       </div>
       <div className="mobile-drawer" data-mobile-drawer>
+        <div className="mobile-edition-row">
+          <span className="mobile-edition-label">Print Edition</span>
+          <div className="mobile-edition-grid" role="radiogroup" aria-label="Print edition" data-edition-group="mobile">
+            {PRINT_EDITIONS.map((ed, idx) => (
+              <button
+                key={ed.id}
+                type="button"
+                role="radio"
+                aria-checked={idx === 0}
+                tabIndex={idx === 0 ? 0 : -1}
+                className={`mobile-edition-btn swatch-${ed.id}${idx === 0 ? " active" : ""}`}
+                data-edition-btn={ed.id}
+                data-testid={`mobile-edition-${ed.id}`}
+                aria-label={`${ed.label} print edition`}
+              >
+                <span className="mobile-edition-swatch" aria-hidden="true" />
+                <span>{ed.short}</span>
+              </button>
+            ))}
+          </div>
+        </div>
         <NavLinkList extra={[{ label: "Nous Portal", href: LINKS.portal, external: true }]} />
       </div>
       <div className="scroll-progress" aria-hidden="true"><div className="scroll-progress-bar" /></div>

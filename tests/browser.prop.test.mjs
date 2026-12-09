@@ -65,7 +65,7 @@ after(async () => {
 test(`P05 & P06: Zero horizontal overflow, CLI visibility switch & unclipped hero stage tabs (seed=${SEED})`, async () => {
   const rng = createRng(SEED ^ 0x506);
   const mobileWidths = sampleViewports(rng, 2, 320, 640, [320, 390, 640]);
-  const desktopWidths = sampleViewports(rng, 2, 641, 1920, [641, 1080, 1440]);
+  const desktopWidths = sampleViewports(rng, 2, 641, 1920, [641, 861, 960, 1080, 1440]);
   const allWidths = [...mobileWidths, ...desktopWidths];
 
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -140,58 +140,61 @@ test(`P07: Hero two-line title balance & pricing CTA baseline alignment + allowa
   await ctx.close();
 });
 
-test("P08 & P10: WCAG AA contrast (>= 4.5:1 including brass folios CE-4) & dark cyanotype filter invariant", async () => {
+test("P08 & P10: WCAG AA contrast (>= 4.5:1 across 4 editions x 2 polarities) & engraving filter invariant", async () => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const page = await ctx.newPage();
   await page.goto(targetUrl, { waitUntil: "networkidle" });
 
-  for (const theme of ["light", "dark"]) {
-    if ((await page.getAttribute("html", "data-theme")) !== theme) await page.click('[data-testid="theme-toggle"]');
-    await page.waitForTimeout(80);
+  for (const edition of ["klein", "vermilion", "verdigris", "mezzotint"]) {
+    await page.click(`[data-testid="edition-${edition}"]`);
+    for (const theme of ["light", "dark"]) {
+      if ((await page.getAttribute("html", "data-theme")) !== theme) await page.click('[data-testid="theme-toggle"]');
+      await page.waitForTimeout(80);
 
-    const samples = await page.evaluate(() => {
-      const parseBgFromGradient = (bgImg) => [...bgImg.matchAll(/rgba?\([^)]+\)|#[0-9a-fA-F]{3,8}/g)][0]?.[0] || null;
-      const effectiveBg = (el) => {
-        let cur = el;
-        while (cur) {
-          const st = getComputedStyle(cur);
-          const bg = st.backgroundColor;
-          const m = bg.match(/rgba?\(\s*\d+,\s*\d+,\s*\d+(?:,\s*([0-9.]+))?\)/);
-          if (m && (m[1] === undefined || Number(m[1]) > 0.85)) return bg;
-          if (st.backgroundImage?.includes("linear-gradient")) {
-            const gColor = parseBgFromGradient(st.backgroundImage);
-            if (gColor) return gColor;
+      const samples = await page.evaluate(() => {
+        const parseBgFromGradient = (bgImg) => [...bgImg.matchAll(/rgba?\([^)]+\)|#[0-9a-fA-F]{3,8}/g)][0]?.[0] || null;
+        const effectiveBg = (el) => {
+          let cur = el;
+          while (cur) {
+            const st = getComputedStyle(cur);
+            const bg = st.backgroundColor;
+            const m = bg.match(/rgba?\(\s*\d+,\s*\d+,\s*\d+(?:,\s*([0-9.]+))?\)/);
+            if (m && (m[1] === undefined || Number(m[1]) > 0.85)) return bg;
+            if (st.backgroundImage?.includes("linear-gradient")) {
+              const gColor = parseBgFromGradient(st.backgroundImage);
+              if (gColor) return gColor;
+            }
+            cur = cur.parentElement;
           }
-          cur = cur.parentElement;
-        }
-        return getComputedStyle(document.body).backgroundColor;
-      };
-      const targets = [
-        ".hero .btn-primary", ".price-card.featured .btn-ivory", ".segmented-btn.active",
-        ".unofficial-banner", ".hero-sub", "#features .section-subtitle", "#surfaces .section-subtitle",
-        "#features .plate-folio", ".bento-folio", ".pricing-art-caption",
-      ].map((sel) => {
-        const el = document.querySelector(sel);
-        return { sel, fg: getComputedStyle(el).color, bg: effectiveBg(el) };
+          return getComputedStyle(document.body).backgroundColor;
+        };
+        const targets = [
+          ".hero .btn-primary", ".price-card.featured .btn-ivory", ".segmented-btn.active",
+          ".unofficial-banner", ".hero-sub", "#features .section-subtitle", "#surfaces .section-subtitle",
+          "#features .plate-folio", ".bento-folio", ".pricing-art-caption",
+        ].map((sel) => {
+          const el = document.querySelector(sel);
+          return { sel, fg: getComputedStyle(el).color, bg: effectiveBg(el) };
+        });
+        const engravings = [...document.querySelectorAll(".atelier-engraving, .engraving-on-dark")].map((el) => ({
+          cls: el.className, blend: getComputedStyle(el).mixBlendMode, filter: getComputedStyle(el).filter,
+        }));
+        return { targets, engravings };
       });
-      const engravings = [...document.querySelectorAll(".atelier-engraving, .engraving-on-dark")].map((el) => ({
-        cls: el.className, blend: getComputedStyle(el).mixBlendMode, filter: getComputedStyle(el).filter,
-      }));
-      return { targets, engravings };
-    });
 
-    for (const s of samples.targets) {
-      const fg = parseRgb(s.fg), bg = parseRgb(s.bg);
-      assert.ok(fg && bg, `Color parse error for ${s.sel} (${theme})`);
-      const ratio = contrastRatio(fg, bg);
-      assert.ok(ratio >= 4.5, `WCAG AA contrast failure in ${theme} for ${s.sel}: ${ratio.toFixed(2)} < 4.5 (${s.fg} on ${s.bg})`);
-    }
-    for (const eng of samples.engravings) {
-      if (eng.cls.includes("engraving-on-dark") || theme === "dark") {
-        assert.equal(eng.blend, "screen");
-        assert.match(eng.filter, /grayscale\(1\).*invert\(1\)|invert\(1\).*grayscale\(1\)/);
-      } else {
-        assert.equal(eng.blend, "multiply");
+      for (const s of samples.targets) {
+        const fg = parseRgb(s.fg), bg = parseRgb(s.bg);
+        assert.ok(fg && bg, `Color parse error for ${s.sel} (${edition}/${theme})`);
+        const ratio = contrastRatio(fg, bg);
+        assert.ok(ratio >= 4.5, `WCAG AA contrast failure in ${edition}/${theme} for ${s.sel}: ${ratio.toFixed(2)} < 4.5 (${s.fg} on ${s.bg})`);
+      }
+      for (const eng of samples.engravings) {
+        if (eng.cls.includes("engraving-on-dark") || theme === "dark") {
+          assert.equal(eng.blend, "screen");
+          assert.match(eng.filter, /grayscale\(1\).*invert\(1\)|invert\(1\).*grayscale\(1\)/);
+        } else {
+          assert.equal(eng.blend, "multiply");
+        }
       }
     }
   }
@@ -235,6 +238,41 @@ test(`P09: Theme toggle state machine, localStorage persistence & dark Surfaces 
     await assertSynced(99);
     await ctx.close();
   }
+
+  // Edition state machine: invalid fallback -> reload persistence -> radiogroup keyboard nav -> cross-tab StorageEvent
+  const edCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await edCtx.addInitScript(() => {
+    if (!sessionStorage.getItem("__prop_ed_init")) {
+      sessionStorage.setItem("__prop_ed_init", "1");
+      localStorage.setItem("hermes-site-edition", "bogus");
+    }
+  });
+  const edPage = await edCtx.newPage();
+  await edPage.goto(targetUrl, { waitUntil: "networkidle" });
+  assert.equal(await edPage.getAttribute("html", "data-edition"), "klein", "Invalid stored edition must fall back to klein");
+
+  await edPage.click('[data-testid="edition-verdigris"]');
+  assert.equal(await edPage.getAttribute("html", "data-edition"), "verdigris");
+  assert.equal(await edPage.evaluate(() => localStorage.getItem("hermes-site-edition")), "verdigris");
+  await edPage.reload({ waitUntil: "networkidle" });
+  assert.equal(await edPage.getAttribute("html", "data-edition"), "verdigris", "Selected edition must persist across reload");
+  assert.equal(await edPage.getAttribute('[data-testid="edition-verdigris"]', "aria-checked"), "true");
+
+  await edPage.focus('[data-testid="edition-verdigris"]');
+  await edPage.keyboard.press("ArrowRight");
+  assert.equal(await edPage.getAttribute("html", "data-edition"), "mezzotint");
+  await edPage.keyboard.press("Home");
+  assert.equal(await edPage.getAttribute("html", "data-edition"), "klein");
+  await edPage.keyboard.press("End");
+  assert.equal(await edPage.getAttribute("html", "data-edition"), "mezzotint");
+
+  await edPage.evaluate(() => {
+    window.dispatchEvent(new StorageEvent("storage", { key: "hermes-site-theme", newValue: "dark" }));
+    window.dispatchEvent(new StorageEvent("storage", { key: "hermes-site-edition", newValue: "vermilion" }));
+  });
+  assert.equal(await edPage.getAttribute("html", "data-theme"), "dark", "Cross-tab storage event must sync theme");
+  assert.equal(await edPage.getAttribute("html", "data-edition"), "vermilion", "Cross-tab storage event must sync edition");
+  await edCtx.close();
 });
 
 test("P11: Visible image aspect-ratio preservation & explicit width/height attributes", async () => {
@@ -305,6 +343,7 @@ test(`P12, P13 & P19: 40-step stateful fuzzing, single-origin, paint hygiene & c
     ...["MEMORY.md", "skills/deploy.md", "USER.md"].map((f) => ({ sel: `[data-testid="memory-file-${f}"]` })),
     ...["docker", "modal", "ssh", "singularity", "local"].map((id) => ({ sel: `[data-testid="sandbox-tab-${id}"]` })),
     ...["web", "desktop", "cli"].map((id) => ({ sel: `[data-testid="surface-tab-${id}"]` })),
+    ...["klein", "vermilion", "verdigris", "mezzotint"].map((id) => ({ sel: `[data-testid="edition-${id}"]` })),
     { sel: '[data-testid="pricing-compare-toggle"]' },
     ...[0, 1, 2, 3, 4].map((i) => ({ sel: `[data-testid="faq-trigger-${i}"]` })),
   ];
@@ -322,12 +361,17 @@ test(`P12, P13 & P19: 40-step stateful fuzzing, single-origin, paint hygiene & c
         open: item.classList.contains("open"),
         expanded: item.querySelector('[data-testid^="faq-trigger-"]').getAttribute("aria-expanded") === "true",
       }));
+      const edBtns = [...document.querySelectorAll('[data-testid="edition-picker"] [data-edition-btn]')];
+      const checkedEds = edBtns.filter((b) => b.classList.contains("active") && b.getAttribute("aria-checked") === "true");
       return {
         stage: checkGroup("[data-stage-tab]", "[data-stage-panel]", (el) => el.dataset.stageTab, "stagePanel"),
         sandbox: checkGroup('[data-testid^="sandbox-tab-"]', "[data-sandbox-panel]", (el) => el.getAttribute("data-testid").replace("sandbox-tab-", ""), "sandboxPanel"),
         surface: checkGroup('[data-testid^="surface-tab-"]', "[data-surface-panel]", (el) => el.getAttribute("data-testid").replace("surface-tab-", ""), "surfacePanel"),
         scenarios: checkGroup("[data-scenario-id]", "[data-scenario-panel]", (el) => el.dataset.scenarioId, "scenarioPanel"),
         faqStates,
+        editionAttr: document.documentElement.getAttribute("data-edition"),
+        checkedEdCount: checkedEds.length,
+        checkedEdId: checkedEds[0]?.dataset.editionBtn || null,
         cmpExpanded: document.querySelector('[data-testid="pricing-compare-toggle"]').getAttribute("aria-expanded") === "true",
         cmpVisible: !document.querySelector('[data-testid="pricing-compare-table"]').hidden,
       };
@@ -337,6 +381,8 @@ test(`P12, P13 & P19: 40-step stateful fuzzing, single-origin, paint hygiene & c
       assert.equal(g.visibleCount, 1, `${name} visibleCount`);
       assert.equal(g.tabId, g.panelId, `${name} tab/panel mismatch`);
     }
+    assert.equal(inv.checkedEdCount, 1, "Expected exactly 1 checked desktop edition button");
+    assert.equal(inv.editionAttr, inv.checkedEdId, "html[data-edition] must match checked edition button");
     assert.ok(inv.faqStates.filter((f) => f.open).length <= 1);
     for (const f of inv.faqStates) assert.equal(f.open, f.expanded);
     assert.equal(inv.cmpExpanded, inv.cmpVisible);
