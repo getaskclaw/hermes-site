@@ -63,7 +63,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            <span className="theme-icon-sun" aria-hidden="true">
+              <Sun size={16} />
+            </span>
+            <span className="theme-icon-moon" aria-hidden="true">
+              <Moon size={16} />
+            </span>
           </button>
 
           <a href={LINKS.portal} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm nav-portal-link">
@@ -78,16 +83,22 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <button
             type="button"
             className="mobile-menu-btn"
+            data-mobile-menu-btn
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            <span className="menu-icon-open" aria-hidden="true">
+              <Menu size={18} />
+            </span>
+            <span className="menu-icon-close" aria-hidden="true">
+              <X size={18} />
+            </span>
           </button>
         </div>
       </div>
 
-      <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
+      <div className={`mobile-drawer ${menuOpen ? "open" : ""}`} data-mobile-drawer>
         {navItems.map((item) => (
           <a
             key={item.label}

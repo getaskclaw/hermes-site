@@ -35,7 +35,7 @@ export function FaqSection() {
             {FAQS.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={item.q} className={`faq-item ${isOpen ? "open" : ""}`}>
+                <div key={item.q} className={`faq-item ${isOpen ? "open" : ""}`} data-faq-index={idx}>
                   <button
                     type="button"
                     className="faq-trigger"

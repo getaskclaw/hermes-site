@@ -130,6 +130,8 @@ export function FeaturesBento() {
                       role="tab"
                       aria-selected={channel.id === item.id}
                       data-testid={`gateway-channel-${item.id}`}
+                      data-channel-name={item.name}
+                      data-channel-route={item.route}
                       className={`gateway-node ${channel.id === item.id ? "active" : ""}`}
                       onClick={() => setChannelId(item.id)}
                     >
@@ -173,6 +175,7 @@ export function FeaturesBento() {
                     role="tab"
                     aria-selected={memory.file === item.file}
                     data-testid={`memory-file-${item.file}`}
+                    data-memory-excerpt={item.excerpt}
                     className={`memory-item ${memory.file === item.file ? "active" : ""}`}
                     onClick={() => setMemoryFile(item.file)}
                   >
@@ -375,35 +378,46 @@ export function FeaturesBento() {
                 <span className="sandbox-isolation-pill">NAMESPACED · ZERO HOST MUTATION</span>
               </div>
 
-              <div className="sandbox-detail-box">
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-                  <strong style={{ fontSize: 13.5 }}>{backend.tagline}</strong>
-                  <span className="surface-badge">{backend.badge}</span>
-                </div>
-                <div className="sandbox-cmd-wrap">
-                  <pre className="sandbox-cmd-line mono" style={{ margin: 0 }}>
-                    <code>$ {backend.command}</code>
-                  </pre>
-                  <button
-                    type="button"
-                    className={`sandbox-copy-btn ${cmdCopied ? "copied" : ""}`}
-                    data-testid="sandbox-copy-cmd"
-                    onClick={() => void copySandboxCmd()}
-                    aria-label="Copy sandbox command"
+              {SANDBOX_BACKENDS.map((item) => {
+                const isSelected = backend.id === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    className="sandbox-detail-box"
+                    data-sandbox-panel={item.id}
+                    hidden={!isSelected}
                   >
-                    {cmdCopied ? <Check size={12} /> : <Copy size={12} />}
-                    <span>{cmdCopied ? "Copied" : "Copy"}</span>
-                  </button>
-                </div>
-                <div className="sandbox-checks">
-                  {backend.details.map((d) => (
-                    <span key={d}>
-                      <Check size={13} color="var(--success)" aria-hidden="true" />
-                      {d}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+                      <strong style={{ fontSize: 13.5 }}>{item.tagline}</strong>
+                      <span className="surface-badge">{item.badge}</span>
+                    </div>
+                    <div className="sandbox-cmd-wrap">
+                      <pre className="sandbox-cmd-line mono" style={{ margin: 0 }}>
+                        <code>$ {item.command}</code>
+                      </pre>
+                      <button
+                        type="button"
+                        className={`sandbox-copy-btn ${isSelected && cmdCopied ? "copied" : ""}`}
+                        data-testid={isSelected ? "sandbox-copy-cmd" : undefined}
+                        data-copy-text={item.command}
+                        onClick={() => void copySandboxCmd()}
+                        aria-label="Copy sandbox command"
+                      >
+                        {isSelected && cmdCopied ? <Check size={12} /> : <Copy size={12} />}
+                        <span>{isSelected && cmdCopied ? "Copied" : "Copy"}</span>
+                      </button>
+                    </div>
+                    <div className="sandbox-checks">
+                      {item.details.map((d) => (
+                        <span key={d}>
+                          <Check size={13} color="var(--success)" aria-hidden="true" />
+                          {d}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </article>
         </div>

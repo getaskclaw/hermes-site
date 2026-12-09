@@ -4,7 +4,7 @@
 
 ## Overview
 
-A classical-atelier **Museum Monograph** and architectural cyanotype redesign of the Hermes Agent landing page built with **React 19**, **TypeScript**, **Vite 6** (`base: "./"`), and **lucide-react**.
+A classical-atelier **Museum Monograph** and architectural cyanotype redesign of the Hermes Agent landing page authored in **React 19 + TypeScript**, compiled via **build-time SSR static pre-rendering (`scripts/build-static.mjs`)** into pre-rendered HTML with inlined minified CSS, self-hosted `.woff2` fonts, and a `~6 KB` zero-React native interactive runtime (`src/client.ts`).
 
 ### Key UX & Visual Highlights
 
@@ -27,14 +27,20 @@ A classical-atelier **Museum Monograph** and architectural cyanotype redesign of
 ├── index.html                          # Document shell, fonts, meta & noindex policy
 ├── vite.config.ts                      # Vite 6 config with relative asset base ("./")
 ├── DESIGN.md                           # Klein Blueprint × Classical Atelier design monograph
-├── public/assets/
-│   ├── hero-app-light.webp             # Web app light screenshot
-│   ├── hero-app-dark.webp              # Web app dark screenshot
-│   ├── plate-hero-atelier.webp         # Winged astrolabe copperplate etching
-│   ├── plate-celestial-pricing.webp    # Armillary sphere copperplate etching
-│   └── plate-closing-wings.webp        # Winged compass rose copperplate etching
+├── public/
+│   ├── fonts/                          # Self-hosted Latin woff2 faces (zero external font requests)
+│   └── assets/
+│       ├── hero-app-light.webp         # Web app light screenshot (1200w)
+│       ├── hero-app-dark.webp          # Web app dark screenshot (1200w)
+│       ├── plate-hero-atelier.webp     # Winged astrolabe copperplate etching
+│       ├── plate-celestial-pricing.webp# Armillary sphere copperplate etching
+│       └── plate-closing-wings.webp    # Winged compass rose copperplate etching
+├── scripts/
+│   └── build-static.mjs                # Vite SSR HTML pre-render + CSS inline + client JS build
 └── src/
-    ├── App.tsx                         # Unofficial notice banner, theme state, scroll progress
+    ├── App.tsx                         # Dev shell + notice banner & theme state
+    ├── entry-server.tsx                # Static SSR markup entrypoint
+    ├── client.ts                       # ~6 KB zero-React interactive client runtime
     ├── data/
     │   └── content.ts                  # Structured copy, plans, FAQs, surfaces, and sandboxes
     ├── styles/

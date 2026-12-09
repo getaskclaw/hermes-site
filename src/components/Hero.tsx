@@ -31,9 +31,6 @@ export function Hero() {
   const [selectedActionId, setSelectedActionId] = useState<string | null>(null);
   const [cliCopied, setCliCopied] = useState(false);
 
-  const scenario = DEMO_SCENARIOS.find((s) => s.id === scenarioId) ?? DEMO_SCENARIOS[0];
-  const selectedAction = scenario.quickActions.find((a) => a.id === selectedActionId) ?? null;
-
   const copyCli = async () => {
     try {
       await navigator.clipboard.writeText(CLI_INSTALL_CMD);
@@ -54,6 +51,10 @@ export function Hero() {
           <img
             src="./assets/plate-hero-atelier.webp"
             alt=""
+            width={1160}
+            height={509}
+            fetchPriority="high"
+            decoding="async"
             aria-hidden="true"
             className="atelier-engraving hero-engraving"
           />
@@ -102,6 +103,7 @@ export function Hero() {
             <button
               type="button"
               className={`copy-chip ${cliCopied ? "copied" : ""}`}
+              data-copy-text={CLI_INSTALL_CMD}
               onClick={() => void copyCli()}
               aria-label="Copy CLI install command"
             >
@@ -128,6 +130,7 @@ export function Hero() {
                   aria-selected={stageMode === "demo"}
                   className={`segmented-btn ${stageMode === "demo" ? "active" : ""}`}
                   data-testid="stage-tab-demo"
+                  data-stage-tab="demo"
                   onClick={() => setStageMode("demo")}
                 >
                   <Sparkles size={14} aria-hidden="true" />
@@ -140,6 +143,7 @@ export function Hero() {
                   aria-selected={stageMode === "light"}
                   className={`segmented-btn ${stageMode === "light" ? "active" : ""}`}
                   data-testid="stage-tab-light"
+                  data-stage-tab="light"
                   onClick={() => setStageMode("light")}
                 >
                   <Sun size={14} aria-hidden="true" />
@@ -152,6 +156,7 @@ export function Hero() {
                   aria-selected={stageMode === "dark"}
                   className={`segmented-btn ${stageMode === "dark" ? "active" : ""}`}
                   data-testid="stage-tab-dark"
+                  data-stage-tab="dark"
                   onClick={() => setStageMode("dark")}
                 >
                   <Moon size={14} aria-hidden="true" />
@@ -185,8 +190,7 @@ export function Hero() {
                   </span>
                 </div>
 
-              {stageMode === "demo" && (
-                <div className="demo-workspace">
+                <div className="demo-workspace" data-stage-panel="demo" hidden={stageMode !== "demo"}>
                   <aside className="demo-rail" aria-label="Agent navigation rail">
                     <span className="demo-rail-btn active" title="Chat">
                       <MessageSquare size={16} />
@@ -223,7 +227,8 @@ export function Hero() {
                         <button
                           key={item.id}
                           type="button"
-                          className={`demo-session-item ${item.id === scenario.id ? "active" : ""}`}
+                          data-scenario-id={item.id}
+                          className={`demo-session-item ${item.id === scenarioId ? "active" : ""}`}
                           onClick={() => {
                             setScenarioId(item.id);
                             setSelectedActionId(null);
@@ -242,7 +247,8 @@ export function Hero() {
                         <button
                           key={item.id}
                           type="button"
-                          className={`demo-session-item ${item.id === scenario.id ? "active" : ""}`}
+                          data-scenario-id={item.id}
+                          className={`demo-session-item ${item.id === scenarioId ? "active" : ""}`}
                           onClick={() => {
                             setScenarioId(item.id);
                             setSelectedActionId(null);
@@ -258,96 +264,120 @@ export function Hero() {
                     </div>
                   </aside>
 
-                  <div className="demo-main">
-                    <div className="demo-thread">
-                      <div className="demo-user-row">
-                        <div className="demo-user-bubble">{scenario.userPrompt}</div>
-                        <span className="demo-meta-time">{scenario.timestamp}</span>
-                      </div>
+                  {DEMO_SCENARIOS.map((sc) => {
+                    const isScenarioActive = sc.id === scenarioId;
+                    return (
+                      <div
+                        key={sc.id}
+                        className="demo-main"
+                        data-scenario-panel={sc.id}
+                        hidden={!isScenarioActive}
+                      >
+                        <div className="demo-thread">
+                          <div className="demo-user-row">
+                            <div className="demo-user-bubble">{sc.userPrompt}</div>
+                            <span className="demo-meta-time">{sc.timestamp}</span>
+                          </div>
 
-                      <div className="demo-tool-pill">
-                        <CheckCircle2 size={14} color="var(--success)" aria-hidden="true" />
-                        <span>{scenario.toolSummary}</span>
-                      </div>
+                          <div className="demo-tool-pill">
+                            <CheckCircle2 size={14} color="var(--success)" aria-hidden="true" />
+                            <span>{sc.toolSummary}</span>
+                          </div>
 
-                      <p className="demo-lead">{scenario.assistantLead}</p>
+                          <p className="demo-lead">{sc.assistantLead}</p>
 
-                      <div className="demo-data-card">
-                        <div className="demo-data-head">
-                          <div className="demo-data-title">
-                            <Mail size={16} color="var(--accent)" aria-hidden="true" />
-                            <div>
-                              <b>{scenario.cardTitle}</b>
-                              <span>{scenario.cardMeta}</span>
+                          <div className="demo-data-card">
+                            <div className="demo-data-head">
+                              <div className="demo-data-title">
+                                <Mail size={16} color="var(--accent)" aria-hidden="true" />
+                                <div>
+                                  <b>{sc.cardTitle}</b>
+                                  <span>{sc.cardMeta}</span>
+                                </div>
+                              </div>
+                              <Monitor size={15} color="var(--fg-muted)" aria-hidden="true" />
+                            </div>
+                            <div className="demo-data-rows">
+                              {sc.rows.map((r) => (
+                                <div key={r.who} className={`demo-data-row ${r.highlight ? "highlight" : ""}`}>
+                                  <strong>{r.who}</strong>
+                                  <span className="demo-data-time">{r.time}</span>
+                                  <span className="demo-data-summary">{r.summary}</span>
+                                </div>
+                              ))}
                             </div>
                           </div>
-                          <Monitor size={15} color="var(--fg-muted)" aria-hidden="true" />
-                        </div>
-                        <div className="demo-data-rows">
-                          {scenario.rows.map((r) => (
-                            <div key={r.who} className={`demo-data-row ${r.highlight ? "highlight" : ""}`}>
-                              <strong>{r.who}</strong>
-                              <span className="demo-data-time">{r.time}</span>
-                              <span className="demo-data-summary">{r.summary}</span>
+
+                          <p className="demo-lead" style={{ fontSize: 13.5, color: "var(--fg-secondary)" }}>
+                            {sc.followUpQuestion}
+                          </p>
+
+                          <div className="demo-actions-list">
+                            {sc.quickActions.map((act) => (
+                              <button
+                                key={act.id}
+                                type="button"
+                                data-action-id={act.id}
+                                className={`demo-action-chip ${isScenarioActive && selectedActionId === act.id ? "active" : ""}`}
+                                onClick={() => setSelectedActionId(act.id)}
+                              >
+                                <span className="demo-action-num">{act.id}</span>
+                                <span>{act.label}</span>
+                              </button>
+                            ))}
+                          </div>
+
+                          {sc.quickActions.map((act) => (
+                            <div
+                              key={act.id}
+                              className="demo-response-note"
+                              role="status"
+                              data-action-response={act.id}
+                              hidden={!(isScenarioActive && selectedActionId === act.id)}
+                            >
+                              <Check size={15} color="var(--success)" aria-hidden="true" />
+                              <span>{act.response}</span>
                             </div>
                           ))}
                         </div>
-                      </div>
 
-                      <p className="demo-lead" style={{ fontSize: 13.5, color: "var(--fg-secondary)" }}>
-                        {scenario.followUpQuestion}
-                      </p>
-
-                      <div className="demo-actions-list">
-                        {scenario.quickActions.map((act) => (
-                          <button
-                            key={act.id}
-                            type="button"
-                            className={`demo-action-chip ${selectedActionId === act.id ? "active" : ""}`}
-                            onClick={() => setSelectedActionId(act.id)}
-                          >
-                            <span className="demo-action-num">{act.id}</span>
-                            <span>{act.label}</span>
-                          </button>
-                        ))}
-                      </div>
-
-                      {selectedAction && (
-                        <div className="demo-response-note" role="status">
-                          <Check size={15} color="var(--success)" aria-hidden="true" />
-                          <span>{selectedAction.response}</span>
+                        <div className="demo-composer">
+                          <div className="demo-composer-left">
+                            <span>{sc.composerPlaceholder}…</span>
+                          </div>
+                          <div className="demo-composer-right">
+                            <span className="demo-model-tag">{sc.modelName}</span>
+                            <span className="demo-send-pill">Send</span>
+                          </div>
                         </div>
-                      )}
-                    </div>
-
-                    <div className="demo-composer">
-                      <div className="demo-composer-left">
-                        <span>{scenario.composerPlaceholder}…</span>
                       </div>
-                      <div className="demo-composer-right">
-                        <span className="demo-model-tag">{scenario.modelName}</span>
-                        <span className="demo-send-pill">Send</span>
-                      </div>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
-              )}
 
-              {stageMode === "light" && (
                 <img
                   src="./assets/hero-app-light.webp"
                   alt="Hermes Agent light mode workspace"
+                  width={1200}
+                  height={866}
+                  loading="lazy"
+                  decoding="async"
                   className="stage-screenshot"
+                  data-stage-panel="light"
+                  hidden={stageMode !== "light"}
                 />
-              )}
 
-              {stageMode === "dark" && (
                 <img
                   src="./assets/hero-app-dark.webp"
                   alt="Hermes Agent dark mode workspace"
+                  width={1200}
+                  height={866}
+                  loading="lazy"
+                  decoding="async"
                   className="stage-screenshot"
+                  data-stage-panel="dark"
+                  hidden={stageMode !== "dark"}
                 />
-              )}
               </div>
             </div>
           </div>

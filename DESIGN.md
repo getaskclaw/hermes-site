@@ -60,9 +60,10 @@ Three original International Klein Blue copperplate engravings in `public/assets
 
 ---
 
-## 5. Interactive Architecture & Audit Refinements
+## 5. Performance Architecture & Audit Refinements
 
-- **Reading Progress & Paper Materiality:** Passive scroll progress drives `--scroll-p` on a `2px` Klein-to-Brass hairline beneath `.navbar`; a lightweight inline `<feTurbulence>` filter provides organic paper tooth without scrolling jank.
+- **Static Pre-Rendering & Zero-React Browser Runtime (`scripts/build-static.mjs`, `src/client.ts`):** Production builds pre-render full semantic HTML via Vite SSR, inline critical minified CSS, self-host Latin `.woff2` fonts (`public/fonts/`), lazy-load below-the-fold `.webp` plates with explicit `width`/`height`, and ship only `~6 KB` raw (`~1.9 KB` gzip) native TypeScript to drive all tabs, accordions, theme switching, and clipboard actions.
+- **Compositor-Only Scroll & Paint:** Pre-baked `64×64` paper grain tile replaces SVG `<feTurbulence>`, sticky surfaces avoid `backdrop-filter`, and the reading-progress hairline runs on `@supports (animation-timeline: scroll())` GPU compositing.
 - **Clear Provenance:** Archival brass notice banner at top of `App.tsx` and explicit footer attribution in `Footer.tsx` prevent confusion with `https://hermesagent.com/`.
 - **Interactive Capabilities (`FeaturesBento.tsx`):** Every bento panel (`I`–`VI`) carries interactive or schematic engineering artifacts (clickable Gateway channel trace diagram, inspectable `MEMORY.md` / `skills/deploy.md` / `USER.md` file excerpts, 24h cron orbital timeline, subagent fan-out connectors, 2×3 toolbelt matrix, and copyable sandbox runner).
 - **Theme-Matched Media:** `SurfacesSection.tsx` switches Web previews automatically (`./assets/hero-app-dark.webp` in dark mode).

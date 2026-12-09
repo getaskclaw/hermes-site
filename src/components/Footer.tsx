@@ -11,6 +11,10 @@ export function Footer() {
           <img
             src="./assets/plate-closing-wings.webp"
             alt=""
+            width={800}
+            height={450}
+            loading="lazy"
+            decoding="async"
             aria-hidden="true"
             className="closing-engraving engraving-on-dark"
           />

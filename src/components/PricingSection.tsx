@@ -23,6 +23,10 @@ export function PricingSection() {
           <img
             src="./assets/plate-celestial-pricing.webp"
             alt="Classical copperplate engraving of a celestial armillary sphere"
+            width={960}
+            height={421}
+            loading="lazy"
+            decoding="async"
             className="atelier-engraving pricing-engraving"
           />
           <div className="pricing-art-caption">
@@ -90,39 +94,42 @@ export function PricingSection() {
             aria-expanded={showCompare}
             onClick={() => setShowCompare((v) => !v)}
           >
-            <span>{showCompare ? "Hide full plan comparison" : "Compare all plan specs"}</span>
-            {showCompare ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            <span data-compare-label>{showCompare ? "Hide full plan comparison" : "Compare all plan specs"}</span>
+            <span className="compare-chevron-up" hidden={!showCompare} style={{ display: "inline-flex" }} aria-hidden="true">
+              <ChevronUp size={15} />
+            </span>
+            <span className="compare-chevron-down" hidden={showCompare} style={{ display: "inline-flex" }} aria-hidden="true">
+              <ChevronDown size={15} />
+            </span>
           </button>
         </div>
 
-        {showCompare && (
-          <div className="compare-table-wrap" data-testid="pricing-compare-table">
-            <table className="compare-table">
-              <thead>
-                <tr>
-                  <th>Feature</th>
-                  <th>Free</th>
-                  <th>Plus</th>
-                  <th>Super</th>
-                  <th>Ultra</th>
+        <div className="compare-table-wrap" data-testid="pricing-compare-table" hidden={!showCompare}>
+          <table className="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Free</th>
+                <th>Plus</th>
+                <th>Super</th>
+                <th>Ultra</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON_ROWS.map((row) => (
+                <tr key={row.label}>
+                  <td>
+                    <strong>{row.label}</strong>
+                  </td>
+                  <td>{row.free}</td>
+                  <td>{row.plus}</td>
+                  <td>{row.super}</td>
+                  <td>{row.ultra}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.label}>
-                    <td>
-                      <strong>{row.label}</strong>
-                    </td>
-                    <td>{row.free}</td>
-                    <td>{row.plus}</td>
-                    <td>{row.super}</td>
-                    <td>{row.ultra}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <div className="oss-banner">
           <div className="oss-banner-copy">
