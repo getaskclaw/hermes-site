@@ -147,13 +147,13 @@ pre,
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-btn);
   color: var(--accent-fg);
   box-shadow: 0 8px 22px -6px rgba(45, 78, 245, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--accent-btn-hover);
   transform: translateY(-1px);
   box-shadow: 0 12px 28px -6px rgba(45, 78, 245, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
@@ -322,6 +322,10 @@ html[data-theme="dark"] .unofficial-badge {
   border-color: var(--border-strong);
 }
 
+.nav-cta-short {
+  display: none;
+}
+
 .mobile-menu-btn {
   display: none;
   width: 36px;
@@ -350,7 +354,7 @@ html[data-theme="dark"] .unofficial-badge {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding: 64px 0 56px;
+  padding: 48px 0 44px;
   overflow: hidden;
 }
 
@@ -452,21 +456,54 @@ html[data-theme="dark"] .unofficial-badge {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  max-width: 100%;
-  padding: 6px 8px 6px 14px;
+  max-width: min(100%, 760px);
+  padding: 6px 8px 6px 8px;
   border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  margin-bottom: 40px;
+  margin-bottom: 34px;
+}
+
+.hero-cli-tag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .hero-cli-bar code {
   font-size: 12.5px;
   color: var(--fg-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-x: auto;
   white-space: nowrap;
+}
+
+.hero-cli-link {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.hero-cli-link:hover {
+  color: var(--accent);
+}
+
+.hero-cli-mobile-link {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .copy-chip {
@@ -973,7 +1010,7 @@ html[data-theme="dark"] .unofficial-badge {
 .demo-send-pill {
   padding: 4px 12px;
   border-radius: 8px;
-  background: var(--accent);
+  background: var(--accent-btn);
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -1173,6 +1210,29 @@ html[data-theme="dark"] .unofficial-badge {
   border-radius: 6px;
 }
 
+.delegate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.delegate-header strong {
+  color: var(--fg);
+}
+
+.delegate-header span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .delegate-tree {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1186,7 +1246,7 @@ html[data-theme="dark"] .unofficial-badge {
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .delegate-node strong {
@@ -1198,6 +1258,12 @@ html[data-theme="dark"] .unofficial-badge {
   font-size: 11px;
   color: var(--success);
   font-weight: 600;
+}
+
+.delegate-detail {
+  font-size: 11.5px;
+  color: var(--fg-muted);
+  line-height: 1.35;
 }
 
 .capability-pills {
@@ -1238,8 +1304,8 @@ html[data-theme="dark"] .unofficial-badge {
 }
 
 .sandbox-tab.active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-btn);
+  border-color: var(--accent-btn);
   color: #ffffff;
 }
 
@@ -1294,6 +1360,7 @@ html[data-theme="dark"] .unofficial-badge {
 }
 
 .surface-tab-card {
+  position: relative;
   width: 100%;
   text-align: left;
   padding: 20px 22px;
@@ -1304,7 +1371,7 @@ html[data-theme="dark"] .unofficial-badge {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
 }
 
 .surface-tab-card:hover {
@@ -1314,7 +1381,19 @@ html[data-theme="dark"] .unofficial-badge {
 
 .surface-tab-card.active {
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface));
   box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+}
+
+.surface-tab-card.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
 }
 
 .surface-tab-head {
@@ -1496,7 +1575,7 @@ html[data-theme="dark"] .unofficial-badge {
 .popular-pill {
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-btn);
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -1525,7 +1604,32 @@ html[data-theme="dark"] .unofficial-badge {
   margin: 0;
   font-size: 13.5px;
   color: var(--fg-secondary);
-  min-height: 42px;
+  min-height: 36px;
+}
+
+.price-allowance {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+}
+
+.pricing-portal-note {
+  text-align: center;
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: var(--fg-secondary);
+}
+
+.pricing-portal-note a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .price-list {
@@ -1836,6 +1940,15 @@ html[data-theme="dark"] .unofficial-badge {
   }
 }
 
+@media (max-width: 480px) {
+  .nav-cta-long {
+    display: none;
+  }
+  .nav-cta-short {
+    display: inline;
+  }
+}
+
 @media (max-width: 640px) {
   .container {
     padding: 0 16px;
@@ -1861,7 +1974,13 @@ html[data-theme="dark"] .unofficial-badge {
     border-radius: 8px;
   }
   .hero {
-    padding: 40px 0 42px;
+    padding: 36px 0 38px;
+  }
+  .hero-cli-bar {
+    display: none;
+  }
+  .hero-cli-mobile-link {
+    display: inline-flex;
   }
   .hero-pill {
     flex-wrap: wrap;

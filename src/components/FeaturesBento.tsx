@@ -35,8 +35,8 @@ export function FeaturesBento() {
               </span>
               <h3 className="bento-title">Lives Everywhere</h3>
               <p className="bento-desc">
-                Telegram, Discord, Slack, WhatsApp, Signal, Email, and CLI — one unified gateway, one
-                continuous agent, one shared memory across every surface you already use.
+                One continuous identity and memory across Telegram, Discord, Slack, WhatsApp, Signal,
+                and Email — start a thread anywhere and pick it up in another channel.
               </p>
             </div>
             <div className="bento-visual">
@@ -61,8 +61,8 @@ export function FeaturesBento() {
               </span>
               <h3 className="bento-title">Persistent Memory</h3>
               <p className="bento-desc">
-                Learns your codebase and preferences, writes reusable procedural skills, and never
-                forgets how it solved a hard problem.
+                Learns your codebase and preferences, writes reusable procedural skills, and persists
+                what worked across sessions.
               </p>
             </div>
             <div className="bento-visual">
@@ -135,18 +135,25 @@ export function FeaturesBento() {
               </p>
             </div>
             <div className="bento-visual">
+              <div className="delegate-header">
+                <strong>Coordinator · Isolated context fan-out</strong>
+                <span>0 context bloat</span>
+              </div>
               <div className="delegate-tree">
                 <div className="delegate-node">
-                  <strong>Subagent A</strong>
-                  <span>PR audit · Done</span>
+                  <strong>Researcher</strong>
+                  <span>Done · 14 sources</span>
+                  <div className="delegate-detail">Cross-checked docs &amp; specs</div>
                 </div>
                 <div className="delegate-node">
-                  <strong>Subagent B</strong>
-                  <span>Browser · Running</span>
+                  <strong>Auditor</strong>
+                  <span>Done · 2 flags</span>
+                  <div className="delegate-detail">Caught auth &amp; timeout edges</div>
                 </div>
                 <div className="delegate-node">
-                  <strong>Subagent C</strong>
-                  <span>Test suite · Clean</span>
+                  <strong>Verifier</strong>
+                  <span>142 / 142 pass</span>
+                  <div className="delegate-detail">Clean isolated sandbox run</div>
                 </div>
               </div>
             </div>

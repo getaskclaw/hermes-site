@@ -15,6 +15,8 @@ html[data-theme="light"] {
   --fg-muted: #647084;
   --accent: #2d4ef5;
   --accent-hover: #1f3ee0;
+  --accent-btn: #2d4ef5;
+  --accent-btn-hover: #1f3ee0;
   --accent-soft: rgba(45, 78, 245, 0.08);
   --accent-border: rgba(45, 78, 245, 0.24);
   --accent-fg: #ffffff;
@@ -44,8 +46,10 @@ html[data-theme="dark"] {
   --fg: #f3f5fa;
   --fg-secondary: #a7b2c7;
   --fg-muted: #7b879e;
-  --accent: #5e7cff;
-  --accent-hover: #7691ff;
+  --accent: #6c88ff;
+  --accent-hover: #839bff;
+  --accent-btn: #3b5ef5;
+  --accent-btn-hover: #2d4ef5;
   --accent-soft: rgba(94, 124, 255, 0.14);
   --accent-border: rgba(94, 124, 255, 0.34);
   --accent-fg: #ffffff;

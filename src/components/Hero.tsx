@@ -1,13 +1,14 @@
 import { useState } from "react";
 import {
+  ArrowDown,
   ArrowRight,
   Bot,
   Check,
   CheckCircle2,
   Clock,
   Copy,
-  Download,
   FileText,
+  Laptop,
   Layers,
   Lock,
   Mail,
@@ -52,7 +53,7 @@ export function Hero() {
         <div className="container hero-inner">
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="hero-pill">
             <span className="hero-pill-badge">MIT Open Source</span>
-            <span>Self-hosted or Cloud · 200+ Frontier Models</span>
+            <span>Explore on GitHub</span>
             <ArrowRight size={14} aria-hidden="true" />
           </a>
 
@@ -68,27 +69,36 @@ export function Hero() {
 
           <div className="hero-ctas">
             <a href={LINKS.launch} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg">
-              <span>Launch Hermes Agent</span>
+              <span>Launch Hermes Web</span>
               <ArrowRight size={17} aria-hidden="true" />
             </a>
             <a href="#surfaces" className="btn btn-secondary btn-lg">
-              <Download size={17} aria-hidden="true" />
-              <span>Install Hermes Desktop</span>
+              <Laptop size={17} aria-hidden="true" />
+              <span>Run Locally (Desktop &amp; CLI)</span>
             </a>
           </div>
 
           <div className="hero-cli-bar">
+            <span className="hero-cli-tag">CLI · macOS / Linux</span>
             <code title={CLI_INSTALL_CMD}>{CLI_INSTALL_CMD}</code>
+            <a href={LINKS.docs} target="_blank" rel="noreferrer" className="hero-cli-link">
+              Docs ↗
+            </a>
             <button
               type="button"
               className={`copy-chip ${cliCopied ? "copied" : ""}`}
               onClick={() => void copyCli()}
-              aria-label="Copy install command"
+              aria-label="Copy CLI install command"
             >
               {cliCopied ? <Check size={13} /> : <Copy size={13} />}
               <span>{cliCopied ? "Copied" : "Copy"}</span>
             </button>
           </div>
+
+          <a href="#surfaces" className="hero-cli-mobile-link" data-testid="hero-cli-mobile-link">
+            <span>Desktop &amp; CLI setup</span>
+            <ArrowDown size={15} aria-hidden="true" />
+          </a>
 
           <div className="hero-stage-wrap">
             <div className="stage-toolbar">
@@ -113,7 +123,7 @@ export function Hero() {
                   onClick={() => setStageMode("light")}
                 >
                   <Sun size={14} aria-hidden="true" />
-                  <span>Light UI</span>
+                  <span>Screenshots · Light</span>
                 </button>
                 <button
                   type="button"
@@ -124,12 +134,12 @@ export function Hero() {
                   onClick={() => setStageMode("dark")}
                 >
                   <Moon size={14} aria-hidden="true" />
-                  <span>Dark UI</span>
+                  <span>Screenshots · Dark</span>
                 </button>
               </div>
-              <span className="stage-caption">
+              <span className="stage-caption" data-testid="stage-caption">
                 {stageMode === "demo"
-                  ? "Click a session on the left or choose a quick action below"
+                  ? "Pick a session or quick action to preview Hermes in action"
                   : "Actual Hermes Agent web workspace screenshot"}
               </span>
             </div>

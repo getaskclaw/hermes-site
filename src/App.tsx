@@ -49,7 +49,7 @@ export function App() {
       <main>
         <Hero />
         <FeaturesBento />
-        <SurfacesSection />
+        <SurfacesSection theme={theme} />
         <PricingSection />
         <FaqSection />
       </main>

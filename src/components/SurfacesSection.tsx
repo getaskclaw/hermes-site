@@ -4,7 +4,11 @@ import { CLI_INSTALL_CMD, LINKS } from "../data/content";
 
 type SurfaceId = "web" | "desktop" | "cli";
 
-export function SurfacesSection() {
+interface SurfacesSectionProps {
+  theme: "light" | "dark";
+}
+
+export function SurfacesSection({ theme }: SurfacesSectionProps) {
   const [active, setActive] = useState<SurfaceId>("web");
   const [copied, setCopied] = useState(false);
 
@@ -46,10 +50,10 @@ export function SurfacesSection() {
                   <Cloud size={19} color="var(--accent)" aria-hidden="true" />
                   <span>Hermes Web</span>
                 </span>
-                <span className="surface-badge">Recommended · Always On</span>
+                <span className="surface-badge">Recommended · Nous Cloud</span>
               </div>
               <p className="surface-tab-desc">
-                An always-on Hermes in the cloud. Keeps working when your laptop is closed, reachable from
+                An always-on Hermes in the cloud. Keeps running when your laptop is closed, reachable from
                 your phone, browser, or connected chat apps.
               </p>
             </button>
@@ -67,7 +71,7 @@ export function SurfacesSection() {
                   <Laptop size={19} color="var(--accent)" aria-hidden="true" />
                   <span>Hermes Desktop</span>
                 </span>
-                <span className="surface-badge">macOS · Windows · Linux</span>
+                <span className="surface-badge">Your Machine · macOS / Win / Linux</span>
               </div>
               <p className="surface-tab-desc">
                 Run Hermes natively on your own machine with a clean local workspace. Ideal when your
@@ -88,7 +92,7 @@ export function SurfacesSection() {
                   <Terminal size={19} color="var(--accent)" aria-hidden="true" />
                   <span>Hermes CLI</span>
                 </span>
-                <span className="surface-badge">Scriptable · SSH Ready</span>
+                <span className="surface-badge">Terminal or $5 VPS · SSH</span>
               </div>
               <p className="surface-tab-desc">
                 Built for engineers who live in the terminal. Pipe inputs, automate SSH workflows, or run a
@@ -116,23 +120,24 @@ export function SurfacesSection() {
                   </p>
                   <div className="surface-metric-grid">
                     <div className="surface-metric">
-                      <b>24/7 Active</b>
-                      <span>Cron jobs run offline</span>
+                      <b>Runs Cloud-Side</b>
+                      <span>Jobs run with laptop closed</span>
                     </div>
                     <div className="surface-metric">
                       <b>6+ Gateways</b>
                       <span>Telegram, Slack, Discord</span>
                     </div>
                     <div className="surface-metric">
-                      <b>Instant Wake</b>
-                      <span>State never deleted</span>
+                      <b>Fast Resume</b>
+                      <span>Preserved when paused</span>
                     </div>
                   </div>
                 </div>
 
                 <img
-                  src="./assets/hero-app-light.webp"
-                  alt="Hermes Web preview"
+                  src={theme === "dark" ? "./assets/hero-app-dark.webp" : "./assets/hero-app-light.webp"}
+                  alt={`Hermes Web ${theme} theme preview`}
+                  data-testid="surfaces-web-img"
                   style={{
                     borderRadius: 12,
                     border: "1px solid var(--border)",

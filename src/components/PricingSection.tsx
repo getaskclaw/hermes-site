@@ -34,6 +34,8 @@ export function PricingSection() {
                 <p className="price-for" style={{ marginTop: 8 }}>
                   {tier.bestFor}
                 </p>
+
+                <p className="price-allowance">{tier.usage}</p>
               </div>
 
               <a
@@ -58,6 +60,13 @@ export function PricingSection() {
             </article>
           ))}
         </div>
+
+        <p className="pricing-portal-note">
+          Need live usage meters or pay-as-you-go top-ups?{" "}
+          <a href={LINKS.portalPlans} target="_blank" rel="noreferrer">
+            Current limits &amp; billing in Nous Portal ↗
+          </a>
+        </p>
 
         <div className="compare-toggle-wrap">
           <button
@@ -103,10 +112,10 @@ export function PricingSection() {
 
         <div className="oss-banner">
           <div className="oss-banner-copy">
-            <h3>Prefer to run it yourself? Always free under the MIT License</h3>
+            <h3>Prefer to run it yourself? Free, MIT-licensed software</h3>
             <p>
-              Bring your own API keys, local weights, or $5 VPS — zero vendor lock-in and full source
-              code on GitHub.
+              You cover any model API keys or $5 VPS hosting you choose — zero vendor lock-in and full
+              source code on GitHub.
             </p>
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -114,8 +123,8 @@ export function PricingSection() {
               <Terminal size={16} aria-hidden="true" />
               <span>Self-Host via GitHub</span>
             </a>
-            <a href={LINKS.portalPlans} target="_blank" rel="noreferrer" className="btn btn-ghost">
-              <span>Nous Portal Billing</span>
+            <a href={LINKS.docs} target="_blank" rel="noreferrer" className="btn btn-ghost">
+              <span>Self-Host Docs</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>

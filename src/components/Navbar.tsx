@@ -67,11 +67,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           </button>
 
           <a href={LINKS.portal} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm nav-portal-link">
-            Portal
+            Nous Portal
           </a>
 
           <a href={LINKS.launch} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
-            Launch Hermes
+            <span className="nav-cta-long">Launch Hermes Web</span>
+            <span className="nav-cta-short">Open Web</span>
           </a>
 
           <button
@@ -106,7 +107,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           className="nav-link"
           onClick={() => setMenuOpen(false)}
         >
-          Portal
+          Nous Portal
         </a>
       </div>
     </header>
