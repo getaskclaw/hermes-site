@@ -62,6 +62,7 @@ A classical-atelier **Museum Monograph** and architectural cyanotype redesign of
 ```bash
 npm install
 npm run dev      # Start local Vite dev server
-npm run build    # Type-check and build production bundle to dist/
+npm run build    # Pre-render static HTML + inline CSS + build client runtime to dist/
+npm test         # Run static + Playwright property test suites (uses PROP_SEED & TARGET_URL)
 npm run preview  # Preview dist/ locally
 ```

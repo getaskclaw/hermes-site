@@ -408,7 +408,7 @@ html[data-theme="dark"] .atelier-engraving, .engraving-on-dark {
 .platform-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
 .gateway-diagram, .memory-files, .cron-list { display: flex; flex-direction: column; }
 .gateway-diagram { gap: 10px; }
-.gateway-hub-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 2px; background: var(--klein-plate-bg); color: #faf8f2; border: 1px solid rgba(255, 255, 255, 0.22); }
+.gateway-hub-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 8px 12px; border-radius: 2px; background: var(--klein-plate-bg); color: #faf8f2; border: 1px solid rgba(255, 255, 255, 0.22); }
 .gateway-hub-title { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .gateway-hub-pulse { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28); }
 .gateway-hub-meta { font-size: 10.5px; color: #f0cf82; white-space: nowrap; }
@@ -654,6 +654,11 @@ html[data-theme="dark"] .atelier-engraving, .engraving-on-dark {
 }
 
 @media (max-width: 480px) {
+  .navbar-inner { gap: 6px; }
+  .nav-actions { gap: 5px; }
+  .brand { font-size: 17px; gap: 6px; }
+  .theme-toggle, .mobile-menu-btn { width: 32px; height: 32px; }
+  .gateway-hub-meta { white-space: normal; }
   .nav-cta-long { display: none; }
   .nav-cta-short { display: inline; }
 }
