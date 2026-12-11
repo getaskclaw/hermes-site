@@ -1,5 +1,9 @@
 <div align="center">
 
+<p>
+  <img src="public/favicon.svg" alt="Hermes Agent Astrolabe &amp; Winged Seal" width="72" height="72" />
+</p>
+
 <h1>Hermes Agent</h1>
 
 <p><strong>Classical Atelier × Archival Print Redesign — 4 Print Editions × Light &amp; Dark</strong></p>
