@@ -19,17 +19,17 @@
 
 All 4 editions dynamically sync both the Hero right margin folio (`EDITION II · ...`) and Stage folio bar (`... · Edition II`) via `src/client.ts` with zero React runtime:
 
-| Edition | Light (Archival Rag Paper) | Dark (Nocturne Cyanotype) |
+| Edition | Light (Paper & Ink) | Dark (Nocturne & Foil) |
 | :--- | :---: | :---: |
-| **Klein Atelier**<br>Cobalt & brass (`Klein Blueprint · Edition II`) | ![Klein Atelier Light](docs/screenshots/klein-light.webp)<br>*Klein Atelier* | ![Klein Atelier Dark](docs/screenshots/klein-dark.webp)<br>*Cyanotype Night* |
-| **Vermilion Woodblock**<br>Cinnabar & lacquer (`Vermilion Woodblock · Edition II`) | ![Vermilion Woodblock Light](docs/screenshots/vermilion-light.webp)<br>*Vermilion Woodblock* | ![Vermilion Woodblock Dark](docs/screenshots/vermilion-dark.webp)<br>*Lacquer Nocturne* |
-| **Verdigris Folio**<br>Malachite & slate (`Verdigris Folio · Edition II`) | ![Verdigris Folio Light](docs/screenshots/verdigris-light.webp)<br>*Verdigris Folio* | ![Verdigris Folio Dark](docs/screenshots/verdigris-dark.webp)<br>*Pine-Slate Nocturne* |
-| **Sepia Mezzotint**<br>Iron-gall umber (`Sepia Mezzotint · Edition II`) | ![Sepia Mezzotint Light](docs/screenshots/mezzotint-light.webp)<br>*Sepia Mezzotint* | ![Sepia Mezzotint Dark](docs/screenshots/mezzotint-dark.webp)<br>*Obsidian Folio* |
+| **Klein Atelier**<br>Chalk rag, IKB & silverpoint (`Klein Blueprint · Edition II`) | ![Klein Atelier Light](docs/screenshots/klein-light.webp)<br>*Chalk Rag × IKB* | ![Klein Atelier Dark](docs/screenshots/klein-dark.webp)<br>*Wet Prussian Cyanotype* |
+| **Vermilion Woodblock**<br>Flax washi, cinnabar & sumi (`Vermilion Woodblock · Edition II`) | ![Vermilion Woodblock Light](docs/screenshots/vermilion-light.webp)<br>*Flax Washi × Cinnabar* | ![Vermilion Woodblock Dark](docs/screenshots/vermilion-dark.webp)<br>*Kuro-Urushi Lacquer* |
+| **Verdigris Folio**<br>Celadon limestone & copper (`Verdigris Folio · Edition II`) | ![Verdigris Folio Light](docs/screenshots/verdigris-light.webp)<br>*Celadon Limestone* | ![Verdigris Folio Dark](docs/screenshots/verdigris-dark.webp)<br>*Emerald Sanctuary* |
+| **Sepia Mezzotint**<br>Stone dove-grey & carbon (`Sepia Mezzotint · Edition II`) | ![Sepia Mezzotint Light](docs/screenshots/mezzotint-light.webp)<br>*Stone Passe-Partout* | ![Sepia Mezzotint Dark](docs/screenshots/mezzotint-dark.webp)<br>*Velvet Carbon Platinum* |
 
 ## Why It's Built This Way
 
 - **Zero-React Static SSR:** Pre-rendered HTML with inlined CSS, root-anchored content-hashed `.webp` assets, self-hosted Latin `.woff2` fonts, and a `7.9 KB` (`3.0 KB` gzip) native client runtime ([src/client.ts](src/client.ts)).
-- **0 KB Extra Theme Assets:** All 4 print editions re-ink the same 3 copperplate `.webp` engravings via luminance-calibrated CSS filters (`multiply` / `screen`) and sync dynamic folio labels across tabs via `localStorage`.
+- **8 Distinct Material Worlds:** Passe-partout three-tier tonal depth, edition-locked provenance strip, above-the-fold dark specimen plinth, 45° split paper × ink swatch selector, and grayscale-first copperplate engraving re-inking (`0 KB` extra theme assets).
 - **Craft & Contrast Guarantees:** Single primary focal CTA above the fold, de-boxed archival eyebrow, vector `7×7` `PlateMarks`, `>= 11px` type floor with `tabular-nums`, WAI-ARIA tabs/radiogroups, and WCAG AA `>= 4.5:1` proved across all 8 edition × polarity states.
 - **Verified Quality Gates:** 15 deterministic static + Playwright property tests (`P01`–`P19`) covering contrast, zero overflow (`320px–1920px`), persistence, and 40-step fuzzing, plus `100/100` (`0 errors, 0 warnings`) on the `ui-design-craft` headless Chromium showcase audit.
 

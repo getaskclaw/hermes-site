@@ -9,47 +9,48 @@ Design system monograph for the unofficial Hermes Agent UI/UX concept ([hermesag
 Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scientific copperplate etchings** with an **architectural cyanotype blueprint & alternating chiaroscuro rhythm**:
 
 - Crisp `1px` exposed ledger rules, hairline vector `PlateMarks`, and a pre-baked `64×64` WebP cotton paper grain tile instead of heavy drop shadows, floating glassmorphism, or runtime `feTurbulence` filters.
-- Roman-numeral and folio indexing (`FOLIO 00`, `PLATE 00`, `PLATE I` – `PLATE IV`, `FIG. I.1` – `FIG. I.6`, `FIG. III`, `Q.01` – `Q.05`, `COLOPHON`).
-- High-saturation International Klein Blue used purposefully as dramatic architectural chambers (`PLATE II` Blueprint Chamber, Marquee band, featured `Plus` plate, Closing Colophon) alternating against quiet Ivory/Cyanotype reading plates.
+- Three-tier **Passe-Partout Mat** depth (`--bg-subtle` outer folio gutters → `--bg` main sheet → `--surface` elevated plate), **Edition-Locked Colophon** provenance strip (`--banner-bg`), and an above-the-fold **Dark Chamber Plinth** framing `PLATE 00`.
+- High-saturation architectural chambers (`PLATE 00` specimen plinth, `PLATE II` Blueprint Chamber, Marquee band, featured `Plus` plate, Closing Colophon) calibrated per edition with duotone metallic/ink foil (`--chamber-foil`: silverpoint, gold leaf, oxidized copper, matte platinum).
 
 ---
 
 ## 2. Color Tokens (`src/styles/tokens.css`)
 
-### Light Mode — *Archival Ivory × Klein Ink*
+### Light Mode — *Chalk Rag × IKB × Silverpoint (`klein` default)*
 
 | Role | Token | Value | Notes |
 | --- | --- | --- | --- |
-| Primary Paper | `--bg` | `#f5f2ea` | Warm cotton paper ground |
-| Secondary Paper | `--bg-subtle` | `#ede8dc` | Recessed bands & code wells |
-| Elevated Sheet | `--surface` | `#faf8f2` | Crisp plate surface |
-| Ink Foreground | `--fg` | `#101628` | Deep Prussian-charcoal ink |
-| Klein Accent | `--accent` | `#1432e8` | Interactive highlight & links |
-| Klein Plate Field | `--klein-plate-bg` | `#1026b8` (`--klein-plate-bg-2`: `#0a1a8a`) | Solid plate field & gradient end on featured plate |
-| Klein Chamber Field | `--klein-band-bg` | `#1029cc` → `#08157a` | Full-bleed `PLATE II` & colophon canvas (with `--klein-plate-bg` fallback) |
-| Archival Brass | `--brass` | `#745214` | WCAG AA folio rules, corner marks & provenance accents |
-| Status Success | `--success` | `#0a6c4d` | Active status indicator (`>= 4.5:1` across all light surfaces) |
+| Chalk Rag Ground | `--bg` | `#F2F5FC` | Cool museum chalk rag paper |
+| Passe-Partout Margin | `--bg-subtle` | `#E3EAF8` | Recessed folio gutters & recessed bands |
+| Elevated Sheet | `--surface` | `#FFFFFF` | Crisp lifted specimen sheet |
+| Ink Foreground | `--fg` | `#0A1024` | Deep Prussian-charcoal ink |
+| Klein Accent | `--accent` | `#0D35D9` | Interactive highlight & links |
+| Chamber Plinth Field | `--klein-plate-bg` | `#0B24A8` (`--klein-plate-bg-2`: `#071878`) | Solid chamber plinth & plate field |
+| Chamber Band Gradient | `--klein-band-bg` | `#0D2CC4` → `#051363` | Full-bleed `PLATE II`, specimen plinth & colophon |
+| Silverpoint Foil | `--brass` / `--chamber-foil` | `#364978` / `#C7D7FE` | Cool silverpoint rules vs luminous chamber foil |
+| Colophon Strip | `--banner-bg` / `--banner-fg` | `#0A1747` / `#EEF2FF` | Edition-locked provenance header |
+| Status Success | `--success` | `#086A4B` | Active indicator (`>= 4.5:1` across all light surfaces) |
 
-### Print Editions (4 Editions × 2 Polarities = 8 States)
+### Print Editions (4 Material Worlds × 2 Polarities = 8 States)
 
-| Edition (`data-edition`) | Light Ground / Accent | Dark Ground / Accent | Folio Label |
+| Edition (`data-edition`) | Light World (`--bg` / `--surface` / `--accent` / `--banner-bg`) | Dark World (`--bg` / `--surface` / `--accent` / `--banner-bg`) | Foil / Folio Label |
 | --- | --- | --- | --- |
-| `klein` (default) | `#f5f2ea` / `#1432e8` | `#070d26` / `#7896ff` | `Klein Blueprint · Edition II` |
-| `vermilion` | `#f7f1e8` / `#b52414` | `#160b0c` / `#ff8675` | `Vermilion Woodblock · Edition II` |
-| `verdigris` | `#f1f5f0` / `#0b6e52` | `#071714` / `#4fd9ab` | `Verdigris Folio · Edition II` |
-| `mezzotint` | `#f6f1e7` / `#6b471e` | `#0e0c0a` / `#e0bc73` | `Sepia Mezzotint · Edition II` |
+| `klein` (default) | `#F2F5FC` / `#FFFFFF` / `#0D35D9` / `#0A1747` (Chalk Rag × IKB) | `#04133B` / `#0B256B` / `#8FB0FF` / `#020A24` (Wet Cyanotype) | Silverpoint · `Klein Blueprint · Edition II` |
+| `vermilion` | `#EFE6D8` / `#FAF5EC` / `#B31B12` / `#1A1211` (Flax Washi × Sumi) | `#120D0E` / `#24191B` / `#FF8A78` / `#2B0A08` (Kuro-Urushi Lacquer) | Gold Leaf · `Vermilion Woodblock · Edition II` |
+| `verdigris` | `#E4EDE8` / `#F5FAF7` / `#065F46` / `#062E22` (Celadon Limestone) | `#041E19` / `#0C382F` / `#5EEAD4` / `#02120F` (Emerald Sanctuary) | Oxidized Copper · `Verdigris Folio · Edition II` |
+| `mezzotint` | `#E6E3DC` / `#F7F5F0` / `#5C3A16` / `#1C1916` (Stone Passe-Partout) | `#111110` / `#22211E` / `#DFD2BC` / `#080807` (Velvet Carbon Noir) | Matte Platinum · `Sepia Mezzotint · Edition II` |
 
-### Dark Mode — *Cyanotype Blueprint Midnight*
+### Dark Mode — *Wet Prussian Cyanotype (`klein` Dark)*
 
 | Role | Token | Value | Notes |
 | --- | --- | --- | --- |
-| Blueprint Ground | `--bg` | `#070d26` | Deep Prussian cyanotype |
-| Recessed Blueprint | `--bg-subtle` | `#0a1233` | Subtle grid band contrast |
-| Elevated Plate | `--surface` | `#0d1740` | Card & accordion surface |
-| Warm Chalk Ink | `--fg` | `#f2efe7` | Low-glare warm parchment text |
-| Blueprint Highlight | `--accent` | `#7896ff` | High-legibility indigo link accent |
-| Primary CTA Fill | `--accent-btn` | `#2545ea` (`rgb(37, 69, 234)`) | Tuned for WCAG AA contrast on dark grounds |
-| Archival Brass | `--brass` | `#e0bc73` | Warm luminous foil highlights on dark blueprint |
+| Wet Cyanotype Ground | `--bg` | `#04133B` | Rich Prussian darkroom canvas |
+| Recessed Cyanotype | `--bg-subtle` | `#071C52` | Passe-partout margins & bands |
+| Elevated Plate | `--surface` | `#0B256B` | Card & accordion surface |
+| Warm Chalk Ink | `--fg` | `#F4F7FF` | Crisp bright chalk ink |
+| Blueprint Highlight | `--accent` | `#8FB0FF` | High-legibility cyanotype accent |
+| Primary CTA Fill | `--accent-btn` | `#1D4ED8` | Tuned for WCAG AA contrast on dark grounds |
+| Silverpoint Foil | `--brass` | `#B8CCF8` | Cool luminous highlights on dark blueprint |
 
 ---
 
@@ -65,8 +66,8 @@ Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scien
 
 Three original International Klein Blue copperplate engravings in `public/assets/` (`plate-hero-atelier.webp`, `plate-celestial-pricing.webp`, `plate-closing-wings.webp`) integrate cleanly across both themes without visible rectangular frames:
 
-- **Light Ground (`.atelier-engraving`):** `mix-blend-mode: multiply` with `contrast(1.12)` and radial edge-feathering `mask-image` makes white engraving margins disappear seamlessly into `#f5f2ea` Ivory paper.
-- **Dark Ground & Klein Chambers (`html[data-theme="dark"] .atelier-engraving`, `.engraving-on-dark`):** `grayscale(1) invert(1) brightness(1.16) contrast(1.22) sepia(0.28) hue-rotate(185deg) saturate(1.55)` (with edition-specific hue/saturation overrides in `tokens.css`) + `mix-blend-mode: screen` transforms dark-line ink into luminous chalk/cyanotype etching lines over dark blueprint and chamber grounds.
+- **Light Ground (`.atelier-engraving`):** `mix-blend-mode: multiply` with grayscale-first ink-recoloring (`grayscale(1) contrast(...) sepia(1) hue-rotate(...)` for Vermilion/Verdigris/Mezzotint, `contrast(1.32) saturate(1.38)` for Klein) and a center-clearing multi-stop `mask-image` on `.hero-engraving` (`0.36` opacity on outer wings, softened behind centered subtitle copy).
+- **Dark Ground & Chambers (`html[data-theme="dark"] .atelier-engraving`, `.engraving-on-dark`):** `grayscale(1) invert(1) contrast(1.35+) brightness(1.16+)` + edition-calibrated `sepia` / `hue-rotate` / `saturate` + `mix-blend-mode: screen` (`0.42` opacity on `.hero-engraving`) transforms dark-line ink into luminous chalk/cyanotype/platinum etching lines over dark chamber grounds.
 
 ---
 
@@ -78,4 +79,4 @@ Three original International Klein Blue copperplate engravings in `public/assets
 - **Interactive Capabilities (`FeaturesBento.tsx`):** Every bento panel (`I`–`VI`) carries interactive or schematic engineering artifacts (clickable Gateway channel trace diagram, inspectable `MEMORY.md` / `skills/deploy.md` / `USER.md` file excerpts, 24h cron orbital timeline, subagent fan-out connectors, 2×3 toolbelt matrix, and copyable sandbox runner).
 - **Theme-Matched Media:** `SurfacesSection.tsx` switches Web previews automatically (`/assets/hero-app-dark.webp`, content-hashed in `dist/`, in dark mode).
 - **Baseline-Aligned Pricing & Unclipped Mobile Tabs:** Structured `.price-card-head` heights align all 4 CTA buttons across desktop rows; responsive `.tab-short` labels ensure all 3 hero stage tabs (`Demo`, `Light UI`, `Dark UI`) fit inside `390px` viewports with zero clipping or horizontal overflow.
-- **Visual Craft Polish:** Single saturated primary CTA above the fold (Navbar CTA uses `.btn-secondary`, active Stage tab uses elevated surface styling), frameless archival eyebrow, `7×7` vector SVG `PlateMarks` with generous mat clearance, `>= 11px` type floor, and explicit solid `background-color` fallbacks on gradient chambers.
+- **Visual Craft Polish:** 45° diagonal paper × ink swatch bar, edition-locked provenance banner, passe-partout hero gutters (`>= 1280px`), above-the-fold dark chamber plinth (`PLATE 00`), single saturated primary CTA above the fold, frameless archival eyebrow, `7×7` vector SVG `PlateMarks`, `>= 11px` type floor, and explicit solid `background-color` fallbacks on gradient chambers.
