@@ -30,7 +30,7 @@ export function Footer() {
 
         <div className="footer-grid">
           <div>
-            <a href="#top" className="brand"><span className="brand-mark"><HermesWingIcon size={18} /></span><span>Hermes Agent</span></a>
+            <a href="#top" className="brand"><span className="brand-mark"><HermesWingIcon /></span><span>Hermes Agent</span></a>
             <p className="footer-brand-desc">The Internet&apos;s Own AI — open-source autonomous agent by Nous Research.</p>
           </div>
           {FOOTER_COLS.map((col) => (
