@@ -12,7 +12,7 @@ const EDITION_LABELS: Record<Edition, { marginNote: string; folio: string }> = {
   klein: { marginNote: "EDITION II · KLEIN BLUEPRINT", folio: "Klein Blueprint · Edition II" },
   vermilion: { marginNote: "EDITION II · VERMILION WOODBLOCK", folio: "Vermilion Woodblock · Edition II" },
   verdigris: { marginNote: "EDITION II · VERDIGRIS FOLIO", folio: "Verdigris Folio · Edition II" },
-  mezzotint: { marginNote: "EDITION II · SEPIA MEZZOTINT", folio: "Sepia Mezzotint · Edition II" },
+  mezzotint: { marginNote: "EDITION IV · SILVER GELATIN", folio: "Silver Gelatin · Edition IV" },
 };
 
 function syncEditionUI(edition: Edition) {

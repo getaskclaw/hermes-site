@@ -220,7 +220,7 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 .swatch-klein { --swatch-paper: #F2F5FC; --swatch: #0D35D9; html[data-theme="dark"] & { --swatch-paper: #04133B; --swatch: #8FB0FF; } }
 .swatch-vermilion { --swatch-paper: #EFE6D8; --swatch: #B31B12; html[data-theme="dark"] & { --swatch-paper: #120D0E; --swatch: #FF8A78; } }
 .swatch-verdigris { --swatch-paper: #E4EDE8; --swatch: #065F46; html[data-theme="dark"] & { --swatch-paper: #041E19; --swatch: #5EEAD4; } }
-.swatch-mezzotint { --swatch-paper: #E6E3DC; --swatch: #241F1B; html[data-theme="dark"] & { --swatch-paper: #111110; --swatch: #DFD2BC; } }
+.swatch-mezzotint { --swatch-paper: #F4F5F7; --swatch: #2B3544; html[data-theme="dark"] & { --swatch-paper: #131720; --swatch: #C8D3E3; } }
 
 .edition-dot {
   width: 20px;

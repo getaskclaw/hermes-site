@@ -10,7 +10,7 @@ Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scien
 
 - Crisp `1px` exposed ledger rules, hairline vector `PlateMarks`, and a pre-baked `64×64` WebP cotton paper grain tile instead of heavy drop shadows, floating glassmorphism, or runtime `feTurbulence` filters.
 - Three-tier **Passe-Partout Mat** depth (`--bg-subtle` outer folio gutters → `--bg` main sheet → `--surface` elevated plate), **Edition-Locked Colophon** provenance strip (`--banner-bg`), and an above-the-fold **Dark Chamber Plinth** framing `PLATE 00`.
-- High-saturation architectural chambers (`PLATE 00` specimen plinth, `PLATE II` Blueprint Chamber, Marquee band, featured `Plus` plate, Closing Colophon) calibrated per edition with duotone metallic/ink foil (`--chamber-foil`: silverpoint, gold leaf, oxidized copper, matte platinum).
+- High-saturation architectural chambers (`PLATE 00` specimen plinth, `PLATE II` Blueprint Chamber, Marquee band, featured `Plus` plate, Closing Colophon) calibrated per edition with duotone metallic/ink foil (`--chamber-foil`: silverpoint, gold leaf, oxidized copper, rhodium silver).
 
 ---
 
@@ -38,7 +38,7 @@ Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scien
 | `klein` (default) | `#F2F5FC` / `#FFFFFF` / `#0D35D9` / `#0A1747` (Chalk Rag × IKB) | `#04133B` / `#0B256B` / `#8FB0FF` / `#020A24` (Wet Cyanotype) | Silverpoint · `Klein Blueprint · Edition II` |
 | `vermilion` | `#EFE6D8` / `#FAF5EC` / `#B31B12` / `#1A1211` (Flax Washi × Sumi) | `#120D0E` / `#24191B` / `#FF8A78` / `#2B0A08` (Kuro-Urushi Lacquer) | Gold Leaf · `Vermilion Woodblock · Edition II` |
 | `verdigris` | `#E4EDE8` / `#F5FAF7` / `#065F46` / `#062E22` (Celadon Limestone) | `#041E19` / `#0C382F` / `#5EEAD4` / `#02120F` (Emerald Sanctuary) | Oxidized Copper · `Verdigris Folio · Edition II` |
-| `mezzotint` | `#E6E3DC` / `#F7F5F0` / `#5C3A16` / `#1C1916` (Stone Passe-Partout) | `#111110` / `#22211E` / `#DFD2BC` / `#080807` (Velvet Carbon Noir) | Matte Platinum · `Sepia Mezzotint · Edition II` |
+| `mezzotint` | `#F4F5F7` / `#FFFFFF` / `#364356` / `#101319` (Baryta Fiber Print) | `#0A0C10` / `#131720` / `#B8C5D6` / `#131822` (Darkroom Obsidian) | Rhodium Silver · `Silver Gelatin · Edition IV` |
 
 ### Dark Mode — *Wet Prussian Cyanotype (`klein` Dark)*
 
@@ -80,3 +80,11 @@ Three original International Klein Blue copperplate engravings in `public/assets
 - **Theme-Matched Media:** `SurfacesSection.tsx` switches Web previews automatically (`/assets/hero-app-dark.webp`, content-hashed in `dist/`, in dark mode).
 - **Baseline-Aligned Pricing & Unclipped Mobile Tabs:** Structured `.price-card-head` heights align all 4 CTA buttons across desktop rows; responsive `.tab-short` labels ensure all 3 hero stage tabs (`Demo`, `Light UI`, `Dark UI`) fit inside `390px` viewports with zero clipping or horizontal overflow.
 - **Visual Craft Polish:** 45° diagonal paper × ink swatch bar, edition-locked provenance banner, passe-partout hero gutters (`>= 1280px`), above-the-fold dark chamber plinth (`PLATE 00`), single saturated primary CTA above the fold, frameless archival eyebrow, `7×7` vector SVG `PlateMarks`, `>= 11px` type floor, and explicit solid `background-color` fallbacks on gradient chambers.
+
+---
+
+## 6. Owner Taste Decisions
+
+| Date | Scope | Rejected Choice | Rule |
+| --- | --- | --- | --- |
+| 2026-12-11 | `edition-4` (`mezzotint`) | Brown / sepia accents (`#5C3A16`, `#5C4324`) and warm stone cast | Zero brown/sepia/umber/bronze tones; 4th edition must be cool neutral **Silver Gelatin** strictly obeying `B >= G >= R` across all surfaces, inks, buttons, and grayscale copperplate filters. |
