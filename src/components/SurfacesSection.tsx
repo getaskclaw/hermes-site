@@ -36,7 +36,7 @@ export function SurfacesSection() {
             {SURFACES.map(({ id, num, icon: Icon, title, badge, desc }) => (
               <button key={id} id={`surface-tab-${id}`} type="button" role="tab" aria-selected={id === "web"} aria-controls={`surface-panel-${id}`} tabIndex={id === "web" ? 0 : -1} className={`surface-tab-card ${id === "web" ? "active" : ""}`} data-testid={`surface-tab-${id}`}>
                 <div className="surface-tab-head">
-                  <span className="surface-tab-title"><span className="surface-num">{num}</span><Icon size={18} color="var(--accent)" aria-hidden="true" /><span>{title}</span></span>
+                  <span className="surface-tab-title"><span className="surface-num">{num}</span><Icon size={18} aria-hidden="true" /><span>{title}</span></span>
                   <span className="surface-badge">{badge}</span>
                 </div>
                 <p className="surface-tab-desc">{desc}</p>

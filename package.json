@@ -2,7 +2,12 @@
   "name": "hermes-site",
   "private": true,
   "version": "1.0.0",
-  "description": "Polished UI/UX redesign of hermesagent.com — Hermes Agent by Nous Research",
+  "description": "Unofficial Classical Atelier × Archival Print UI/UX redesign of hermesagent.com — 4 print editions × light/dark, zero-React static SSR",
+  "homepage": "https://hermesagent.askclaw.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getaskclaw/hermes-site.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
