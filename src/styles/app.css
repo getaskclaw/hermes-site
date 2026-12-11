@@ -187,7 +187,7 @@ code, pre, .mono, .plate-folio, .unofficial-badge, .hero-margin-note, .hero-pill
 
 .navbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; letter-spacing: -0.015em; color: var(--fg); flex: none; }
-.brand-mark { width: 30px; height: 30px; border-radius: 3px; display: block; overflow: hidden; flex: none; box-shadow: var(--shadow-xs); }
+.brand-mark { width: 30px; height: 30px; border-radius: 50%; display: block; overflow: hidden; flex: none; box-shadow: var(--shadow-xs); }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-link {
   display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 3px;
