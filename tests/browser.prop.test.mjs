@@ -170,8 +170,8 @@ test("P08 & P10: WCAG AA contrast (>= 4.5:1 across 4 editions x 2 polarities) & 
         };
         const targets = [
           ".hero .btn-primary", ".price-card.featured .btn-ivory", ".segmented-btn.active",
-          ".unofficial-banner", ".hero-sub", "#features .section-subtitle", "#surfaces .section-subtitle",
-          "#features .plate-folio", ".bento-folio", ".pricing-art-caption",
+          ".stage-chrome-status", ".unofficial-banner", ".hero-sub", "#features .section-subtitle",
+          "#surfaces .section-subtitle", "#features .plate-folio", ".bento-folio", ".pricing-art-caption",
         ].map((sel) => {
           const el = document.querySelector(sel);
           return { sel, fg: getComputedStyle(el).color, bg: effectiveBg(el) };
@@ -253,6 +253,7 @@ test(`P09: Theme toggle state machine, localStorage persistence & dark Surfaces 
 
   await edPage.click('[data-testid="edition-verdigris"]');
   assert.equal(await edPage.getAttribute("html", "data-edition"), "verdigris");
+  assert.equal(await edPage.textContent("[data-edition-folio]"), "Verdigris Folio · Edition II");
   assert.equal(await edPage.evaluate(() => localStorage.getItem("hermes-site-edition")), "verdigris");
   await edPage.reload({ waitUntil: "networkidle" });
   assert.equal(await edPage.getAttribute("html", "data-edition"), "verdigris", "Selected edition must persist across reload");

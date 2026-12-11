@@ -1,8 +1,8 @@
 import {
-  ArrowDown, ArrowRight, Bot, Check, CheckCircle2, Clock, Copy, FileText,
+  ArrowDown, ArrowRight, ArrowUpRight, Bot, Check, CheckCircle2, Clock, Copy, FileText,
   Laptop, Layers, Lock, Mail, MessageSquare, Monitor, Moon, Plug, Search, Sparkles, Sun,
 } from "lucide-react";
-import { CLI_INSTALL_CMD, DEMO_SCENARIOS, INTEGRATIONS, LINKS } from "../data/content";
+import { CLI_INSTALL_CMD, DEMO_SCENARIOS, INTEGRATIONS, LINKS, PRINT_EDITIONS } from "../data/content";
 import { HeroStarburstSvg, PlateMarks } from "./ClassicalArt";
 
 const STAGE_TABS = [
@@ -30,13 +30,14 @@ export function Hero() {
           <img src="/assets/plate-hero-atelier.webp" alt="" width={1160} height={509} fetchPriority="high" decoding="async" aria-hidden="true" className="atelier-engraving hero-engraving" />
         </div>
         <span className="hero-margin-note left" aria-hidden="true">FOLIO 00 // NOUS ARCHIVE</span>
-        <span className="hero-margin-note right" aria-hidden="true">EDITION II · KLEIN BLUEPRINT</span>
+        <span className="hero-margin-note right" data-edition-margin-note aria-hidden="true">{PRINT_EDITIONS[0].marginNote}</span>
 
         <div className="container hero-inner">
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="hero-pill">
             <span className="hero-pill-badge">MIT Open Source</span>
+            <span className="hero-pill-sep" aria-hidden="true">·</span>
             <span>Explore on GitHub</span>
-            <ArrowRight size={14} aria-hidden="true" />
+            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
 
           <h1 className="hero-title">
@@ -63,7 +64,7 @@ export function Hero() {
           <div className="hero-cli-bar">
             <span className="hero-cli-tag">CLI · macOS / Linux</span>
             <code title={CLI_INSTALL_CMD}>{CLI_INSTALL_CMD}</code>
-            <a href={LINKS.docs} target="_blank" rel="noreferrer" className="hero-cli-link">Docs ↗</a>
+            <a href={LINKS.docs} target="_blank" rel="noreferrer" className="hero-cli-link"><span>Docs</span><ArrowUpRight size={12} aria-hidden="true" /></a>
             <button type="button" className="copy-chip" data-copy-text={CLI_INSTALL_CMD} aria-label="Copy CLI install command">
               <Copy size={13} aria-hidden="true" />
               <span>Copy</span>
@@ -78,7 +79,7 @@ export function Hero() {
           <div className="hero-stage-wrap">
             <div className="stage-folio-bar">
               <span>Plate 00 // Live Workspace Specimen</span>
-              <span>Klein Blueprint · Edition II</span>
+              <span data-edition-folio>{PRINT_EDITIONS[0].folio}</span>
             </div>
             <div className="stage-toolbar">
               <div className="segmented" role="tablist" aria-label="Workspace preview mode">

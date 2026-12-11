@@ -30,10 +30,10 @@ export const INTEGRATIONS = [
 ] as const;
 
 export const PRINT_EDITIONS = [
-  { id: "klein", short: "Klein", label: "Klein Atelier", swatch: "#1432e8", darkSwatch: "#6b8bff" },
-  { id: "vermilion", short: "Vermilion", label: "Vermilion Woodblock", swatch: "#b52414", darkSwatch: "#f06c59" },
-  { id: "verdigris", short: "Verdigris", label: "Verdigris Folio", swatch: "#0b6e52", darkSwatch: "#4fd9ab" },
-  { id: "mezzotint", short: "Mezzotint", label: "Sepia Mezzotint", swatch: "#5e3d18", darkSwatch: "#d9b162" },
+  { id: "klein", short: "Klein", label: "Klein Atelier", marginNote: "EDITION II · KLEIN BLUEPRINT", folio: "Klein Blueprint · Edition II", swatch: "#1432e8", darkSwatch: "#6b8bff" },
+  { id: "vermilion", short: "Vermilion", label: "Vermilion Woodblock", marginNote: "EDITION II · VERMILION WOODBLOCK", folio: "Vermilion Woodblock · Edition II", swatch: "#b52414", darkSwatch: "#f06c59" },
+  { id: "verdigris", short: "Verdigris", label: "Verdigris Folio", marginNote: "EDITION II · VERDIGRIS FOLIO", folio: "Verdigris Folio · Edition II", swatch: "#0b6e52", darkSwatch: "#4fd9ab" },
+  { id: "mezzotint", short: "Mezzotint", label: "Sepia Mezzotint", marginNote: "EDITION II · SEPIA MEZZOTINT", folio: "Sepia Mezzotint · Edition II", swatch: "#5e3d18", darkSwatch: "#d9b162" },
 ] as const;
 export type PrintEditionId = (typeof PRINT_EDITIONS)[number]["id"];
 

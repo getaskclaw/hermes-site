@@ -87,7 +87,7 @@ export function FeaturesBento() {
               </div>
               <div id="gateway-readout-panel" role="tabpanel" className="gateway-readout" aria-live="polite">
                 <span><strong>{GATEWAY_CHANNELS[0].name}:</strong> {GATEWAY_CHANNELS[0].route}</span>
-                <span>MEM-SYNC · 100%</span>
+                <span>SQLite FTS5 · Markdown</span>
               </div>
             </div>
           </BentoCard>

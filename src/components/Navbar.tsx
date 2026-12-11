@@ -67,7 +67,7 @@ export function Navbar() {
             <span className="theme-icon-moon" aria-hidden="true"><Moon size={16} /></span>
           </button>
           <a href={LINKS.portal} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm nav-portal-link">Nous Portal</a>
-          <a href={LINKS.launch} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
+          <a href={LINKS.launch} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm">
             <span className="nav-cta-long">Launch Hermes Web</span>
             <span className="nav-cta-short">Open Web</span>
           </a>

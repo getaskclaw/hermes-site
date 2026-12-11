@@ -16,12 +16,6 @@ export function HeroStarburstSvg() {
             <line key={deg} x1="0" y1="-239" x2="0" y2={deg % 15 ? "-246" : "-251"} strokeWidth="0.9" strokeOpacity={deg % 15 ? "0.15" : "0.32"} transform={`rotate(${deg})`} />
           ))}
         </g>
-        <g fill="var(--brass)" stroke="none" fontFamily="'JetBrains Mono', monospace" fontSize="10" opacity="0.58" textAnchor="middle">
-          <text x="0" y="-264">0°</text>
-          <text x="272" y="4">90°</text>
-          <text x="0" y="274">180°</text>
-          <text x="-274" y="4">270°</text>
-        </g>
         <path d="M-210 -6c42-48 112-86 210-102M210 -6c-42-48-112-86-210-102" strokeWidth="1" strokeOpacity="0.16" />
       </g>
     </svg>
@@ -47,7 +41,9 @@ export function PlateMarks() {
   return (
     <>
       {(["tl", "tr", "bl", "br"] as const).map((pos) => (
-        <span key={pos} className={`plate-mark ${pos}`} aria-hidden="true">+</span>
+        <svg key={pos} className={`plate-mark ${pos}`} width="7" height="7" viewBox="0 0 7 7" fill="none" aria-hidden="true">
+          <path d="M3.5 0V7M0 3.5H7" stroke="currentColor" strokeWidth="1" />
+        </svg>
       ))}
     </>
   );

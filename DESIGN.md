@@ -8,7 +8,7 @@ Design system monograph for the unofficial Hermes Agent UI/UX concept ([hermesag
 
 Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scientific copperplate etchings** with an **architectural cyanotype blueprint & alternating chiaroscuro rhythm**:
 
-- Crisp `1px` exposed ledger rules, hairline corner `PlateMarks`, and cold-press cotton paper grain (`feTurbulence`) instead of heavy drop shadows or floating glassmorphism.
+- Crisp `1px` exposed ledger rules, hairline vector `PlateMarks`, and a pre-baked `64×64` WebP cotton paper grain tile instead of heavy drop shadows, floating glassmorphism, or runtime `feTurbulence` filters.
 - Roman-numeral and folio indexing (`FOLIO 00`, `PLATE 00`, `PLATE I` – `PLATE IV`, `FIG. I.1` – `FIG. I.6`, `FIG. III`, `Q.01` – `Q.05`, `COLOPHON`).
 - High-saturation International Klein Blue used purposefully as dramatic architectural chambers (`PLATE II` Blueprint Chamber, Marquee band, featured `Plus` plate, Closing Colophon) alternating against quiet Ivory/Cyanotype reading plates.
 
@@ -25,9 +25,19 @@ Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scien
 | Elevated Sheet | `--surface` | `#faf8f2` | Crisp plate surface |
 | Ink Foreground | `--fg` | `#101628` | Deep Prussian-charcoal ink |
 | Klein Accent | `--accent` | `#1432e8` | Interactive highlight & links |
-| Klein Plate Field | `--klein-plate-bg` | `#1026b8` → `#0a1a8a` | Gradient field on featured plate |
-| Klein Chamber Field | `--klein-band-bg` | `#1029cc` → `#08157a` | Full-bleed `PLATE II` & colophon canvas |
-| Archival Brass | `--brass` | `#9a7228` | Folio rules, corner marks & provenance accents |
+| Klein Plate Field | `--klein-plate-bg` | `#1026b8` (`--klein-plate-bg-2`: `#0a1a8a`) | Solid plate field & gradient end on featured plate |
+| Klein Chamber Field | `--klein-band-bg` | `#1029cc` → `#08157a` | Full-bleed `PLATE II` & colophon canvas (with `--klein-plate-bg` fallback) |
+| Archival Brass | `--brass` | `#745214` | WCAG AA folio rules, corner marks & provenance accents |
+| Status Success | `--success` | `#0a6c4d` | Active status indicator (`>= 4.5:1` across all light surfaces) |
+
+### Print Editions (4 Editions × 2 Polarities = 8 States)
+
+| Edition (`data-edition`) | Light Ground / Accent | Dark Ground / Accent | Folio Label |
+| --- | --- | --- | --- |
+| `klein` (default) | `#f5f2ea` / `#1432e8` | `#070d26` / `#7896ff` | `Klein Blueprint · Edition II` |
+| `vermilion` | `#f7f1e8` / `#b52414` | `#160b0c` / `#ff8675` | `Vermilion Woodblock · Edition II` |
+| `verdigris` | `#f1f5f0` / `#0b6e52` | `#071714` / `#4fd9ab` | `Verdigris Folio · Edition II` |
+| `mezzotint` | `#f6f1e7` / `#6b471e` | `#0e0c0a` / `#e0bc73` | `Sepia Mezzotint · Edition II` |
 
 ### Dark Mode — *Cyanotype Blueprint Midnight*
 
@@ -47,7 +57,7 @@ Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scien
 
 - **Display (`Instrument Serif`, weight `400`, regular & italic):** Used for two-line sculptural hero display, plate titles, and `✦` marquee dividers.
 - **UI & Body (`Inter` with OpenType features `cv02`, `cv03`, `cv04`, `cv11`):** Clean humanist sans-serif for dense capability tables, pricing allowances, and accordion copy.
-- **Folio & CLI (`JetBrains Mono`, tabular figures):** Used for folio labels (`PLATE 00`–`PLATE IV`, `FIG. I.1`–`I.6`), margin notes, sandbox tags, command snippets, and aligned pricing metrics.
+- **Folio & CLI (`JetBrains Mono`, `font-variant-numeric: tabular-nums`):** Used for folio labels (`PLATE 00`–`PLATE IV`, `FIG. I.1`–`I.6`), margin notes, sandbox tags, command snippets, and aligned pricing/comparison metrics (`>= 11px` floor site-wide).
 
 ---
 
@@ -56,7 +66,7 @@ Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scien
 Three original International Klein Blue copperplate engravings in `public/assets/` (`plate-hero-atelier.webp`, `plate-celestial-pricing.webp`, `plate-closing-wings.webp`) integrate cleanly across both themes without visible rectangular frames:
 
 - **Light Ground (`.atelier-engraving`):** `mix-blend-mode: multiply` with `contrast(1.12)` and radial edge-feathering `mask-image` makes white engraving margins disappear seamlessly into `#f5f2ea` Ivory paper.
-- **Dark Ground & Klein Chambers (`html[data-theme="dark"] .atelier-engraving`, `.engraving-on-dark`):** `filter: invert(1) sepia(0.18) hue-rotate(188deg) saturate(1.5) brightness(1.08)` + `mix-blend-mode: screen` transforms dark-line blue ink into luminous chalk/cyanotype etching lines over `#070d26` and `#08157a`.
+- **Dark Ground & Klein Chambers (`html[data-theme="dark"] .atelier-engraving`, `.engraving-on-dark`):** `grayscale(1) invert(1) brightness(1.16) contrast(1.22) sepia(0.28) hue-rotate(185deg) saturate(1.55)` (with edition-specific hue/saturation overrides in `tokens.css`) + `mix-blend-mode: screen` transforms dark-line ink into luminous chalk/cyanotype etching lines over dark blueprint and chamber grounds.
 
 ---
 

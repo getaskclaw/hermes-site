@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { FeaturesBento } from "./components/FeaturesBento";
@@ -16,7 +17,8 @@ export function App() {
             This is an independent UI/UX redesign concept and is not the official Hermes Agent or Nous Research website.
           </span>
           <a className="unofficial-link" href="https://hermesagent.com/" target="_blank" rel="noreferrer">
-            Visit official hermesagent.com ↗
+            <span>Visit official hermesagent.com</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
       </div>

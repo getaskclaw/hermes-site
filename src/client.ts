@@ -8,6 +8,13 @@ type Edition = "klein" | "vermilion" | "verdigris" | "mezzotint";
 const EDITIONS = new Set<string>(["klein", "vermilion", "verdigris", "mezzotint"]);
 const isEdition = (v: string | null | undefined): v is Edition => typeof v === "string" && EDITIONS.has(v);
 
+const EDITION_LABELS: Record<Edition, { marginNote: string; folio: string }> = {
+  klein: { marginNote: "EDITION II · KLEIN BLUEPRINT", folio: "Klein Blueprint · Edition II" },
+  vermilion: { marginNote: "EDITION II · VERMILION WOODBLOCK", folio: "Vermilion Woodblock · Edition II" },
+  verdigris: { marginNote: "EDITION II · VERDIGRIS FOLIO", folio: "Verdigris Folio · Edition II" },
+  mezzotint: { marginNote: "EDITION II · SEPIA MEZZOTINT", folio: "Sepia Mezzotint · Edition II" },
+};
+
 function syncEditionUI(edition: Edition) {
   document.documentElement.setAttribute("data-edition", edition);
   qa<HTMLButtonElement>("[data-edition-btn]").forEach((btn) => {
@@ -16,6 +23,11 @@ function syncEditionUI(edition: Edition) {
     btn.setAttribute("aria-checked", String(active));
     btn.tabIndex = active ? 0 : -1;
   });
+  const copy = EDITION_LABELS[edition];
+  const marginNote = q("[data-edition-margin-note]");
+  if (marginNote) marginNote.textContent = copy.marginNote;
+  const folio = q("[data-edition-folio]");
+  if (folio) folio.textContent = copy.folio;
 }
 
 function syncThemeSurface(theme: "light" | "dark") {

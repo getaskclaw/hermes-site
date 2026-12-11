@@ -47,7 +47,7 @@ export function PricingSection() {
 
         <p className="pricing-portal-note">
           Need live usage meters or pay-as-you-go top-ups?{" "}
-          <a href={LINKS.portalPlans} target="_blank" rel="noreferrer">Current limits &amp; billing in Nous Portal ↗</a>
+          <a href={LINKS.portalPlans} target="_blank" rel="noreferrer"><span>Current limits &amp; billing in Nous Portal</span><ArrowUpRight size={13} aria-hidden="true" /></a>
         </p>
 
         <div className="compare-toggle-wrap">
