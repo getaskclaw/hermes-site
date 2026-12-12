@@ -56,7 +56,7 @@ export function SurfacesSection() {
                 <p style={{ margin: 0, fontSize: 14, color: "var(--fg-secondary)" }}>Dedicated cloud container with persistent disk, hosted web search, vision, speech, and browser automation ready out of the box.</p>
                 <MetricGrid items={[["Runs Cloud-Side", "Jobs run with laptop closed"], ["6+ Gateways", "Telegram, Slack, Discord"], ["Fast Resume", "Preserved when paused"]]} />
               </div>
-              <img src="/assets/hero-app-light.webp" data-light-src="/assets/hero-app-light.webp" data-dark-src="/assets/hero-app-dark.webp" alt="Hermes Web light theme preview" width={1200} height={866} loading="lazy" decoding="async" data-testid="surfaces-web-img" className="surface-preview-img" />
+              <img src="/assets/hero-app-light.webp" data-light-src="/assets/hero-app-light.webp" data-dark-src="/assets/hero-app-dark.webp" alt="Hermes Web light theme preview" width={1200} height={866} loading="eager" decoding="async" data-testid="surfaces-web-img" className="surface-preview-img" />
             </div>
 
             <div id="surface-panel-desktop" role="tabpanel" aria-labelledby="surface-tab-desktop" className="surface-panel" data-surface-panel="desktop" hidden>
@@ -68,7 +68,7 @@ export function SurfacesSection() {
                 <strong style={{ fontSize: 16 }}>Pick your platform installer</strong>
                 <MetricGrid items={[["macOS", "Apple Silicon & Intel (.dmg)"], ["Windows", "x64 & ARM64 installer"], ["Linux", "hermes desktop", true]]} />
               </div>
-              <img src="/assets/hero-app-dark.webp" alt="Hermes Desktop dark theme preview" width={1200} height={866} loading="lazy" decoding="async" className="surface-preview-img" />
+              <img src="/assets/hero-app-dark.webp" alt="Hermes Desktop dark theme preview" width={1200} height={866} loading="eager" decoding="async" className="surface-preview-img" />
             </div>
 
             <div id="surface-panel-cli" role="tabpanel" aria-labelledby="surface-tab-cli" className="surface-panel" data-surface-panel="cli" hidden>

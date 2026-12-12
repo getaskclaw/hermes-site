@@ -16,41 +16,41 @@ Instead of generic dark-gradient SaaS cards, the page pairs **17th-century scien
 
 ## 2. Color Tokens (`src/styles/tokens.css`)
 
-### Light Mode — *Chalk Rag × IKB × Silverpoint (`klein` default)*
+### Light Mode — *Alabaster Cotton Rag × Ultramarine Cobalt × Nocturne Obsidian (`klein` default)*
 
 | Role | Token | Value | Notes |
 | --- | --- | --- | --- |
-| Chalk Rag Ground | `--bg` | `#F2F5FC` | Cool museum chalk rag paper |
-| Passe-Partout Margin | `--bg-subtle` | `#E3EAF8` | Recessed folio gutters & recessed bands |
+| Alabaster Cotton Ground | `--bg` | `#F8F8F5` | Warm museum cotton rag paper |
+| Passe-Partout Margin | `--bg-subtle` | `#F0EFEA` | Recessed stone folio gutters & bands |
 | Elevated Sheet | `--surface` | `#FFFFFF` | Crisp lifted specimen sheet |
-| Ink Foreground | `--fg` | `#0A1024` | Deep Prussian-charcoal ink |
-| Klein Accent | `--accent` | `#0D35D9` | Interactive highlight & links |
-| Chamber Plinth Field | `--klein-plate-bg` | `#0B24A8` (`--klein-plate-bg-2`: `#071878`) | Solid chamber plinth & plate field |
-| Chamber Band Gradient | `--klein-band-bg` | `#0D2CC4` → `#051363` | Full-bleed `PLATE II`, specimen plinth & colophon |
-| Silverpoint Foil | `--brass` / `--chamber-foil` | `#364978` / `#C7D7FE` | Cool silverpoint rules vs luminous chamber foil |
-| Colophon Strip | `--banner-bg` / `--banner-fg` | `#0A1747` / `#EEF2FF` | Edition-locked provenance header |
+| Ink Foreground | `--fg` | `#0B0E17` | Deep obsidian ink |
+| Ultramarine Accent | `--accent` | `#1647B8` | Interactive highlight & italic display |
+| Chamber Plinth Field | `--klein-plate-bg` | `#0A1022` (`--klein-plate-bg-2`: `#060A16`) | Obsidian museum plinth & featured monolith |
+| Chamber Band Gradient | `--klein-band-bg` | `#0E1730` → `#060B18` | Full-bleed `PLATE II`, specimen plinth & colophon |
+| Silverpoint Foil | `--brass` / `--chamber-foil` | `#4A5568` / `#C5D5F8` | Archival slate rules vs luminous chamber foil |
+| Colophon Strip | `--banner-bg` / `--banner-fg` | `#0A0E1A` / `#E6ECF8` | Whisper-thin edition-locked provenance strip |
 | Status Success | `--success` | `#086A4B` | Active indicator (`>= 4.5:1` across all light surfaces) |
 
 ### Print Editions (4 Material Worlds × 2 Polarities = 8 States)
 
 | Edition (`data-edition`) | Light World (`--bg` / `--surface` / `--accent` / `--banner-bg`) | Dark World (`--bg` / `--surface` / `--accent` / `--banner-bg`) | Foil / Folio Label |
 | --- | --- | --- | --- |
-| `klein` (default) | `#F2F5FC` / `#FFFFFF` / `#0D35D9` / `#0A1747` (Chalk Rag × IKB) | `#04133B` / `#0B256B` / `#8FB0FF` / `#020A24` (Wet Cyanotype) | Silverpoint · `Klein Blueprint · Edition II` |
-| `vermilion` | `#EFE6D8` / `#FAF5EC` / `#B31B12` / `#1A1211` (Flax Washi × Sumi) | `#120D0E` / `#24191B` / `#FF8A78` / `#2B0A08` (Kuro-Urushi Lacquer) | Gold Leaf · `Vermilion Woodblock · Edition II` |
-| `verdigris` | `#E4EDE8` / `#F5FAF7` / `#065F46` / `#062E22` (Celadon Limestone) | `#041E19` / `#0C382F` / `#5EEAD4` / `#02120F` (Emerald Sanctuary) | Oxidized Copper · `Verdigris Folio · Edition II` |
-| `mezzotint` | `#F4F5F7` / `#FFFFFF` / `#364356` / `#101319` (Baryta Fiber Print) | `#0A0C10` / `#131720` / `#B8C5D6` / `#131822` (Darkroom Obsidian) | Rhodium Silver · `Silver Gelatin · Edition IV` |
+| `klein` (default) | `#F8F8F5` / `#FFFFFF` / `#1647B8` / `#0A0E1A` (Alabaster × Cobalt) | `#070B16` / `#10182C` / `#7DA8FF` / `#040710` (Nocturne Obsidian) | Silverpoint · `Klein Blueprint · Edition II` |
+| `vermilion` | `#F5F0E6` / `#FCF9F2` / `#B31B12` / `#160E0D` (Kyoto Washi × Sumi) | `#100B0B` / `#201618` / `#FF8A78` / `#1A0A09` (Kuro-Urushi Lacquer) | Gold Leaf · `Vermilion Woodblock · Edition II` |
+| `verdigris` | `#EDF2EF` / `#F9FCFA` / `#065F46` / `#071A14` (Botanical Limestone) | `#051410` / `#0E2922` / `#5EEAD4` / `#030F0C` (Emerald Sanctuary) | Oxidized Copper · `Verdigris Folio · Edition II` |
+| `mezzotint` | `#F6F7F9` / `#FFFFFF` / `#2D394B` / `#0D1016` (Baryta Fiber Print) | `#090B0F` / `#131720` / `#B8C5D6` / `#0E121A` (Darkroom Obsidian) | Rhodium Silver · `Silver Gelatin · Edition IV` |
 
-### Dark Mode — *Wet Prussian Cyanotype (`klein` Dark)*
+### Dark Mode — *Nocturne Prussian Obsidian (`klein` Dark)*
 
 | Role | Token | Value | Notes |
 | --- | --- | --- | --- |
-| Wet Cyanotype Ground | `--bg` | `#04133B` | Rich Prussian darkroom canvas |
-| Recessed Cyanotype | `--bg-subtle` | `#071C52` | Passe-partout margins & bands |
-| Elevated Plate | `--surface` | `#0B256B` | Card & accordion surface |
-| Warm Chalk Ink | `--fg` | `#F4F7FF` | Crisp bright chalk ink |
-| Blueprint Highlight | `--accent` | `#8FB0FF` | High-legibility cyanotype accent |
-| Primary CTA Fill | `--accent-btn` | `#1D4ED8` | Tuned for WCAG AA contrast on dark grounds |
-| Silverpoint Foil | `--brass` | `#B8CCF8` | Cool luminous highlights on dark blueprint |
+| Nocturne Ground | `--bg` | `#070B16` | Deep Prussian obsidian canvas |
+| Recessed Ground | `--bg-subtle` | `#0B1121` | Passe-partout margins & bands |
+| Elevated Plate | `--surface` | `#10182C` | Card & accordion surface |
+| Crisp Chalk Ink | `--fg` | `#F3F6FC` | High-contrast chalk ink |
+| Cobalt Highlight | `--accent` | `#7DA8FF` | High-legibility cyanotype accent |
+| Primary CTA Fill | `--accent-btn` | `#1B4DC2` | Tuned for WCAG AA contrast on dark grounds |
+| Silverpoint Foil | `--brass` | `#B4C6EA` | Cool luminous highlights on dark blueprint |
 
 ---
 

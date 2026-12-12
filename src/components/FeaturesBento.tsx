@@ -30,12 +30,12 @@ const DELEGATES = [
 ] as const;
 
 const TOOLBELT_TOOLS = [
-  { icon: Search, label: "Web Search", spec: "Live index + citations" },
-  { icon: Globe, label: "Headless Browser", spec: "Full Chromium DOM" },
-  { icon: Eye, label: "Vision Audit", spec: "Screenshot + PDF diff" },
+  { icon: Search, label: "Web Search", spec: "Live citations" },
+  { icon: Globe, label: "Headless Browser", spec: "Chromium DOM" },
+  { icon: Eye, label: "Vision Audit", spec: "Screen & PDF" },
   { icon: Sparkles, label: "Image Gen", spec: "Editorial plates" },
-  { icon: AudioLines, label: "Speech / TTS", spec: "Voice notes & reply" },
-  { icon: Layers, label: "200+ Models", spec: "Hot-swappable routing" },
+  { icon: AudioLines, label: "Speech / TTS", spec: "Voice & audio" },
+  { icon: Layers, label: "200+ Models", spec: "Hot-swappable" },
 ] as const;
 
 function BentoCard({ tag, folio, title, desc, icon: Icon, span, children }: {

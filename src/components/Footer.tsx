@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="closing-cta">
-          <img src="/assets/plate-closing-wings.webp" alt="" width={800} height={450} loading="lazy" decoding="async" aria-hidden="true" className="closing-engraving engraving-on-dark" />
+          <img src="/assets/plate-closing-wings.webp" alt="" width={800} height={450} loading="eager" decoding="async" aria-hidden="true" className="closing-engraving engraving-on-dark" />
           <ClosingRaysSvg />
           <div>
             <span className="closing-folio">COLOPHON // BEGIN NOW</span>
